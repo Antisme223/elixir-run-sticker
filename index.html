@@ -71,7 +71,6 @@
       margin: 0 auto;
     }
 
-    /* Minimal Native Header */
     header {
       display: flex;
       align-items: center;
@@ -102,7 +101,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Layout (Scrolls naturally on mobile; side-by-side on desktop) */
     .layout {
       display: flex;
       flex-direction: column;
@@ -117,12 +115,11 @@
       min-width: 0;
     }
 
-    /* Clean Preview Stage */
     .preview-stage {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      height: clamp(240px, 36dvh, 330px);
+      height: clamp(245px, 37dvh, 340px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -133,18 +130,22 @@
     }
 
     .preview-stage.bg-checker {
-      background-color: #0b0f1a;
+      background-color: #16181f;
       background-image:
-        linear-gradient(45deg, #131a2b 25%, transparent 25%),
-        linear-gradient(-45deg, #131a2b 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #131a2b 75%),
-        linear-gradient(-45deg, transparent 75%, #131a2b 75%);
+        linear-gradient(45deg, #212530 25%, transparent 25%),
+        linear-gradient(-45deg, #212530 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #212530 75%),
+        linear-gradient(-45deg, transparent 75%, #212530 75%);
       background-size: 22px 22px;
       background-position: 0 0, 0 11px, 11px -11px, -11px 0;
     }
 
     .preview-stage.bg-dark {
       background: linear-gradient(160deg, #0d1322 0%, #05070c 100%);
+    }
+
+    .preview-stage.bg-light {
+      background: linear-gradient(160deg, #e2e8f0 0%, #cbd5e1 100%);
     }
 
     #stickerPreviewImg {
@@ -163,7 +164,7 @@
       top: 10px;
       right: 10px;
       display: flex;
-      gap: 5px;
+      gap: 4px;
       background: rgba(7, 9, 15, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 3px;
@@ -179,13 +180,13 @@
       font-family: inherit;
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .bg-float-pills button.active {
-      background: rgba(168, 85, 247, 0.38);
+      background: rgba(168, 85, 247, 0.42);
       color: #fff;
     }
 
@@ -196,7 +197,6 @@
       margin: 7px 0 0;
     }
 
-    /* Single Sleek Upload Button */
     .upload-bar {
       margin-top: 10px;
       width: 100%;
@@ -241,7 +241,6 @@
       display: none;
     }
 
-    /* Segmented Tabs */
     .mobile-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -299,7 +298,7 @@
       font-weight: 700;
     }
 
-    /* Compact Inline Stat Rows */
+    /* Compact Stat Rows */
     .stat-list {
       display: flex;
       flex-direction: column;
@@ -342,7 +341,61 @@
       color: #e9d5ff;
     }
 
-    /* iOS-style Toggle Switches */
+    /* Color Swatches */
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.12);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.55);
+    }
+
+    .custom-swatch-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: conic-gradient(#f43f5e, #fc4c02, #facc15, #10b981, #38bdf8, #a855f7, #f43f5e);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .custom-swatch-wrap.active {
+      transform: scale(1.12);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.55);
+    }
+
+    .custom-swatch-wrap input[type="color"] {
+      position: absolute;
+      inset: -8px;
+      width: 52px;
+      height: 52px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Switches & Sliders */
     .switch-row {
       display: flex;
       align-items: center;
@@ -406,7 +459,6 @@
       background: #ffffff;
     }
 
-    /* Pills & Sliders */
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -535,7 +587,6 @@
       display: none !important;
     }
 
-    /* Buttons & Fixed Mobile Bottom Bar */
     .btn-primary {
       background: linear-gradient(135deg, #6d28d9, #a855f7);
       color: #fff;
@@ -584,7 +635,6 @@
       gap: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -611,7 +661,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Desktop Layout (>= 860px) */
     @media (min-width: 860px) {
       body {
         padding: 20px 24px 48px;
@@ -683,7 +732,6 @@
     </header>
 
     <div class="layout">
-      <!-- Preview Column (scrolls naturally on mobile; sticky on desktop) -->
       <div class="preview-column">
         <div class="preview-stage bg-checker" id="previewStage">
           <canvas id="stickerCanvas" width="1080" height="1080" hidden></canvas>
@@ -691,12 +739,13 @@
           <div class="bg-float-pills" id="bgPills">
             <button class="active" data-bg="bg-checker" type="button">Alpha</button>
             <button data-bg="bg-dark" type="button">Dark</button>
+            <button data-bg="bg-light" type="button">Light</button>
             <button id="customBgBtn" type="button">Photo</button>
             <button class="hidden" id="clearBgPhotoBtn" type="button">×</button>
             <input type="file" id="bgPhotoInput" accept="image/*" hidden />
           </div>
         </div>
-        <p class="preview-tip">Tip: tap &amp; hold the sticker above or tap Save to Photos below</p>
+        <p class="preview-tip">Tip: press &amp; hold the sticker above or tap Save to Photos below</p>
 
         <button class="upload-bar" id="uploadBarBtn" type="button">
           <span>Upload Strava / Garmin Screenshot</span>
@@ -710,7 +759,6 @@
         </div>
       </div>
 
-      <!-- Controls Column -->
       <div class="controls-column">
         <div class="mobile-tabs" role="tablist" aria-label="Sticker controls">
           <button class="tab-btn active" data-tab="stats" type="button" role="tab" aria-selected="true">Stats</button>
@@ -718,7 +766,7 @@
           <button class="tab-btn" data-tab="tune" type="button" role="tab" aria-selected="false">Tune</button>
         </div>
 
-        <!-- Tab 1: Stats (Default) -->
+        <!-- Tab 1: Stats -->
         <div class="card tab-panel active" data-panel="stats">
           <div class="stat-list">
             <div class="stat-row">
@@ -728,7 +776,7 @@
             </div>
 
             <div class="stat-row">
-              <span class="stat-row-label">Avg Pace</span>
+              <span class="stat-row-label">Pace</span>
               <input type="text" id="valPace" value="7:54 /mi" inputmode="text" />
               <label class="switch"><input type="checkbox" id="showPace" checked /><span class="switch-track"></span></label>
             </div>
@@ -742,13 +790,13 @@
             <div class="stat-row">
               <span class="stat-row-label">Avg HR</span>
               <input type="text" id="valHr" value="173 bpm" inputmode="text" />
-              <label class="switch"><input type="checkbox" id="showHr" checked /><span class="switch-track"></span></label>
+              <label class="switch"><input type="checkbox" id="showHr" /><span class="switch-track"></span></label>
             </div>
 
             <div class="stat-row">
               <span class="stat-row-label">Calories</span>
               <input type="text" id="valCal" value="389 Cal" inputmode="text" />
-              <label class="switch"><input type="checkbox" id="showCal" checked /><span class="switch-track"></span></label>
+              <label class="switch"><input type="checkbox" id="showCal" /><span class="switch-track"></span></label>
             </div>
 
             <div class="stat-row">
@@ -760,12 +808,12 @@
             <div class="stat-row">
               <span class="stat-row-label">Title</span>
               <input type="text" id="valTitle" value="AFTERNOON RUN" inputmode="text" />
-              <label class="switch"><input type="checkbox" id="showTitle" checked /><span class="switch-track"></span></label>
+              <label class="switch"><input type="checkbox" id="showTitle" /><span class="switch-track"></span></label>
             </div>
 
             <div class="stat-row">
-              <span class="stat-row-label">Handle</span>
-              <input type="text" id="valHandle" value="@anthony" inputmode="text" />
+              <span class="stat-row-label">Brand</span>
+              <input type="text" id="valHandle" value="ELIXIR" inputmode="text" />
               <label class="switch"><input type="checkbox" id="showBrand" checked /><span class="switch-track"></span></label>
             </div>
           </div>
@@ -773,24 +821,33 @@
 
         <!-- Tab 2: Style -->
         <div class="card tab-panel" data-panel="style">
+          <div class="section-title">Route &amp; Accent Color</div>
+          <div class="swatch-grid" id="colorSwatches">
+            <button class="swatch-btn active" data-color="#a855f7" style="background:#a855f7;" title="Elixir Purple" type="button"></button>
+            <button class="swatch-btn" data-color="#fc4c02" style="background:#fc4c02;" title="Strava Orange" type="button"></button>
+            <button class="swatch-btn" data-color="#ffffff" style="background:#ffffff;" title="Pure White" type="button"></button>
+            <button class="swatch-btn" data-color="#a3e635" style="background:#a3e635;" title="Volt Lime" type="button"></button>
+            <button class="swatch-btn" data-color="#10b981" style="background:#10b981;" title="Emerald" type="button"></button>
+            <button class="swatch-btn" data-color="#38bdf8" style="background:#38bdf8;" title="Electric Cyan" type="button"></button>
+            <button class="swatch-btn" data-color="#f43f5e" style="background:#f43f5e;" title="Crimson Red" type="button"></button>
+            <button class="swatch-btn" data-color="#facc15" style="background:#facc15;" title="Solar Gold" type="button"></button>
+            <button class="swatch-btn" data-color="#ec4899" style="background:#ec4899;" title="Hot Pink" type="button"></button>
+            <button class="swatch-btn" data-color="#0f172a" style="background:#0f172a;" title="Ink Black" type="button"></button>
+            <label class="custom-swatch-wrap" id="customColorWrap" title="Custom Color">
+              <input type="color" id="customColorPicker" value="#a855f7" />
+            </label>
+          </div>
+
           <div class="section-title">Sticker Layout</div>
           <div class="pill-group" id="layoutPills">
-            <button class="pill active" data-layout="glass" type="button">Elixir Glass</button>
-            <button class="pill" data-layout="stack" type="button">Classic</button>
+            <button class="pill active" data-layout="clean" type="button">Clean</button>
+            <button class="pill" data-layout="glass" type="button">Elixir Glass</button>
             <button class="pill" data-layout="minimal" type="button">Minimal</button>
             <button class="pill" data-layout="side" type="button">Side</button>
           </div>
 
-          <div class="section-title">Color Theme</div>
-          <div class="pill-group" id="themePills">
-            <button class="pill active" data-theme="elixir" type="button">Elixir</button>
-            <button class="pill" data-theme="plum" type="button">Plum</button>
-            <button class="pill" data-theme="orchid" type="button">Orchid</button>
-            <button class="pill" data-theme="ice" type="button">Ice</button>
-          </div>
-
-          <label class="switch-row" for="showStartMarker" style="margin-bottom:6px;">
-            <span class="switch-label">Show Start Point Marker</span>
+          <label class="switch-row" for="showStartMarker" style="margin-bottom:4px;">
+            <span class="switch-label">Show Start Marker</span>
             <span class="switch">
               <input type="checkbox" id="showStartMarker" checked />
               <span class="switch-track"></span>
@@ -799,17 +856,17 @@
 
           <div class="control-row">
             <div class="field">
-              <label for="routeThickness">Thickness <span id="thickVal">11</span></label>
-              <input type="range" id="routeThickness" min="4" max="22" value="11" />
+              <label for="routeThickness">Line Width <span id="thickVal">13</span></label>
+              <input type="range" id="routeThickness" min="5" max="24" value="13" />
             </div>
             <div class="field">
-              <label for="glowStrength">Glow <span id="glowVal">20</span></label>
-              <input type="range" id="glowStrength" min="0" max="36" value="20" />
+              <label for="glowStrength">Glow <span id="glowVal">0</span></label>
+              <input type="range" id="glowStrength" min="0" max="32" value="0" />
             </div>
           </div>
         </div>
 
-        <!-- Tab 3: Tune Route & OCR -->
+        <!-- Tab 3: Tune -->
         <div class="card tab-panel" data-panel="tune">
           <div class="mini-actions">
             <button class="mini-btn" id="reReadOcrBtn" type="button" disabled>Re-read Stats</button>
@@ -862,7 +919,6 @@
     </div>
   </div>
 
-  <!-- Fixed 2-Button Mobile Export Bar -->
   <div class="mobile-bottom-bar">
     <button class="btn-primary" id="savePhotosMobileBtn" type="button">Save to Photos</button>
     <button class="btn-secondary" id="copyMobileBtn" type="button">Copy for IG</button>
@@ -874,81 +930,31 @@
     (() => {
       "use strict";
 
-      const THEMES = {
-        elixir: {
-          stroke: "#c084fc",
-          core: "#f5f3ff",
-          glow: "rgba(168, 85, 247, 0.95)",
-          hero: "#e9d5ff",
-          accentVal: "#34d399",
-          secondaryVal: "#c084fc",
-          text: "#ffffff",
-          label: "rgba(148, 163, 184, 0.92)",
-          dotStart: "#34d399",
-          dotEnd: "#f0abfc"
-        },
-        plum: {
-          stroke: "#a855f7",
-          core: "#f3e8ff",
-          glow: "rgba(126, 34, 206, 0.95)",
-          hero: "#d8b4fe",
-          accentVal: "#c084fc",
-          secondaryVal: "#f0abfc",
-          text: "#faf5ff",
-          label: "rgba(192, 132, 252, 0.78)",
-          dotStart: "#34d399",
-          dotEnd: "#f0abfc"
-        },
-        orchid: {
-          stroke: "#e879f9",
-          core: "#fdf4ff",
-          glow: "rgba(217, 70, 239, 0.95)",
-          hero: "#f5d0fe",
-          accentVal: "#f472b6",
-          secondaryVal: "#e879f9",
-          text: "#ffffff",
-          label: "rgba(245, 208, 254, 0.8)",
-          dotStart: "#34d399",
-          dotEnd: "#fbcfe8"
-        },
-        ice: {
-          stroke: "#818cf8",
-          core: "#ecfeff",
-          glow: "rgba(56, 189, 248, 0.9)",
-          hero: "#e0e7ff",
-          accentVal: "#38bdf8",
-          secondaryVal: "#a78bfa",
-          text: "#f8fafc",
-          label: "rgba(148, 163, 184, 0.92)",
-          dotStart: "#34d399",
-          dotEnd: "#c084fc"
-        }
-      };
-
       const SAMPLE_POINTS = [
         [0.24, 0.82], [0.28, 0.74], [0.35, 0.68], [0.42, 0.64], [0.51, 0.62],
         [0.60, 0.58], [0.66, 0.50], [0.68, 0.40], [0.74, 0.32], [0.71, 0.23],
         [0.61, 0.20], [0.51, 0.24], [0.45, 0.16], [0.52, 0.11]
       ];
 
-      const STORAGE_HANDLE = "elixir_user_handle";
+      const STORAGE_BRAND = "elixir_brand_label";
+      const STORAGE_COLOR = "elixir_route_color";
 
       const state = {
-        layout: "glass",
-        theme: "elixir",
+        layout: "clean", // "clean" | "glass" | "minimal" | "side"
+        routeColor: "#a855f7",
         appMode: "auto",
         detectedApp: null,
         detectedMapBand: null,
         colorPreset: "orange",
-        thickness: 11,
-        glow: 20,
+        thickness: 13,
+        glow: 0,
         sensitivity: 55,
         cropTop: 6,
         cropBottom: 52,
         filterNoise: true,
         showStartMarker: true,
         uploadedImg: null,
-        extractedMaskCanvas: null,
+        extractedVector: null, // { paths: Array<Array<[x, y]>>, aspect: number }
         routeMarkers: { start: null, end: null },
         aiPoints: SAMPLE_POINTS,
         bgPhotoUrl: null,
@@ -980,7 +986,6 @@
           (tone === "ok" ? " ok" : tone === "warning" ? " warning" : tone === "error" ? " error" : "");
       }
 
-      // Register Service Worker
       if ("serviceWorker" in navigator) {
         const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
         if (location.protocol === "https:" || isLocal) {
@@ -990,20 +995,49 @@
         }
       }
 
-      // Restore handle
+      // Restore brand & color preferences
       const valHandleEl = document.getElementById("valHandle");
-      try {
-        const savedHandle = localStorage.getItem(STORAGE_HANDLE);
-        if (savedHandle) valHandleEl.value = savedHandle;
-      } catch (_) {}
-      valHandleEl.addEventListener("input", () => {
+      const customColorPicker = document.getElementById("customColorPicker");
+      const customColorWrap = document.getElementById("customColorWrap");
+      const swatchBtns = document.querySelectorAll("#colorSwatches .swatch-btn");
+
+      function applyRouteColor(hex, isCustom = false) {
+        state.routeColor = hex;
+        swatchBtns.forEach((b) => b.classList.toggle("active", !isCustom && b.dataset.color.toLowerCase() === hex.toLowerCase()));
+        customColorWrap.classList.toggle("active", isCustom);
+        customColorPicker.value = hex;
         try {
-          localStorage.setItem(STORAGE_HANDLE, valHandleEl.value);
+          localStorage.setItem(STORAGE_COLOR, hex);
         } catch (_) {}
         renderSticker();
+      }
+
+      try {
+        const savedBrand = localStorage.getItem(STORAGE_BRAND);
+        if (savedBrand) valHandleEl.value = savedBrand;
+        const savedColor = localStorage.getItem(STORAGE_COLOR);
+        if (savedColor && /^#[0-9a-f]{6}$/i.test(savedColor)) {
+          const matchesPreset = Array.from(swatchBtns).some((b) => b.dataset.color.toLowerCase() === savedColor.toLowerCase());
+          applyRouteColor(savedColor, !matchesPreset);
+        }
+      } catch (_) {}
+
+      valHandleEl.addEventListener("input", () => {
+        try {
+          localStorage.setItem(STORAGE_BRAND, valHandleEl.value);
+        } catch (_) {}
+        renderSticker(true);
       });
 
-      // Tab Switching
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => applyRouteColor(btn.dataset.color, false));
+      });
+
+      customColorPicker.addEventListener("input", (e) => {
+        applyRouteColor(e.target.value, true);
+      });
+
+      // Tabs
       const tabButtons = document.querySelectorAll(".tab-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
       tabButtons.forEach((btn) => {
@@ -1020,7 +1054,6 @@
         });
       });
 
-      // Pill Groups Helper
       function bindPillGroup(selector, onSelect) {
         const group = document.querySelector(selector);
         if (!group) return;
@@ -1032,11 +1065,6 @@
           });
         });
       }
-
-      bindPillGroup("#themePills", (btn) => {
-        state.theme = btn.dataset.theme;
-        renderSticker();
-      });
 
       bindPillGroup("#layoutPills", (btn) => {
         state.layout = btn.dataset.layout;
@@ -1061,7 +1089,7 @@
         }
       });
 
-      // Preview Background Switcher (Test alpha/dark/photo behind the transparent sticker)
+      // Stage Background Switcher
       const previewStage = document.getElementById("previewStage");
       const bgPhotoInput = document.getElementById("bgPhotoInput");
       const clearBgPhotoBtn = document.getElementById("clearBgPhotoBtn");
@@ -1186,7 +1214,7 @@
 
       document.getElementById("resetRouteBtn").addEventListener("click", () => {
         state.uploadedImg = null;
-        state.extractedMaskCanvas = null;
+        state.extractedVector = null;
         state.routeMarkers = { start: null, end: null };
         state.detectedApp = null;
         state.detectedMapBand = null;
@@ -1324,7 +1352,7 @@
       function updatePixelStatus(res) {
         const appLabel = res.app === "garmin" ? "Garmin" : res.app === "strava" ? "Strava" : "Custom";
         if (res.found) {
-          setStatus(`${appLabel} route traced (${res.pixelCount} px)`, "ok");
+          setStatus(`${appLabel} outline traced (${res.pathCount} smooth paths)`, "ok");
         } else {
           setStatus(`No ${appLabel} route matched — adjust Sensitivity or Crop in Tune`, "warning");
         }
@@ -1355,6 +1383,320 @@
           }
         }
         return bestCount >= 14 ? { x: bestX, y: bestY } : null;
+      }
+
+      // Vectorization Pipeline: Bridge all gaps -> Zhang-Suen Thinning -> Trace & Smooth Polylines
+      function drawBrushLineOnGrid(grid, w, h, x0, y0, x1, y1, r = 2) {
+        const dist = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+        for (let i = 0; i <= dist; i++) {
+          const cx = Math.round(x0 + ((x1 - x0) * i) / dist);
+          const cy = Math.round(y0 + ((y1 - y0) * i) / dist);
+          for (let dy = -r; dy <= r; dy++) {
+            const ny = cy + dy;
+            if (ny < 0 || ny >= h) continue;
+            const row = ny * w;
+            for (let dx = -r; dx <= r; dx++) {
+              if (dx * dx + dy * dy <= r * r) {
+                const nx = cx + dx;
+                if (nx >= 0 && nx < w) grid[row + nx] = 1;
+              }
+            }
+          }
+        }
+      }
+
+      function bridgeGridComponents(grid, w, h) {
+        const labels = new Int32Array(w * h);
+        const queue = new Int32Array(w * h);
+
+        for (let iter = 0; iter < 40; iter++) {
+          labels.fill(0);
+          const comps = [];
+
+          for (let y = 0; y < h; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const startIdx = row + x;
+              if (!grid[startIdx] || labels[startIdx] !== 0) continue;
+
+              const cid = comps.length + 1;
+              labels[startIdx] = cid;
+              let qH = 0;
+              let qT = 0;
+              queue[qT++] = startIdx;
+              const pts = [];
+
+              while (qH < qT) {
+                const cur = queue[qH++];
+                const cx = cur % w;
+                const cy = (cur - cx) / w;
+                pts.push([cx, cy]);
+
+                for (let dy = -1; dy <= 1; dy++) {
+                  const ny = cy + dy;
+                  if (ny < 0 || ny >= h) continue;
+                  const nRow = ny * w;
+                  for (let dx = -1; dx <= 1; dx++) {
+                    if (dx === 0 && dy === 0) continue;
+                    const nx = cx + dx;
+                    if (nx < 0 || nx >= w) continue;
+                    const nIdx = nRow + nx;
+                    if (grid[nIdx] && labels[nIdx] === 0) {
+                      labels[nIdx] = cid;
+                      queue[qT++] = nIdx;
+                    }
+                  }
+                }
+              }
+              comps.push(pts);
+            }
+          }
+
+          if (comps.length <= 1) break;
+
+          // Connect closest pair across any two distinct components
+          let bestDistSq = Infinity;
+          let bestPair = null;
+
+          for (let i = 0; i < comps.length; i++) {
+            const ptsI = comps[i];
+            const stepI = ptsI.length > 200 ? 2 : 1;
+            for (let j = i + 1; j < comps.length; j++) {
+              const ptsJ = comps[j];
+              const stepJ = ptsJ.length > 200 ? 2 : 1;
+              for (let a = 0; a < ptsI.length; a += stepI) {
+                const [x1, y1] = ptsI[a];
+                for (let b = 0; b < ptsJ.length; b += stepJ) {
+                  const [x2, y2] = ptsJ[b];
+                  const dSq = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+                  if (dSq < bestDistSq) {
+                    bestDistSq = dSq;
+                    bestPair = [x1, y1, x2, y2];
+                  }
+                }
+              }
+            }
+          }
+
+          if (!bestPair) break;
+          drawBrushLineOnGrid(grid, w, h, bestPair[0], bestPair[1], bestPair[2], bestPair[3], 2);
+        }
+      }
+
+      function zhangSuenThin(grid, w, h) {
+        const g = new Uint8Array(grid);
+        const del = [];
+        for (let iter = 0; iter < 42; iter++) {
+          let changed = false;
+          for (let step = 0; step < 2; step++) {
+            del.length = 0;
+            for (let y = 1; y < h - 1; y++) {
+              const row = y * w;
+              for (let x = 1; x < w - 1; x++) {
+                const idx = row + x;
+                if (!g[idx]) continue;
+
+                const p2 = g[idx - w];
+                const p3 = g[idx - w + 1];
+                const p4 = g[idx + 1];
+                const p5 = g[idx + w + 1];
+                const p6 = g[idx + w];
+                const p7 = g[idx + w - 1];
+                const p8 = g[idx - 1];
+                const p9 = g[idx - w - 1];
+
+                const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+                if (B < 2 || B > 6) continue;
+
+                const A =
+                  (p2 === 0 && p3 === 1 ? 1 : 0) +
+                  (p3 === 0 && p4 === 1 ? 1 : 0) +
+                  (p4 === 0 && p5 === 1 ? 1 : 0) +
+                  (p5 === 0 && p6 === 1 ? 1 : 0) +
+                  (p6 === 0 && p7 === 1 ? 1 : 0) +
+                  (p7 === 0 && p8 === 1 ? 1 : 0) +
+                  (p8 === 0 && p9 === 1 ? 1 : 0) +
+                  (p9 === 0 && p2 === 1 ? 1 : 0);
+                if (A !== 1) continue;
+
+                if (step === 0) {
+                  if (p2 * p4 * p6 === 0 && p4 * p6 * p8 === 0) del.push(idx);
+                } else {
+                  if (p2 * p4 * p8 === 0 && p2 * p6 * p8 === 0) del.push(idx);
+                }
+              }
+            }
+            if (del.length > 0) {
+              changed = true;
+              for (let k = 0; k < del.length; k++) g[del[k]] = 0;
+            }
+          }
+          if (!changed) break;
+        }
+        return g;
+      }
+
+      function rdpSimplify(pts, epsilon) {
+        if (pts.length <= 2) return pts;
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        const dx = last[0] - first[0];
+        const dy = last[1] - first[1];
+        const lenSq = dx * dx + dy * dy;
+
+        let maxDist = 0;
+        let maxIdx = 0;
+        for (let i = 1; i < pts.length - 1; i++) {
+          let dist;
+          if (lenSq === 0) {
+            dist = Math.hypot(pts[i][0] - first[0], pts[i][1] - first[1]);
+          } else {
+            const t = ((pts[i][0] - first[0]) * dx + (pts[i][1] - first[1]) * dy) / lenSq;
+            const px = first[0] + t * dx;
+            const py = first[1] + t * dy;
+            dist = Math.hypot(pts[i][0] - px, pts[i][1] - py);
+          }
+          if (dist > maxDist) {
+            maxDist = dist;
+            maxIdx = i;
+          }
+        }
+
+        if (maxDist > epsilon) {
+          const left = rdpSimplify(pts.slice(0, maxIdx + 1), epsilon);
+          const right = rdpSimplify(pts.slice(maxIdx), epsilon);
+          return left.slice(0, -1).concat(right);
+        }
+        return [first, last];
+      }
+
+      function traceSkeletonToPolylines(skel, w, h) {
+        const deg = new Uint8Array(w * h);
+        const nodes = [];
+        const neighborsOf = new Map();
+
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          for (let x = 0; x < w; x++) {
+            const idx = row + x;
+            if (!skel[idx]) continue;
+            const nbrs = [];
+            for (let dy = -1; dy <= 1; dy++) {
+              const ny = y + dy;
+              if (ny < 0 || ny >= h) continue;
+              const nRow = ny * w;
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                const nx = x + dx;
+                if (nx >= 0 && nx < w && skel[nRow + nx]) {
+                  nbrs.push(nRow + nx);
+                }
+              }
+            }
+            deg[idx] = nbrs.length;
+            if (nbrs.length > 0) {
+              nodes.push(idx);
+              neighborsOf.set(idx, nbrs);
+            }
+          }
+        }
+
+        const visitedEdge = new Set();
+        const edgeKey = (a, b) => (a < b ? `${a}_${b}` : `${b}_${a}`);
+        const branches = [];
+
+        const walkBranch = (start, next) => {
+          const path = [[start % w, (start - (start % w)) / w]];
+          visitedEdge.add(edgeKey(start, next));
+          let cur = next;
+          while (true) {
+            path.push([cur % w, (cur - (cur % w)) / w]);
+            if (deg[cur] !== 2) break;
+            const nbrs = neighborsOf.get(cur) || [];
+            let nxt = -1;
+            for (let k = 0; k < nbrs.length; k++) {
+              if (!visitedEdge.has(edgeKey(cur, nbrs[k]))) {
+                nxt = nbrs[k];
+                break;
+              }
+            }
+            if (nxt === -1) break;
+            visitedEdge.add(edgeKey(cur, nxt));
+            cur = nxt;
+            if (cur === start) {
+              path.push([cur % w, (cur - (cur % w)) / w]);
+              break;
+            }
+          }
+          return { path, startDeg: deg[start], endDeg: deg[cur] };
+        };
+
+        // 1. Walk from all endpoints (deg === 1) and junctions (deg >= 3)
+        for (let i = 0; i < nodes.length; i++) {
+          const u = nodes[i];
+          if (deg[u] === 2) continue;
+          const nbrs = neighborsOf.get(u);
+          for (let j = 0; j < nbrs.length; j++) {
+            const v = nbrs[j];
+            if (visitedEdge.has(edgeKey(u, v))) continue;
+            const br = walkBranch(u, v);
+            // Prune tiny dead-end skeleton hairs hanging off a junction
+            const isTinySpur =
+              br.path.length < 5 &&
+              ((br.startDeg === 1 && br.endDeg >= 3) || (br.endDeg === 1 && br.startDeg >= 3));
+            if (!isTinySpur) branches.push(br.path);
+          }
+        }
+
+        // 2. Walk any remaining pure closed loops (every node had deg === 2)
+        for (let i = 0; i < nodes.length; i++) {
+          const u = nodes[i];
+          const nbrs = neighborsOf.get(u);
+          for (let j = 0; j < nbrs.length; j++) {
+            const v = nbrs[j];
+            if (!visitedEdge.has(edgeKey(u, v))) {
+              const br = walkBranch(u, v);
+              if (br.path.length >= 3) branches.push(br.path);
+            }
+          }
+        }
+
+        // Smooth & normalize each branch to [0..1] x [0..1]
+        const normX = Math.max(1, w - 1);
+        const normY = Math.max(1, h - 1);
+        return branches
+          .map((pts) => rdpSimplify(pts, 1.5))
+          .filter((pts) => pts.length >= 2)
+          .map((pts) => pts.map(([px, py]) => [px / normX, py / normY]));
+      }
+
+      function maskToVectorPaths(mask, bx, by, bw, bh) {
+        const mctx = mask.getContext("2d", { willReadFrequently: true });
+        const imgData = mctx.getImageData(bx, by, bw, bh).data;
+        const grid = new Uint8Array(bw * bh);
+
+        // Build binary grid with 1px 3x3 dilation to heal tiny breaks before bridging
+        for (let y = 0; y < bh; y++) {
+          const row = y * bw;
+          for (let x = 0; x < bw; x++) {
+            if (imgData[(row + x) * 4 + 3] > 128) {
+              for (let dy = -1; dy <= 1; dy++) {
+                const ny = y + dy;
+                if (ny < 1 || ny >= bh - 1) continue;
+                const nRow = ny * bw;
+                for (let dx = -1; dx <= 1; dx++) {
+                  const nx = x + dx;
+                  if (nx >= 1 && nx < bw - 1) grid[nRow + nx] = 1;
+                }
+              }
+            }
+          }
+        }
+
+        bridgeGridComponents(grid, bw, bh);
+        const skel = zhangSuenThin(grid, bw, bh);
+        const paths = traceSkeletonToPolylines(skel, bw, bh);
+        return { paths, aspect: bw / Math.max(1, bh) };
       }
 
       function extractPixelsFromImage(img, autoSyncCrop = false) {
@@ -1565,12 +1907,11 @@
         }
 
         if (rawCount < 16) {
-          state.extractedMaskCanvas = null;
+          state.extractedVector = null;
           state.routeMarkers = { start: null, end: null };
-          return { found: false, pixelCount: 0, app: activeApp };
+          return { found: false, pathCount: 0, app: activeApp };
         }
 
-        // 1px bridge dilation for connectivity across anti-aliasing + Strava start circle
         const bridgeMask = new Uint8Array(w * h);
         for (let y = cropY0; y < cropY1; y++) {
           const row = y * w;
@@ -1591,7 +1932,6 @@
           bridgeMask[my * w + mx] = 1;
         }
 
-        // Iterative 8-connected BFS
         const labels = new Int32Array(w * h);
         const queue = new Int32Array(w * h);
         const compCounts = [0];
@@ -1711,12 +2051,11 @@
         }
 
         if (keptPixels < 15) {
-          state.extractedMaskCanvas = null;
+          state.extractedVector = null;
           state.routeMarkers = { start: null, end: null };
-          return { found: false, pixelCount: 0, app: activeApp };
+          return { found: false, pathCount: 0, app: activeApp };
         }
 
-        // Validate start/end markers are near the kept route bounding box
         const markerNear = (pt) =>
           pt &&
           pt.x >= minX - proxMargin &&
@@ -1727,39 +2066,38 @@
         const validStart = markerNear(rawStartPt) ? rawStartPt : null;
         const validEnd = markerNear(rawEndPt) ? rawEndPt : null;
 
-        if (validStart) {
-          minX = Math.min(minX, validStart.x);
-          maxX = Math.max(maxX, validStart.x);
-          minY = Math.min(minY, validStart.y);
-          maxY = Math.max(maxY, validStart.y);
-        }
-        if (validEnd) {
-          minX = Math.min(minX, validEnd.x);
-          maxX = Math.max(maxX, validEnd.x);
-          minY = Math.min(minY, validEnd.y);
-          maxY = Math.max(maxY, validEnd.y);
-        }
-
         mctx.putImageData(out, 0, 0);
 
-        const pad = 12;
+        const pad = 6;
         const bx = Math.max(0, minX - pad);
         const by = Math.max(0, minY - pad);
         const bw = Math.min(w - bx, (maxX - minX) + pad * 2 + 1);
         const bh = Math.min(h - by, (maxY - minY) + pad * 2 + 1);
 
-        const cropped = document.createElement("canvas");
-        cropped.width = bw;
-        cropped.height = bh;
-        cropped.getContext("2d").drawImage(mask, bx, by, bw, bh, 0, 0, bw, bh);
+        const vector = maskToVectorPaths(mask, bx, by, bw, bh);
+        if (!vector.paths.length) {
+          state.extractedVector = null;
+          state.routeMarkers = { start: null, end: null };
+          return { found: false, pathCount: 0, app: activeApp };
+        }
 
-        state.extractedMaskCanvas = cropped;
+        state.extractedVector = vector;
         state.routeMarkers = {
-          start: validStart ? { x: (validStart.x - bx) / bw, y: (validStart.y - by) / bh } : null,
-          end: validEnd ? { x: (validEnd.x - bx) / bw, y: (validEnd.y - by) / bh } : null
+          start: validStart
+            ? {
+                x: Math.max(0, Math.min(1, (validStart.x - bx) / Math.max(1, bw - 1))),
+                y: Math.max(0, Math.min(1, (validStart.y - by) / Math.max(1, bh - 1)))
+              }
+            : null,
+          end: validEnd
+            ? {
+                x: Math.max(0, Math.min(1, (validEnd.x - bx) / Math.max(1, bw - 1))),
+                y: Math.max(0, Math.min(1, (validEnd.y - by) / Math.max(1, bh - 1)))
+              }
+            : null
         };
 
-        return { found: true, pixelCount: keptPixels, app: activeApp };
+        return { found: true, pathCount: vector.paths.length, app: activeApp };
       }
 
       // 100% On-Device Local OCR (Lazy-loaded Tesseract.js v5)
@@ -1961,7 +2299,7 @@
         const appLabel = state.detectedApp === "garmin" ? "Garmin" : state.detectedApp === "strava" ? "Strava" : "Run";
         setStatus(
           pixelRes && pixelRes.found
-            ? `${appLabel} route traced — reading stats...`
+            ? `${appLabel} outline traced — reading stats...`
             : "Reading stats locally..."
         );
 
@@ -1972,31 +2310,25 @@
           const parsed = parseWorkoutStatsFromOcr(data && data.text ? data.text : "", state.detectedApp);
 
           let filled = 0;
-          const applyField = (val, inputId, checkId) => {
+          const setVal = (val, inputId, checkId, autoCheck = false) => {
             if (!val) return;
             document.getElementById(inputId).value = val;
-            document.getElementById(checkId).checked = true;
+            if (autoCheck) document.getElementById(checkId).checked = true;
             filled++;
           };
 
-          applyField(parsed.distance, "valDistance", "showDistance");
-          applyField(parsed.pace, "valPace", "showPace");
-          applyField(parsed.time, "valTime", "showTime");
-          applyField(parsed.hr, "valHr", "showHr");
-          applyField(parsed.calories, "valCal", "showCal");
-          if (parsed.elevation) {
-            applyField(parsed.elevation, "valElev", "showElev");
-          } else {
-            document.getElementById("showElev").checked = false;
-          }
-          if (parsed.title) {
-            applyField(parsed.title, "valTitle", "showTitle");
-          }
+          setVal(parsed.distance, "valDistance", "showDistance", true);
+          setVal(parsed.pace, "valPace", "showPace", true);
+          setVal(parsed.time, "valTime", "showTime", true);
+          setVal(parsed.hr, "valHr", "showHr", false);
+          setVal(parsed.calories, "valCal", "showCal", false);
+          setVal(parsed.elevation, "valElev", "showElev", false);
+          setVal(parsed.title, "valTitle", "showTitle", false);
 
           renderSticker();
 
           const routePart = pixelRes && pixelRes.found
-            ? `${appLabel} traced (${pixelRes.pixelCount} px)`
+            ? `${appLabel} outline (${pixelRes.pathCount} smooth paths)`
             : pixelRes
               ? "No route matched"
               : `${appLabel} route kept`;
@@ -2009,7 +2341,7 @@
           }
         } catch (err) {
           if (pixelRes && pixelRes.found) {
-            setStatus(`${appLabel} traced · edit stats below`, "warning");
+            setStatus(`${appLabel} outline traced · edit stats below`, "warning");
           } else {
             setStatus("Adjust Sensitivity or Crop in Tune", "error");
           }
@@ -2019,7 +2351,28 @@
         }
       }
 
-      // Canvas Drawing Helpers
+      // Color & Drawing Helpers
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean, 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function getPaletteFromColor(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const isDarkInk = lum < 0.18;
+        return {
+          stroke: hex,
+          glow: `rgba(${r}, ${g}, ${b}, 0.85)`,
+          text: isDarkInk ? "#0f172a" : "#ffffff",
+          muted: isDarkInk ? "rgba(15, 23, 42, 0.72)" : "rgba(226, 232, 240, 0.85)",
+          shadow: isDarkInk ? "rgba(255, 255, 255, 0.5)" : "rgba(0, 0, 0, 0.75)",
+          dotStart: "#34d399",
+          dotEnd: hex
+        };
+      }
+
       function drawRoundedRect(x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -2031,17 +2384,21 @@
         ctx.closePath();
       }
 
-      function drawElixirDroplet(x, y, size) {
+      function drawElixirDroplet(x, y, size, colorHex) {
         ctx.save();
         ctx.translate(x, y);
         const s = size / 32;
         ctx.scale(s, s);
 
         const grad = ctx.createLinearGradient(6, 3, 26, 29);
-        grad.addColorStop(0, "#a855f7");
-        grad.addColorStop(0.4, "#6d28d9");
-        grad.addColorStop(0.76, "#312e81");
-        grad.addColorStop(1, "#1e3a8a");
+        if (colorHex.toLowerCase() === "#a855f7") {
+          grad.addColorStop(0, "#a855f7");
+          grad.addColorStop(0.45, "#6d28d9");
+          grad.addColorStop(1, "#1e3a8a");
+        } else {
+          grad.addColorStop(0, colorHex);
+          grad.addColorStop(1, colorHex);
+        }
 
         ctx.beginPath();
         ctx.moveTo(16, 2.5);
@@ -2056,7 +2413,7 @@
         ctx.beginPath();
         ctx.moveTo(12.2, 19.5);
         ctx.quadraticCurveTo(12.2, 23.8, 16, 25.2);
-        ctx.strokeStyle = "rgba(196, 181, 253, 0.85)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
         ctx.lineWidth = 2.1;
         ctx.lineCap = "round";
         ctx.stroke();
@@ -2064,45 +2421,42 @@
         ctx.restore();
       }
 
-      function drawStartMarker(x, y, radius, theme) {
+      function drawStartMarker(x, y, radius, palette) {
         ctx.save();
-        // Luminous outer ring
-        ctx.shadowColor = "rgba(52, 211, 153, 0.95)";
-        ctx.shadowBlur = Math.max(8, state.glow * 0.9);
-        ctx.fillStyle = "#090d18";
-        ctx.beginPath();
-        ctx.arc(x, y, radius + 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Emerald start circle
-        ctx.fillStyle = theme.dotStart;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Crisp white play triangle inside
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "#ffffff";
-        const r = radius * 0.48;
-        ctx.beginPath();
-        ctx.moveTo(x - r * 0.55, y - r * 0.85);
-        ctx.lineTo(x + r * 0.95, y);
-        ctx.lineTo(x - r * 0.55, y + r * 0.85);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawEndMarker(x, y, radius, theme) {
-        ctx.save();
-        ctx.shadowColor = theme.glow;
-        ctx.shadowBlur = Math.max(8, state.glow * 0.9);
+        ctx.shadowColor = state.glow > 0 ? "rgba(52, 211, 153, 0.85)" : "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = state.glow > 0 ? Math.max(8, state.glow * 0.9) : 6;
         ctx.fillStyle = "#090d18";
         ctx.beginPath();
         ctx.arc(x, y, radius + 2.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = theme.dotEnd;
+        ctx.fillStyle = palette.dotStart;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffffff";
+        const r = radius * 0.48;
+        ctx.beginPath();
+        ctx.moveTo(x - r * 0.52, y - r * 0.82);
+        ctx.lineTo(x + r * 0.92, y);
+        ctx.lineTo(x - r * 0.52, y + r * 0.82);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawEndMarker(x, y, radius, palette) {
+        ctx.save();
+        ctx.shadowColor = state.glow > 0 ? palette.glow : "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = state.glow > 0 ? Math.max(8, state.glow * 0.9) : 6;
+        ctx.fillStyle = "#090d18";
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = palette.dotEnd;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -2133,128 +2487,88 @@
           const value = document.getElementById(valId).value.trim();
           if (value) items.push({ key, label, value });
         };
-        addIf("showDistance", "valDistance", "DISTANCE", "distance");
-        addIf("showPace", "valPace", "AVG PACE", "pace");
-        addIf("showTime", "valTime", "MOVING TIME", "time");
-        addIf("showHr", "valHr", "AVG HR", "hr");
-        addIf("showCal", "valCal", "CALORIES", "cal");
-        addIf("showElev", "valElev", "ELEVATION", "elev");
+        addIf("showDistance", "valDistance", "Distance", "distance");
+        addIf("showPace", "valPace", "Pace", "pace");
+        addIf("showTime", "valTime", "Time", "time");
+        addIf("showHr", "valHr", "Avg HR", "hr");
+        addIf("showCal", "valCal", "Calories", "cal");
+        addIf("showElev", "valElev", "Elevation", "elev");
         return items;
       }
 
-      function drawRouteInBox(boxX, boxY, boxW, boxH, theme) {
-        const effThickness = Math.max(3, state.thickness);
-        const effGlow = state.glow;
+      function drawSmoothPolylines(paths, ox, oy, dw, dh, palette) {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = palette.stroke;
+        ctx.lineWidth = Math.max(3, state.thickness);
+        ctx.shadowColor = state.glow > 0 ? palette.glow : "transparent";
+        ctx.shadowBlur = state.glow > 0 ? state.glow * 1.5 : 0;
 
-        if (state.extractedMaskCanvas) {
-          const src = state.extractedMaskCanvas;
-          const scale = Math.min(boxW / src.width, boxH / src.height);
-          const dw = Math.max(1, Math.round(src.width * scale));
-          const dh = Math.max(1, Math.round(src.height * scale));
-          const dx = Math.round(boxX + (boxW - dw) / 2);
-          const dy = Math.round(boxY + (boxH - dh) / 2);
-
-          const radius = Math.max(0, (effThickness - 5) * 0.42);
-          const pad = Math.ceil(radius) + 2;
-          const sw = dw + pad * 2;
-          const sh = dh + pad * 2;
-
-          const strokeCanvas = document.createElement("canvas");
-          strokeCanvas.width = sw;
-          strokeCanvas.height = sh;
-          const sctx = strokeCanvas.getContext("2d");
-
-          if (radius <= 0.35) {
-            sctx.drawImage(src, pad, pad, dw, dh);
+        for (const pts of paths) {
+          if (pts.length < 2) continue;
+          const mapped = pts.map(([nx, ny]) => [ox + nx * dw, oy + ny * dh]);
+          ctx.beginPath();
+          ctx.moveTo(mapped[0][0], mapped[0][1]);
+          if (mapped.length === 2) {
+            ctx.lineTo(mapped[1][0], mapped[1][1]);
           } else {
-            const steps = radius > 3 ? 12 : 8;
-            sctx.drawImage(src, pad, pad, dw, dh);
-            for (let i = 0; i < steps; i++) {
-              const angle = (i / steps) * Math.PI * 2;
-              sctx.drawImage(src, pad + Math.cos(angle) * radius, pad + Math.sin(angle) * radius, dw, dh);
+            for (let i = 1; i < mapped.length - 1; i++) {
+              const xc = (mapped[i][0] + mapped[i + 1][0]) / 2;
+              const yc = (mapped[i][1] + mapped[i + 1][1]) / 2;
+              ctx.quadraticCurveTo(mapped[i][0], mapped[i][1], xc, yc);
             }
+            const last = mapped[mapped.length - 1];
+            ctx.lineTo(last[0], last[1]);
           }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
-          sctx.globalCompositeOperation = "source-in";
-          sctx.fillStyle = theme.stroke;
-          sctx.fillRect(0, 0, sw, sh);
+      function drawRouteInBox(boxX, boxY, boxW, boxH, palette) {
+        const effThickness = Math.max(3, state.thickness);
 
-          const coreCanvas = document.createElement("canvas");
-          coreCanvas.width = dw;
-          coreCanvas.height = dh;
-          const cctx = coreCanvas.getContext("2d");
-          cctx.drawImage(src, 0, 0, dw, dh);
-          cctx.globalCompositeOperation = "source-in";
-          cctx.fillStyle = theme.core;
-          cctx.fillRect(0, 0, dw, dh);
+        if (state.extractedVector && state.extractedVector.paths.length > 0) {
+          const aspect = state.extractedVector.aspect || 1;
+          let dw = boxW;
+          let dh = boxW / aspect;
+          if (dh > boxH) {
+            dh = boxH;
+            dw = boxH * aspect;
+          }
+          const dx = boxX + (boxW - dw) / 2;
+          const dy = boxY + (boxH - dh) / 2;
 
-          ctx.save();
-          ctx.shadowColor = theme.glow;
-          ctx.shadowBlur = effGlow * 1.65;
-          ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
-          ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
-          ctx.shadowBlur = 0;
-          ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
-          ctx.globalAlpha = 0.75;
-          ctx.drawImage(coreCanvas, dx, dy);
-          ctx.restore();
+          drawSmoothPolylines(state.extractedVector.paths, dx, dy, dw, dh, palette);
 
           if (state.showStartMarker) {
-            const markerR = Math.max(9, effThickness * 1.05);
+            const markerR = Math.max(9, effThickness * 0.92);
             if (state.routeMarkers.start) {
-              drawStartMarker(dx + state.routeMarkers.start.x * dw, dy + state.routeMarkers.start.y * dh, markerR, theme);
+              drawStartMarker(dx + state.routeMarkers.start.x * dw, dy + state.routeMarkers.start.y * dh, markerR, palette);
             }
             if (state.routeMarkers.end) {
-              drawEndMarker(dx + state.routeMarkers.end.x * dw, dy + state.routeMarkers.end.y * dh, markerR * 0.72, theme);
+              drawEndMarker(dx + state.routeMarkers.end.x * dw, dy + state.routeMarkers.end.y * dh, markerR * 0.72, palette);
             }
           }
           return;
         }
 
-        // Vector sample route with uniform square scaling
+        // Sample Vector Route
         const size = Math.min(boxW, boxH);
         const ox = boxX + (boxW - size) / 2;
         const oy = boxY + (boxH - size) / 2;
-        const pts = state.aiPoints.map(([nx, ny]) => [ox + nx * size, oy + ny * size]);
-
-        const tracePath = () => {
-          ctx.beginPath();
-          ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let i = 1; i < pts.length - 1; i++) {
-            const xc = (pts[i][0] + pts[i + 1][0]) / 2;
-            const yc = (pts[i][1] + pts[i + 1][1]) / 2;
-            ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
-          }
-          const last = pts[pts.length - 1];
-          ctx.lineTo(last[0], last[1]);
-        };
-
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
-        tracePath();
-        ctx.strokeStyle = theme.stroke;
-        ctx.lineWidth = effThickness;
-        ctx.shadowColor = theme.glow;
-        ctx.shadowBlur = effGlow * 1.8;
-        ctx.stroke();
-
-        tracePath();
-        ctx.strokeStyle = theme.core;
-        ctx.lineWidth = Math.max(2, effThickness * 0.32);
-        ctx.shadowBlur = effGlow * 0.6;
-        ctx.stroke();
-        ctx.restore();
+        drawSmoothPolylines([state.aiPoints], ox, oy, size, size, palette);
 
         if (state.showStartMarker) {
-          const markerR = Math.max(9, effThickness * 1.05);
-          drawStartMarker(pts[0][0], pts[0][1], markerR, theme);
-          drawEndMarker(pts[pts.length - 1][0], pts[pts.length - 1][1], markerR * 0.72, theme);
+          const markerR = Math.max(9, effThickness * 0.92);
+          drawStartMarker(ox + state.aiPoints[0][0] * size, oy + state.aiPoints[0][1] * size, markerR, palette);
+          const lastPt = state.aiPoints[state.aiPoints.length - 1];
+          drawEndMarker(ox + lastPt[0] * size, oy + lastPt[1] * size, markerR * 0.72, palette);
         }
       }
 
-      function drawGlassMetricsBox(boxX, boxY, boxW, boxTotalH, boxes, theme) {
+      function drawGlassMetricsBox(boxX, boxY, boxW, boxTotalH, boxes, palette) {
         if (boxes.length === 0) return;
 
         const useTwoRows = boxes.length > 3;
@@ -2264,7 +2578,7 @@
         const colW = boxW / cols;
 
         drawRoundedRect(boxX, boxY, boxW, boxTotalH, 20);
-        ctx.fillStyle = "rgba(9, 13, 24, 0.74)";
+        ctx.fillStyle = "rgba(9, 13, 24, 0.78)";
         ctx.fill();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1.5;
@@ -2297,28 +2611,28 @@
 
           const cellPadX = 24;
           const maxCellW = colW - cellPadX * 1.6;
-          const valColor = idx === 0 ? theme.accentVal : idx === 1 ? theme.secondaryVal : "#ffffff";
+          const valColor = idx === 0 ? palette.stroke : "#ffffff";
 
-          ctx.fillStyle = theme.label;
-          fitFont(st.label, maxCellW, 15, 11, 700);
-          ctx.fillText(st.label, cx + cellPadX, cy + Math.round(rowH * 0.37), maxCellW);
+          ctx.fillStyle = "rgba(148, 163, 184, 0.92)";
+          fitFont(st.label.toUpperCase(), maxCellW, 15, 11, 700);
+          ctx.fillText(st.label.toUpperCase(), cx + cellPadX, cy + Math.round(rowH * 0.37), maxCellW);
 
-          ctx.fillStyle = valColor;
+          ctx.fillStyle = valColor === "#0f172a" ? "#ffffff" : valColor;
           fitFont(st.value, maxCellW, cols >= 3 ? 28 : 32, 18, 800);
           ctx.fillText(st.value, cx + cellPadX, cy + Math.round(rowH * 0.74), maxCellW);
         });
         ctx.restore();
       }
 
-      // Render 100% Transparent Sticker
+      // Render Transparent Sticker
       function renderSticker(debouncePreview = false) {
-        const theme = THEMES[state.theme] || THEMES.elixir;
+        const palette = getPaletteFromColor(state.routeColor);
         const stats = getAllSelectedStats();
         const showTitle = document.getElementById("showTitle").checked;
         const titleText = document.getElementById("valTitle").value.trim();
         const hasTitle = showTitle && titleText.length > 0;
         const showBrand = document.getElementById("showBrand").checked;
-        const handleText = (valHandleEl.value || "").trim();
+        const brandText = (valHandleEl.value || "").trim();
 
         const W = 1080;
         const H = state.layout === "side" ? 760 : 1080;
@@ -2326,7 +2640,77 @@
         canvas.height = H;
         ctx.clearRect(0, 0, W, H);
 
-        if (state.layout === "glass") {
+        if (state.layout === "clean") {
+          // Strava-inspired transparent sticker: crisp outline + bold ELIXIR wordmark + clean stats row
+          const topPad = 76;
+          const rows = stats.length === 0 ? 0 : stats.length <= 3 ? 1 : 2;
+          const statsH = rows === 0 ? 0 : rows === 1 ? 130 : 250;
+          const brandH = showBrand && brandText ? 92 : 0;
+          const titleH = hasTitle ? 46 : 0;
+          const routeH = Math.max(240, H - topPad - statsH - brandH - titleH - 76);
+
+          drawRouteInBox(110, topPad, W - 220, routeH, palette);
+
+          let curY = topPad + routeH + 46;
+
+          ctx.save();
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.shadowColor = palette.shadow;
+          ctx.shadowBlur = 10;
+
+          if (showBrand && brandText) {
+            const label = brandText.toUpperCase();
+            ctx.font = `800 50px "Plus Jakarta Sans", -apple-system, sans-serif`;
+            const textW = ctx.measureText(label).width;
+            const dropSz = 42;
+            const gap = 14;
+            const totalW = dropSz + gap + textW;
+            const startX = (W - totalW) / 2;
+
+            drawElixirDroplet(startX, curY - dropSz / 2 - 2, dropSz, state.routeColor);
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = palette.text;
+            ctx.fillText(label, startX + dropSz + gap, curY);
+            curY += 64;
+          }
+
+          if (hasTitle) {
+            ctx.textAlign = "center";
+            ctx.fillStyle = palette.muted;
+            fitFont(titleText.toUpperCase(), W - 160, 24, 16, 700);
+            ctx.fillText(titleText.toUpperCase(), W / 2, curY, W - 160);
+            curY += 46;
+          }
+
+          if (stats.length > 0) {
+            const cols = Math.min(stats.length, 3);
+            const rowGap = 118;
+            const startY = curY + 26;
+
+            stats.forEach((s, idx) => {
+              const row = Math.floor(idx / cols);
+              const col = idx % cols;
+              const itemsInRow = row === rows - 1 ? stats.length - row * cols : cols;
+              const colWidth = Math.min(310, (W - 120) / itemsInRow);
+              const rowStartX = (W - colWidth * itemsInRow) / 2;
+              const maxCellW = colWidth - 24;
+              const cx = rowStartX + colWidth * col + colWidth / 2;
+              const cy = startY + row * rowGap;
+
+              ctx.textAlign = "center";
+              ctx.fillStyle = palette.muted;
+              fitFont(s.label, maxCellW, 24, 16, 600);
+              ctx.fillText(s.label, cx, cy - 26, maxCellW);
+
+              ctx.fillStyle = palette.text;
+              fitFont(s.value, maxCellW, itemsInRow >= 3 ? 46 : 54, 24, 800);
+              ctx.fillText(s.value, cx, cy + 20, maxCellW);
+            });
+          }
+          ctx.restore();
+        } else if (state.layout === "glass") {
           const padX = 64;
           const boxW = W - padX * 2;
           const heroStat = stats.find((st) => st.key === "distance") || stats[0] || null;
@@ -2337,45 +2721,33 @@
           const boxY = H - 56 - boxTotalH;
 
           let topY = 58;
-          if (showBrand) {
-            drawElixirDroplet(padX, topY - 26, 36);
+          if (showBrand && brandText) {
+            drawElixirDroplet(padX, topY - 26, 36, state.routeColor);
             ctx.save();
             ctx.textBaseline = "alphabetic";
             ctx.textAlign = "left";
-            ctx.shadowColor = "rgba(0,0,0,0.75)";
-            ctx.shadowBlur = 14;
-            ctx.fillStyle = "#ffffff";
+            ctx.shadowColor = palette.shadow;
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = palette.text;
             ctx.font = `800 32px "Plus Jakarta Sans", -apple-system, sans-serif`;
-            ctx.fillText("Elixir", padX + 42, topY + 4);
+            ctx.fillText(brandText, padX + 42, topY + 4);
             ctx.restore();
-
-            if (handleText) {
-              ctx.save();
-              ctx.textBaseline = "alphabetic";
-              ctx.textAlign = "right";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
-              ctx.shadowBlur = 14;
-              ctx.fillStyle = "#e2e8f0";
-              ctx.font = `600 22px "Plus Jakarta Sans", -apple-system, sans-serif`;
-              ctx.fillText(handleText, W - padX, topY + 2);
-              ctx.restore();
-            }
             topY += 46;
           }
 
           const heroBlock = (heroStat ? 128 : 0) + (hasTitle ? 34 : 0);
           const routeH = Math.max(180, (boxStats.length > 0 ? boxY - 28 : H - 64) - topY - heroBlock);
-          drawRouteInBox(padX + 40, topY, boxW - 80, routeH, theme);
+          drawRouteInBox(padX + 40, topY, boxW - 80, routeH, palette);
 
           ctx.save();
           ctx.textBaseline = "alphabetic";
           ctx.textAlign = "center";
-          ctx.shadowColor = "rgba(0,0,0,0.82)";
-          ctx.shadowBlur = 18;
+          ctx.shadowColor = palette.shadow;
+          ctx.shadowBlur = 16;
 
           let curY = topY + routeH + 34;
           if (hasTitle) {
-            ctx.fillStyle = "rgba(226, 232, 240, 0.94)";
+            ctx.fillStyle = palette.muted;
             fitFont(titleText.toUpperCase(), boxW, 20, 14, 700);
             ctx.fillText(titleText.toUpperCase(), W / 2, curY, boxW);
             curY += 72;
@@ -2384,144 +2756,100 @@
           }
 
           if (heroStat) {
-            ctx.fillStyle = theme.hero;
+            ctx.fillStyle = palette.text;
             fitFont(heroStat.value, boxW, 80, 40, 800);
             ctx.fillText(heroStat.value, W / 2, curY, boxW);
           }
           ctx.restore();
 
-          drawGlassMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme);
-        } else {
+          drawGlassMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, palette);
+        } else if (state.layout === "minimal") {
           ctx.save();
           ctx.textBaseline = "middle";
+          let topY = 66;
+          if (hasTitle) {
+            ctx.textAlign = "center";
+            ctx.fillStyle = palette.muted;
+            ctx.shadowColor = palette.shadow;
+            ctx.shadowBlur = 10;
+            fitFont(titleText, W - 140, 28, 18, 700);
+            ctx.fillText(titleText, W / 2, topY, W - 140);
+            topY += 44;
+          }
 
-          if (state.layout === "stack") {
-            let topY = 66;
-            if (hasTitle) {
+          const statsBlock = stats.length > 0 ? 195 : 0;
+          const routeH = H - topY - statsBlock - 58;
+          drawRouteInBox(120, topY, W - 240, routeH, palette);
+
+          if (stats.length > 0) {
+            const y = H - 115;
+            const colW = (W - 96) / stats.length;
+            const maxCellW = colW - 22;
+            const startValPx = stats.length <= 2 ? 54 : stats.length === 3 ? 46 : stats.length === 4 ? 38 : 32;
+
+            stats.forEach((s, idx) => {
+              const cx = 48 + colW * idx + colW / 2;
               ctx.textAlign = "center";
-              ctx.fillStyle = theme.hero;
-              ctx.shadowColor = "rgba(0,0,0,0.7)";
-              ctx.shadowBlur = 12;
-              fitFont(titleText, W - 140, 30, 18, 700);
-              ctx.fillText(titleText, W / 2, topY, W - 140);
-              topY += 46;
-            }
+              ctx.shadowColor = palette.shadow;
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = palette.muted;
+              fitFont(s.label, maxCellW, stats.length >= 4 ? 19 : 22, 14, 600);
+              ctx.fillText(s.label, cx, y - 26, maxCellW);
 
-            const rows = stats.length === 0 ? 0 : stats.length <= 3 ? 1 : 2;
-            const statsHeight = rows === 0 ? 0 : rows === 1 ? 190 : 320;
-            const routeH = H - topY - statsHeight - 64;
-            drawRouteInBox(100, topY, W - 200, routeH, theme);
+              ctx.fillStyle = palette.text;
+              fitFont(s.value, maxCellW, startValPx, 20, 800);
+              ctx.fillText(s.value, cx, y + 18, maxCellW);
+            });
+          }
+          ctx.restore();
+        } else if (state.layout === "side") {
+          ctx.save();
+          ctx.textBaseline = "middle";
+          const hasStats = stats.length > 0;
+          const routeBoxW = hasStats || hasTitle ? 480 : W - 160;
+          const routeBoxX = hasStats || hasTitle ? 56 : 80;
+          drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, palette);
 
-            if (stats.length > 0) {
-              const cols = Math.min(stats.length, 3);
-              const rowGap = 132;
-              const startY = topY + routeH + 74;
+          if (hasStats || hasTitle) {
+            const x = 584;
+            const maxRightW = W - x - 52;
+            const titleSpace = hasTitle ? 52 : 0;
+            const stepY = stats.length > 0 ? Math.min(114, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
+            const totalBlockH = titleSpace + stats.length * stepY;
+            let y = Math.round((H - totalBlockH) / 2);
 
-              stats.forEach((s, idx) => {
-                const row = Math.floor(idx / cols);
-                const col = idx % cols;
-                const itemsInRow = row === rows - 1 ? stats.length - row * cols : cols;
-                const colWidth = (W - 120) / itemsInRow;
-                const maxCellW = colWidth - 28;
-                const cx = 60 + colWidth * col + colWidth / 2;
-                const cy = startY + row * rowGap;
-
-                ctx.textAlign = "center";
-                ctx.shadowColor = "rgba(0,0,0,0.78)";
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = theme.hero;
-                fitFont(s.label, maxCellW, 22, 15, 700);
-                ctx.fillText(s.label, cx, cy - 28, maxCellW);
-
-                ctx.fillStyle = theme.text;
-                fitFont(s.value, maxCellW, itemsInRow === 3 ? 50 : 56, 24, 800);
-                ctx.fillText(s.value, cx, cy + 20, maxCellW);
-              });
-            }
-          } else if (state.layout === "minimal") {
-            let topY = 66;
             if (hasTitle) {
-              ctx.textAlign = "center";
-              ctx.fillStyle = theme.hero;
-              ctx.shadowColor = "rgba(0,0,0,0.7)";
-              ctx.shadowBlur = 12;
-              fitFont(titleText, W - 140, 28, 18, 700);
-              ctx.fillText(titleText, W / 2, topY, W - 140);
-              topY += 44;
+              ctx.textAlign = "left";
+              ctx.shadowColor = palette.shadow;
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = palette.muted;
+              fitFont(titleText, maxRightW, 26, 18, 700);
+              ctx.fillText(titleText, x, y + 16, maxRightW);
+              y += titleSpace;
             }
 
-            const statsBlock = stats.length > 0 ? 195 : 0;
-            const routeH = H - topY - statsBlock - 58;
-            drawRouteInBox(120, topY, W - 240, routeH, theme);
-
-            if (stats.length > 0) {
-              const y = H - 115;
-              const colW = (W - 96) / stats.length;
-              const maxCellW = colW - 22;
-              const startValPx = stats.length <= 2 ? 54 : stats.length === 3 ? 46 : stats.length === 4 ? 38 : 32;
-
-              stats.forEach((s, idx) => {
-                const cx = 48 + colW * idx + colW / 2;
-                ctx.textAlign = "center";
-                ctx.shadowColor = "rgba(0,0,0,0.78)";
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = theme.hero;
-                fitFont(s.label, maxCellW, stats.length >= 4 ? 18 : 21, 14, 700);
-                ctx.fillText(s.label, cx, y - 26, maxCellW);
-
-                ctx.fillStyle = theme.text;
-                fitFont(s.value, maxCellW, startValPx, 20, 800);
-                ctx.fillText(s.value, cx, y + 18, maxCellW);
-              });
-            }
-          } else if (state.layout === "side") {
-            const hasStats = stats.length > 0;
-            const routeBoxW = hasStats || hasTitle ? 480 : W - 160;
-            const routeBoxX = hasStats || hasTitle ? 56 : 80;
-            drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, theme);
-
-            if (hasStats || hasTitle) {
-              const x = 584;
-              const maxRightW = W - x - 52;
-              const titleSpace = hasTitle ? 52 : 0;
-              const stepY = stats.length > 0 ? Math.min(114, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
-              const totalBlockH = titleSpace + stats.length * stepY;
-              let y = Math.round((H - totalBlockH) / 2);
-
-              if (hasTitle) {
+            if (hasStats) {
+              const startValPx = stats.length <= 3 ? 50 : stats.length === 4 ? 42 : 34;
+              const labelOffset = Math.round(stepY * 0.28);
+              const valOffset = Math.round(stepY * 0.68);
+              stats.forEach((s) => {
                 ctx.textAlign = "left";
-                ctx.shadowColor = "rgba(0,0,0,0.78)";
-                ctx.shadowBlur = 12;
-                ctx.fillStyle = theme.hero;
-                fitFont(titleText, maxRightW, 26, 18, 700);
-                ctx.fillText(titleText, x, y + 16, maxRightW);
-                y += titleSpace;
-              }
+                ctx.shadowColor = palette.shadow;
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = palette.muted;
+                fitFont(s.label, maxRightW, stats.length >= 4 ? 19 : 21, 14, 600);
+                ctx.fillText(s.label, x, y + labelOffset, maxRightW);
 
-              if (hasStats) {
-                const startValPx = stats.length <= 3 ? 50 : stats.length === 4 ? 42 : 34;
-                const labelOffset = Math.round(stepY * 0.28);
-                const valOffset = Math.round(stepY * 0.68);
-                stats.forEach((s) => {
-                  ctx.textAlign = "left";
-                  ctx.shadowColor = "rgba(0,0,0,0.78)";
-                  ctx.shadowBlur = 14;
-                  ctx.fillStyle = theme.hero;
-                  fitFont(s.label, maxRightW, stats.length >= 4 ? 19 : 21, 14, 700);
-                  ctx.fillText(s.label, x, y + labelOffset, maxRightW);
-
-                  ctx.fillStyle = theme.text;
-                  fitFont(s.value, maxRightW, startValPx, 22, 800);
-                  ctx.fillText(s.value, x, y + valOffset, maxRightW);
-                  y += stepY;
-                });
-              }
+                ctx.fillStyle = palette.text;
+                fitFont(s.value, maxRightW, startValPx, 22, 800);
+                ctx.fillText(s.value, x, y + valOffset, maxRightW);
+                y += stepY;
+              });
             }
           }
           ctx.restore();
         }
 
-        // Sync live transparent PNG to <img> for direct long-press Save to Photos / Copy
         clearTimeout(previewSyncTimer);
         if (debouncePreview) {
           previewSyncTimer = setTimeout(syncPreviewImage, 55);
@@ -2545,7 +2873,6 @@
         } catch (_) {}
       }
 
-      // Export Helpers (Seamless Save to Photos & IG Copy)
       function canvasToBlob() {
         return new Promise((resolve, reject) => {
           canvas.toBlob((blob) => {
@@ -2560,7 +2887,6 @@
           const blob = await canvasToBlob();
           const file = new File([blob], "elixir-run-sticker.png", { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            // Pass ONLY { files } so iOS Share Sheet highlights "Save Image" directly to Photos
             await navigator.share({ files: [file] });
             showToast("Saved / Shared!");
             return;
@@ -2569,7 +2895,6 @@
           if (err && err.name === "AbortError") return;
         }
 
-        // Desktop / unsupported browser fallback: download PNG directly
         try {
           const blob = await canvasToBlob();
           const url = URL.createObjectURL(blob);

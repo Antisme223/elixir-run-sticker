@@ -1,4 +1,4 @@
-const CACHE_NAME = "elixir-sticker-v3";
+const CACHE_NAME = "elixir-sticker-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
