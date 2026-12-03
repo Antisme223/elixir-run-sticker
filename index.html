@@ -7,28 +7,32 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Elixir Sticker" />
-  <meta name="theme-color" content="#0d0714" />
+  <meta name="theme-color" content="#07090e" />
   <title>Elixir Run Sticker</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23160a24'/%3E%3Cpath d='M25 75 C30 50, 45 60, 52 42 C58 26, 70 35, 76 22' fill='none' stroke='%23c084fc' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='76' cy='22' r='6' fill='%23f0abfc'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='6' y1='3' x2='26' y2='29' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='40%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2.5C16 2.5 6.5 13.2 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.2 16 2.5 16 2.5Z' fill='url(%23g)'/%3E%3Cpath d='M12.2 19.5C12.2 22.2 13.8 24.4 16 25.2' stroke='%23c4b5fd' stroke-opacity='0.8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0d0714;
-      --surface: #170e24;
-      --surface-2: #221536;
-      --surface-3: #2c1b46;
-      --border: #362254;
-      --text: #f5f0ff;
-      --muted: #a692c4;
+      --bg: #07090e;
+      --surface: #0e1320;
+      --surface-2: #151c30;
+      --surface-3: #1e2842;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(192, 132, 252, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #a855f7;
       --accent-glow: #c084fc;
-      --accent-dark: #6b21a8;
+      --accent-indigo: #4338ca;
+      --emerald: #34d399;
       --warn: #fbbf24;
-      --danger: #f43f5e;
-      --ok: #34d399;
-      --radius: 16px;
+      --danger: #fb7185;
+      --radius: 18px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
@@ -47,8 +51,11 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #23113a 0%, var(--bg) 55%);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% -10%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(49, 46, 129, 0.22) 0%, transparent 42%),
+        linear-gradient(160deg, #07090e 0%, #0d1322 60%, #070a12 100%);
       color: var(--text);
       min-height: 100vh;
       min-height: 100dvh;
@@ -62,7 +69,7 @@
     }
 
     .app-shell {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -83,18 +90,20 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4c1d95, #a855f7);
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(30, 58, 138, 0.28));
+      border: 1px solid rgba(192, 132, 252, 0.35);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
     }
 
     .brand h1 {
       font-size: 1.08rem;
+      font-weight: 800;
       margin: 0;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -111,53 +120,37 @@
       text-overflow: ellipsis;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .header-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      min-height: 40px;
-      padding: 8px 12px;
-      border-radius: 11px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+    .offline-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #a7f3d0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
-    .header-btn:active {
-      transform: scale(0.97);
-    }
-
-    .key-dot {
-      width: 8px;
-      height: 8px;
+    .offline-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #5b467a;
-      display: inline-block;
-    }
-
-    .key-dot.active {
-      background: var(--ok);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
     }
 
     /* Cards */
     .card {
-      background: rgba(23, 14, 36, 0.9);
+      background: rgba(14, 19, 32, 0.86);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .card + .card {
@@ -165,26 +158,16 @@
     }
 
     .section-title {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    /* AI Drawer */
-    .ai-drawer {
-      display: none;
-      margin-bottom: 14px;
-    }
-
-    .ai-drawer.open {
-      display: block;
     }
 
     /* Main Grid Layout (Mobile-first) */
@@ -207,7 +190,7 @@
     /* Preview Card */
     .preview-card {
       padding: 12px;
-      box-shadow: 0 14px 36px rgba(6, 2, 12, 0.65);
+      box-shadow: 0 20px 48px rgba(3, 5, 12, 0.78);
     }
 
     .preview-toolbar {
@@ -219,11 +202,39 @@
       flex-wrap: wrap;
     }
 
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-switch button.active {
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.4);
+    }
+
     .preview-stage {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      height: clamp(210px, 31dvh, 290px);
+      height: clamp(220px, 32dvh, 305px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,22 +246,22 @@
     }
 
     .preview-stage.bg-checker {
-      background-color: #161020;
+      background-color: #0b0f1a;
       background-image:
-        linear-gradient(45deg, #211830 25%, transparent 25%),
-        linear-gradient(-45deg, #211830 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #211830 75%),
-        linear-gradient(-45deg, transparent 75%, #211830 75%);
+        linear-gradient(45deg, #131a2b 25%, transparent 25%),
+        linear-gradient(-45deg, #131a2b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #131a2b 75%),
+        linear-gradient(-45deg, transparent 75%, #131a2b 75%);
       background-size: 22px 22px;
       background-position: 0 0, 0 11px, 11px -11px, -11px 0;
     }
 
     .preview-stage.bg-dark {
-      background: linear-gradient(160deg, #1b102c 0%, #09060e 100%);
+      background: linear-gradient(160deg, #0d1322 0%, #05070c 100%);
     }
 
     .preview-stage.bg-light {
-      background: linear-gradient(160deg, #e9e4f5 0%, #cfc6e8 100%);
+      background: linear-gradient(160deg, #e2e8f0 0%, #cbd5e1 100%);
     }
 
     #stickerCanvas {
@@ -265,11 +276,12 @@
       position: absolute;
       right: 8px;
       bottom: 8px;
-      background: rgba(13, 7, 20, 0.78);
-      border: 1px solid rgba(216, 180, 254, 0.28);
+      background: rgba(7, 9, 15, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--text);
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
       padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
@@ -299,6 +311,7 @@
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
+      font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
@@ -306,9 +319,9 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #6b21a8, #a855f7);
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
     }
 
     .tab-panel {
@@ -321,14 +334,14 @@
 
     /* Dropzone */
     .dropzone {
-      border: 2px dashed #4c2d7a;
+      border: 2px dashed rgba(168, 85, 247, 0.45);
       border-radius: 14px;
-      padding: 20px 14px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
       background: rgba(168, 85, 247, 0.06);
-      min-height: 86px;
+      min-height: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -342,11 +355,11 @@
     }
 
     .dropzone strong {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .dropzone span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -359,15 +372,16 @@
 
     .mini-btn {
       flex: 1;
-      min-width: 130px;
+      min-width: 120px;
       min-height: 42px;
       padding: 8px 12px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -385,12 +399,18 @@
     .status-pill {
       margin-top: 10px;
       padding: 9px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: rgba(168, 85, 247, 0.1);
       border: 1px solid rgba(168, 85, 247, 0.24);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #e9d5ff;
-      line-height: 1.35;
+      line-height: 1.4;
+    }
+
+    .status-pill.ok {
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.3);
+      color: #a7f3d0;
     }
 
     .status-pill.warning {
@@ -400,8 +420,8 @@
     }
 
     .status-pill.error {
-      background: rgba(244, 63, 94, 0.12);
-      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.35);
       color: #fecdd3;
     }
 
@@ -426,7 +446,7 @@
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       font-weight: 600;
       display: flex;
@@ -441,11 +461,11 @@
     }
 
     input[type="text"],
-    input[type="password"],
     select {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
+      font-family: inherit;
       min-height: 44px;
       padding: 10px 12px;
       border-radius: 11px;
@@ -455,7 +475,6 @@
     }
 
     input[type="text"]:focus,
-    input[type="password"]:focus,
     select:focus {
       border-color: var(--accent-glow);
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
@@ -486,9 +505,9 @@
       height: 24px;
       margin-top: -10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #c084fc, #a855f7);
-      border: 2px solid #f5f0ff;
-      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.6);
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      border: 2px solid #f8fafc;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.55);
     }
 
     input[type="range"]::-moz-range-track {
@@ -502,9 +521,9 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #c084fc, #a855f7);
-      border: 2px solid #f5f0ff;
-      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.6);
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      border: 2px solid #f8fafc;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.55);
     }
 
     /* iOS-style Toggle Switches */
@@ -520,7 +539,7 @@
     }
 
     .switch-label {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text);
       font-weight: 600;
     }
@@ -543,8 +562,8 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: #33204f;
-      border: 1px solid #4d3275;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       transition: background 0.18s, border-color 0.18s;
     }
 
@@ -556,13 +575,13 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #e9d5ff;
+      background: #e2e8f0;
       transition: transform 0.18s;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
 
     .switch input:checked + .switch-track {
-      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
       border-color: #d8b4fe;
     }
 
@@ -597,12 +616,12 @@
     }
 
     .stat-item .switch-label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
     }
 
     .stat-item input[type="text"] {
-      background: rgba(13, 7, 20, 0.75);
+      background: rgba(7, 9, 14, 0.7);
       min-height: 44px;
     }
 
@@ -618,37 +637,43 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
+      font-family: inherit;
       min-height: 36px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .pill.compact {
-      min-height: 32px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
+      min-height: 30px;
+      padding: 4px 9px;
+      font-size: 0.73rem;
     }
 
     .pill.active {
-      background: linear-gradient(135deg, #6b21a8, #a855f7);
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
       border-color: #d8b4fe;
       color: #fff;
       box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     /* Buttons */
     .btn-primary {
-      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
       color: #fff;
       border: none;
+      font-family: inherit;
       min-height: 48px;
       padding: 12px 14px;
       border-radius: 13px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
@@ -658,10 +683,11 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+      font-family: inherit;
       min-height: 48px;
       padding: 12px 14px;
       border-radius: 13px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -678,7 +704,7 @@
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(15, 8, 24, 0.92);
+      background: rgba(7, 9, 15, 0.92);
       border-top: 1px solid var(--border);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -696,7 +722,7 @@
     }
 
     .hint {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--muted);
       line-height: 1.45;
       margin: 8px 0 0;
@@ -707,9 +733,9 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(7, 3, 14, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(4, 6, 12, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -727,7 +753,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
     .modal-header {
@@ -746,12 +772,12 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       padding: 12px;
-      background-color: #161020;
+      background-color: #0b0f1a;
       background-image:
-        linear-gradient(45deg, #211830 25%, transparent 25%),
-        linear-gradient(-45deg, #211830 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #211830 75%),
-        linear-gradient(-45deg, transparent 75%, #211830 75%);
+        linear-gradient(45deg, #131a2b 25%, transparent 25%),
+        linear-gradient(-45deg, #131a2b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #131a2b 75%),
+        linear-gradient(-45deg, transparent 75%, #131a2b 75%);
       background-size: 22px 22px;
       background-position: 0 0, 0 11px, 11px -11px, -11px 0;
       display: flex;
@@ -783,12 +809,12 @@
       left: 50%;
       bottom: calc(var(--safe-bottom) + 78px);
       transform: translateX(-50%) translateY(16px);
-      background: rgba(28, 16, 46, 0.96);
+      background: rgba(15, 23, 42, 0.96);
       border: 1px solid #a855f7;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
@@ -812,7 +838,7 @@
 
       .layout {
         display: grid;
-        grid-template-columns: 1fr 1.05fr;
+        grid-template-columns: 1fr 1.08fr;
         gap: 20px;
         align-items: start;
       }
@@ -845,7 +871,7 @@
       }
 
       #stickerCanvas {
-        max-height: 520px;
+        max-height: 540px;
       }
 
       .desktop-actions {
@@ -870,62 +896,55 @@
     <header>
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19c2-5 5-3 7-8s4-3 9-7"/>
-            <circle cx="20" cy="4" r="2.2" fill="#f0abfc" stroke="none"/>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="elixirHdrGrad" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="40%" stop-color="#6d28d9" />
+                <stop offset="76%" stop-color="#312e81" />
+                <stop offset="100%" stop-color="#1e3a8a" />
+              </linearGradient>
+              <radialGradient id="elixirHdrGlow" cx="35%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.4" />
+              </radialGradient>
+            </defs>
+            <path d="M16 2.5C16 2.5 6.5 13.2 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.2 16 2.5 16 2.5Z" fill="url(#elixirHdrGrad)" />
+            <path d="M16 2.5C16 2.5 6.5 13.2 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.2 16 2.5 16 2.5Z" fill="url(#elixirHdrGlow)" />
+            <path d="M12.2 19.5C12.2 22.2 13.8 24.4 16 25.2" stroke="#c4b5fd" stroke-opacity="0.82" stroke-width="2.1" stroke-linecap="round" />
           </svg>
         </div>
         <div style="min-width:0;">
-          <h1>Elixir Run Sticker</h1>
-          <p>Purple GPS overlay for IG Stories</p>
+          <h1>Elixir Run Card</h1>
+          <p>Strava &amp; Garmin PNL cards + IG stickers</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="header-btn" id="toggleAiBtn" type="button">
-          <span class="key-dot" id="aiKeyDot"></span>
-          <span>AI Settings</span>
-        </button>
+      <div class="offline-badge" title="Runs 100% locally in your browser with zero AI keys">
+        <span class="offline-dot"></span>
+        <span>No-AI Local Reader</span>
       </div>
     </header>
 
-    <div class="card ai-drawer" id="aiDrawer">
-      <div class="section-title">
-        <span>Optional: Gemini AI Screenshot Reader</span>
-      </div>
-      <div class="control-row stack-xs" style="margin-top:0;">
-        <div class="field">
-          <label for="geminiKeyInput">Gemini API Key (saved on device)</label>
-          <input type="password" id="geminiKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false" />
-        </div>
-        <div class="field">
-          <label for="extractionMode">Upload Mode</label>
-          <select id="extractionMode">
-            <option value="pixel">Pixel Extractor (Offline, Instant)</option>
-            <option value="ai">Gemini AI (Auto-read Stats + Pixel Route)</option>
-          </select>
-        </div>
-      </div>
-      <p class="hint">
-        Without an API key, the offline <strong>Pixel Color Extractor</strong> isolates your GPS line locally with zero network calls. Adding a key lets you auto-fill distance, pace, time, heart rate, and calories from your screenshot.
-      </p>
-    </div>
-
     <div class="layout">
-      <!-- Preview Column (sticky at top on mobile, sticky on right on desktop) -->
+      <!-- Preview Column -->
       <div class="preview-column">
         <div class="card preview-card">
           <div class="preview-toolbar">
-            <span class="section-title" style="margin:0;">Live Sticker</span>
+            <div class="mode-switch" id="outputModeSwitch" role="tablist" aria-label="Output mode">
+              <button class="active" data-mode="pnl" type="button">PNL Card</button>
+              <button data-mode="sticker" type="button">Sticker</button>
+            </div>
             <div class="pill-group" id="bgPills" style="margin:0;">
               <button class="pill compact active" data-bg="bg-checker" type="button">Alpha</button>
               <button class="pill compact" data-bg="bg-dark" type="button">Dark</button>
               <button class="pill compact" data-bg="bg-light" type="button">Light</button>
               <button class="pill compact" id="customBgBtn" type="button">Photo</button>
+              <button class="pill compact hidden" id="clearBgPhotoBtn" type="button">Clear Photo</button>
               <input type="file" id="bgPhotoInput" accept="image/*" hidden />
             </div>
           </div>
 
-          <div class="preview-stage bg-checker" id="previewStage">
+          <div class="preview-stage bg-dark" id="previewStage">
             <canvas id="stickerCanvas" width="1080" height="1080"></canvas>
             <button class="preview-expand-btn" id="openModalQuickBtn" type="button">Hold / Save</button>
           </div>
@@ -937,7 +956,7 @@
               <button class="btn-secondary" id="downloadBtn" type="button">Download</button>
             </div>
             <p class="hint" style="text-align:center;">
-              On iPhone/Android: tap <strong>Share / Save</strong> to save straight to Photos or send to Instagram, or tap <strong>Hold / Save</strong> to long-press the transparent PNG.
+              Drop a Strava or Garmin screenshot—the route &amp; stats are read automatically on-device with zero API keys.
             </p>
           </div>
         </div>
@@ -945,49 +964,56 @@
 
       <!-- Controls Column -->
       <div class="controls-column">
-        <div class="mobile-tabs" role="tablist" aria-label="Sticker editor sections">
+        <div class="mobile-tabs" role="tablist" aria-label="Editor sections">
           <button class="tab-btn active" data-tab="route" type="button" role="tab" aria-selected="true">1. Route</button>
           <button class="tab-btn" data-tab="stats" type="button" role="tab" aria-selected="false">2. Stats</button>
           <button class="tab-btn" data-tab="style" type="button" role="tab" aria-selected="false">3. Style</button>
         </div>
 
-        <!-- Tab 1: Route Upload & Extraction -->
+        <!-- Tab 1: Route & Offline OCR -->
         <div class="card tab-panel active" data-panel="route">
           <div class="section-title">
-            <span>1. Screenshot &amp; Route Trace</span>
+            <span>1. Screenshot &amp; On-Device Reader</span>
           </div>
 
           <div class="dropzone" id="dropzone" role="button" tabindex="0">
-            <strong>Tap to Choose Photo or Paste</strong>
-            <span>Pick a Strava / Fitness screenshot from Photos</span>
+            <strong>Tap to Upload Strava / Garmin Screenshot</strong>
+            <span>Auto-traces route &amp; reads stats locally (no AI key)</span>
             <input type="file" id="fileInput" accept="image/*" hidden />
           </div>
 
           <div class="route-actions">
-            <button class="mini-btn accent" id="runAiBtn" type="button">Read Stats with AI</button>
+            <button class="mini-btn accent" id="reReadOcrBtn" type="button" disabled>Re-read Stats (OCR)</button>
             <button class="mini-btn" id="resetRouteBtn" type="button">Reset Sample</button>
           </div>
 
-          <div class="status-pill" id="statusText">Using sample route — upload a screenshot to trace yours.</div>
+          <div class="status-pill" id="statusText">Using sample route — upload a Strava or Garmin screenshot to trace yours.</div>
 
           <div style="margin-top: 14px;">
-            <div class="section-title" style="margin-bottom:8px;">Route Line Color</div>
-            <div class="pill-group" id="colorPresetPills" style="margin-bottom:4px;">
-              <button class="pill active" data-color="orange" type="button">Strava Orange</button>
-              <button class="pill" data-color="green" type="button">Fitness Green</button>
-              <button class="pill" data-color="blue" type="button">Garmin Blue</button>
+            <div class="section-title" style="margin-bottom:8px;">Screenshot App Mode</div>
+            <div class="pill-group" id="appPresetPills" style="margin-bottom:8px;">
+              <button class="pill active" data-app="auto" type="button">Auto-Detect</button>
+              <button class="pill" data-app="strava" type="button">Strava</button>
+              <button class="pill" data-app="garmin" type="button">Garmin</button>
+              <button class="pill" data-app="custom" type="button">Custom Color</button>
+            </div>
+
+            <div class="pill-group hidden" id="colorPresetPills" style="margin-bottom:6px;">
+              <button class="pill active" data-color="orange" type="button">Orange</button>
+              <button class="pill" data-color="green" type="button">Green</button>
+              <button class="pill" data-color="blue" type="button">Blue</button>
               <button class="pill" data-color="pink" type="button">Pink / Red</button>
             </div>
           </div>
 
           <div class="control-row stack-xs">
             <div class="field">
-              <label for="sensitivity">Sensitivity <span id="sensVal">55</span></label>
+              <label for="sensitivity">Route Sensitivity <span id="sensVal">55</span></label>
               <input type="range" id="sensitivity" min="10" max="100" value="55" />
             </div>
             <div class="field" style="justify-content:center;">
               <label class="switch-row" for="filterNoise">
-                <span class="switch-label">Filter UI Noise</span>
+                <span class="switch-label">Filter Pins &amp; UI Noise</span>
                 <span class="switch">
                   <input type="checkbox" id="filterNoise" checked />
                   <span class="switch-track"></span>
@@ -998,12 +1024,12 @@
 
           <div class="control-row">
             <div class="field">
-              <label for="cropTop">Top Crop <span id="cropTopVal">12%</span></label>
-              <input type="range" id="cropTop" min="0" max="40" value="12" />
+              <label for="cropTop">Map Top Crop <span id="cropTopVal">6%</span></label>
+              <input type="range" id="cropTop" min="0" max="45" value="6" />
             </div>
             <div class="field">
-              <label for="cropBottom">Bottom Crop <span id="cropBottomVal">24%</span></label>
-              <input type="range" id="cropBottom" min="0" max="50" value="24" />
+              <label for="cropBottom">Map Bottom Crop <span id="cropBottomVal">52%</span></label>
+              <input type="range" id="cropBottom" min="0" max="75" value="52" />
             </div>
           </div>
         </div>
@@ -1011,104 +1037,152 @@
         <!-- Tab 2: Stats -->
         <div class="card tab-panel" data-panel="stats">
           <div class="section-title">
-            <span>2. Stats to Show on Sticker</span>
+            <span>2. Stats &amp; Elixir Identity</span>
           </div>
+
+          <div class="control-row stack-xs" style="margin-top:0; margin-bottom:12px;">
+            <div class="field">
+              <label for="valHandle">Elixir Handle</label>
+              <input type="text" id="valHandle" value="@anthony" inputmode="text" />
+            </div>
+            <div class="field" style="justify-content:center;">
+              <label class="switch-row" for="showBrand">
+                <span class="switch-label">Show Elixir Header</span>
+                <span class="switch">
+                  <input type="checkbox" id="showBrand" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
           <div class="stat-grid">
             <div class="stat-item">
               <label class="switch-row" for="showDistance">
-                <span class="switch-label">Distance</span>
+                <span class="switch-label">Distance (Hero)</span>
                 <span class="switch">
                   <input type="checkbox" id="showDistance" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valDistance" value="5.24 mi" inputmode="text" />
+              <input type="text" id="valDistance" value="3.11 mi" inputmode="text" />
             </div>
 
             <div class="stat-item">
               <label class="switch-row" for="showPace">
-                <span class="switch-label">Pace</span>
+                <span class="switch-label">Avg Pace</span>
                 <span class="switch">
                   <input type="checkbox" id="showPace" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valPace" value="8:12 /mi" inputmode="text" />
+              <input type="text" id="valPace" value="7:54 /mi" inputmode="text" />
             </div>
 
             <div class="stat-item">
               <label class="switch-row" for="showTime">
-                <span class="switch-label">Time</span>
+                <span class="switch-label">Moving Time</span>
                 <span class="switch">
                   <input type="checkbox" id="showTime" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valTime" value="42:58" inputmode="text" />
+              <input type="text" id="valTime" value="24:37" inputmode="text" />
             </div>
 
             <div class="stat-item">
               <label class="switch-row" for="showHr">
-                <span class="switch-label">Heart Rate</span>
+                <span class="switch-label">Avg Heart Rate</span>
                 <span class="switch">
-                  <input type="checkbox" id="showHr" />
+                  <input type="checkbox" id="showHr" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valHr" value="154 bpm" inputmode="text" />
+              <input type="text" id="valHr" value="173 bpm" inputmode="text" />
             </div>
 
             <div class="stat-item">
               <label class="switch-row" for="showCal">
                 <span class="switch-label">Calories</span>
                 <span class="switch">
-                  <input type="checkbox" id="showCal" />
+                  <input type="checkbox" id="showCal" checked />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valCal" value="512 kcal" inputmode="text" />
+              <input type="text" id="valCal" value="389 Cal" inputmode="text" />
             </div>
 
             <div class="stat-item">
-              <label class="switch-row" for="showTitle">
-                <span class="switch-label">Label / Title</span>
+              <label class="switch-row" for="showElev">
+                <span class="switch-label">Elevation Gain</span>
                 <span class="switch">
-                  <input type="checkbox" id="showTitle" />
+                  <input type="checkbox" id="showElev" />
                   <span class="switch-track"></span>
                 </span>
               </label>
-              <input type="text" id="valTitle" value="MORNING RUN" inputmode="text" />
+              <input type="text" id="valElev" value="105 ft" inputmode="text" />
+            </div>
+
+            <div class="stat-item" style="grid-column: 1 / -1;">
+              <label class="switch-row" for="showTitle">
+                <span class="switch-label">Run Title</span>
+                <span class="switch">
+                  <input type="checkbox" id="showTitle" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+              <input type="text" id="valTitle" value="AFTERNOON RUN" inputmode="text" />
             </div>
           </div>
         </div>
 
-        <!-- Tab 3: Style -->
+        <!-- Tab 3: Elixir PNL Card & Style -->
         <div class="card tab-panel" data-panel="style">
           <div class="section-title">
-            <span>3. Elixir Purple Style</span>
+            <span>3. Elixir PNL Card &amp; Theme</span>
           </div>
+
+          <div id="pnlOptionsGroup">
+            <div class="section-title" style="margin-bottom:8px;">Card Ratio</div>
+            <div class="pill-group" id="cardSizePills">
+              <button class="pill active" data-size="square" type="button">1:1 Square</button>
+              <button class="pill" data-size="story" type="button">9:16 Story</button>
+              <button class="pill" data-size="portrait" type="button">4:5 Portrait</button>
+              <button class="pill" data-size="wide" type="button">16:9 Wide</button>
+            </div>
+
+            <div class="field" style="margin-bottom:12px;">
+              <label for="scrimPct">Photo Background Scrim <span id="scrimVal">52%</span></label>
+              <input type="range" id="scrimPct" min="0" max="85" value="52" />
+            </div>
+          </div>
+
+          <div id="stickerLayoutGroup" class="hidden">
+            <div class="section-title" style="margin-bottom:8px;">Transparent Sticker Layout</div>
+            <div class="pill-group" id="layoutPills">
+              <button class="pill active" data-layout="glass" type="button">Elixir Glass</button>
+              <button class="pill" data-layout="stack" type="button">Classic Stack</button>
+              <button class="pill" data-layout="minimal" type="button">Minimal Row</button>
+              <button class="pill" data-layout="side" type="button">Side-by-Side</button>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-bottom:8px;">Color Theme</div>
           <div class="pill-group" id="themePills">
             <button class="pill active" data-theme="elixir" type="button">Elixir Glow</button>
             <button class="pill" data-theme="plum" type="button">Royal Plum</button>
             <button class="pill" data-theme="orchid" type="button">Neon Orchid</button>
-            <button class="pill" data-theme="lavender" type="button">Ghost Lavender</button>
-          </div>
-
-          <div class="section-title" style="margin-top:4px;">Layout</div>
-          <div class="pill-group" id="layoutPills">
-            <button class="pill active" data-layout="stack" type="button">Classic Stack</button>
-            <button class="pill" data-layout="minimal" type="button">Minimal Row</button>
-            <button class="pill" data-layout="side" type="button">Side-by-Side</button>
+            <button class="pill" data-theme="ice" type="button">Midnight Ice</button>
           </div>
 
           <div class="control-row">
             <div class="field">
-              <label for="routeThickness">Thickness <span id="thickVal">10</span></label>
-              <input type="range" id="routeThickness" min="4" max="22" value="10" />
+              <label for="routeThickness">Route Thickness <span id="thickVal">11</span></label>
+              <input type="range" id="routeThickness" min="4" max="22" value="11" />
             </div>
             <div class="field">
-              <label for="glowStrength">Glow <span id="glowVal">18</span></label>
-              <input type="range" id="glowStrength" min="0" max="36" value="18" />
+              <label for="glowStrength">Route Glow <span id="glowVal">20</span></label>
+              <input type="range" id="glowStrength" min="0" max="36" value="20" />
             </div>
           </div>
         </div>
@@ -1127,14 +1201,14 @@
   <div class="modal-backdrop" id="saveModal" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
       <div class="modal-header">
-        <h2 id="saveModalTitle">Long-Press Sticker PNG</h2>
+        <h2 id="saveModalTitle">Long-Press PNG</h2>
         <button class="pill compact" id="closeModalBtn" type="button">Done</button>
       </div>
       <div class="modal-img-wrap">
-        <img id="longPressImg" alt="Transparent Elixir Run Sticker PNG" />
+        <img id="longPressImg" alt="Elixir Run Card PNG" />
       </div>
       <p class="hint" style="text-align:center;">
-        Press and hold the sticker above to <strong>Copy</strong> or <strong>Save to Photos</strong>, then paste straight into your Instagram Story.
+        Press and hold the image above to <strong>Copy</strong> or <strong>Save to Photos</strong>, then drop straight into your Instagram Story.
       </p>
       <div class="modal-actions">
         <button class="btn-secondary" id="modalCopyBtn" type="button">Copy PNG</button>
@@ -1152,40 +1226,63 @@
       const THEMES = {
         elixir: {
           stroke: "#c084fc",
-          core: "#f3e8ff",
+          core: "#f5f3ff",
           glow: "rgba(168, 85, 247, 0.95)",
+          hero: "#e9d5ff",
+          accentVal: "#34d399",
+          secondaryVal: "#c084fc",
           text: "#ffffff",
-          label: "#d8b4fe",
-          dotStart: "#a855f7",
-          dotEnd: "#f0abfc"
+          label: "rgba(148, 163, 184, 0.92)",
+          dotStart: "#818cf8",
+          dotEnd: "#f0abfc",
+          aura: "rgba(168, 85, 247, 0.24)"
         },
         plum: {
-          stroke: "#9333ea",
-          core: "#e9d5ff",
+          stroke: "#a855f7",
+          core: "#f3e8ff",
           glow: "rgba(126, 34, 206, 0.95)",
+          hero: "#d8b4fe",
+          accentVal: "#c084fc",
+          secondaryVal: "#f0abfc",
           text: "#faf5ff",
-          label: "#c084fc",
+          label: "rgba(192, 132, 252, 0.78)",
           dotStart: "#7e22ce",
-          dotEnd: "#d8b4fe"
+          dotEnd: "#f0abfc",
+          aura: "rgba(126, 34, 206, 0.28)"
         },
         orchid: {
           stroke: "#e879f9",
           core: "#fdf4ff",
           glow: "rgba(217, 70, 239, 0.95)",
+          hero: "#f5d0fe",
+          accentVal: "#f472b6",
+          secondaryVal: "#e879f9",
           text: "#ffffff",
-          label: "#f5d0fe",
+          label: "rgba(245, 208, 254, 0.8)",
           dotStart: "#c026d3",
-          dotEnd: "#f0abfc"
+          dotEnd: "#fbcfe8",
+          aura: "rgba(217, 70, 239, 0.24)"
         },
-        lavender: {
-          stroke: "#e9d5ff",
-          core: "#ffffff",
-          glow: "rgba(192, 132, 252, 0.65)",
-          text: "#ffffff",
-          label: "#e9d5ff",
-          dotStart: "#d8b4fe",
-          dotEnd: "#ffffff"
+        ice: {
+          stroke: "#818cf8",
+          core: "#ecfeff",
+          glow: "rgba(56, 189, 248, 0.9)",
+          hero: "#e0e7ff",
+          accentVal: "#38bdf8",
+          secondaryVal: "#a78bfa",
+          text: "#f8fafc",
+          label: "rgba(148, 163, 184, 0.92)",
+          dotStart: "#38bdf8",
+          dotEnd: "#c084fc",
+          aura: "rgba(56, 189, 248, 0.22)"
         }
+      };
+
+      const CARD_SIZES = {
+        square: { w: 1080, h: 1080 },
+        story: { w: 1080, h: 1920 },
+        portrait: { w: 1080, h: 1350 },
+        wide: { w: 1200, h: 675 }
       };
 
       const SAMPLE_POINTS = [
@@ -1194,31 +1291,38 @@
         [0.61, 0.20], [0.51, 0.24], [0.45, 0.16], [0.52, 0.11]
       ];
 
-      const STORAGE_KEY_API = "elixir_gemini_key";
-      const STORAGE_KEY_MODE = "elixir_extraction_mode";
+      const STORAGE_HANDLE = "elixir_user_handle";
 
       const state = {
+        outputMode: "pnl", // "pnl" | "sticker"
+        cardSize: "square", // "square" | "story" | "portrait" | "wide"
+        layout: "glass", // "glass" | "stack" | "minimal" | "side"
         theme: "elixir",
-        layout: "stack",
+        appMode: "auto", // "auto" | "strava" | "garmin" | "custom"
+        detectedApp: null,
+        detectedMapBand: null, // { y0, y1, avgL, w, h }
         colorPreset: "orange",
-        thickness: 10,
-        glow: 18,
+        thickness: 11,
+        glow: 20,
         sensitivity: 55,
-        cropTop: 12,
-        cropBottom: 24,
+        cropTop: 6,
+        cropBottom: 52,
+        scrimPct: 52,
         filterNoise: true,
         uploadedImg: null,
-        uploadedDataUrl: null,
         extractedMaskCanvas: null,
         aiPoints: SAMPLE_POINTS,
         bgPhotoUrl: null,
-        modalImgUrl: null
+        bgPhotoImg: null,
+        modalImgUrl: null,
+        ocrRunning: false
       };
 
       const canvas = document.getElementById("stickerCanvas");
       const ctx = canvas.getContext("2d");
       const statusText = document.getElementById("statusText");
       const toastEl = document.getElementById("toast");
+      const reReadOcrBtn = document.getElementById("reReadOcrBtn");
       let toastTimer = null;
 
       function showToast(msg) {
@@ -1230,10 +1334,12 @@
 
       function setStatus(msg, tone = "info") {
         statusText.textContent = msg;
-        statusText.className = "status-pill" + (tone === "warning" ? " warning" : tone === "error" ? " error" : "");
+        statusText.className =
+          "status-pill" +
+          (tone === "ok" ? " ok" : tone === "warning" ? " warning" : tone === "error" ? " error" : "");
       }
 
-      // Register Service Worker for offline Home Screen launch
+      // Register Service Worker
       if ("serviceWorker" in navigator) {
         const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
         if (location.protocol === "https:" || isLocal) {
@@ -1243,46 +1349,17 @@
         }
       }
 
-      // Gemini Settings & Persistence
-      const geminiKeyInput = document.getElementById("geminiKeyInput");
-      const extractionMode = document.getElementById("extractionMode");
-      const aiKeyDot = document.getElementById("aiKeyDot");
-      const runAiBtn = document.getElementById("runAiBtn");
-
+      // Restore handle
+      const valHandleEl = document.getElementById("valHandle");
       try {
-        geminiKeyInput.value = localStorage.getItem(STORAGE_KEY_API) || "";
-        const savedMode = localStorage.getItem(STORAGE_KEY_MODE);
-        if (savedMode === "ai" || savedMode === "pixel") {
-          extractionMode.value = savedMode;
-        }
+        const savedHandle = localStorage.getItem(STORAGE_HANDLE);
+        if (savedHandle) valHandleEl.value = savedHandle;
       } catch (_) {}
-
-      function syncAiIndicators() {
-        const hasKey = geminiKeyInput.value.trim().length > 0;
-        aiKeyDot.classList.toggle("active", hasKey);
-        runAiBtn.disabled = !state.uploadedDataUrl;
-      }
-
-      geminiKeyInput.addEventListener("input", () => {
-        const val = geminiKeyInput.value.trim();
+      valHandleEl.addEventListener("input", () => {
         try {
-          localStorage.setItem(STORAGE_KEY_API, val);
-          if (val.startsWith("AIza") && extractionMode.value !== "ai") {
-            extractionMode.value = "ai";
-            localStorage.setItem(STORAGE_KEY_MODE, "ai");
-          }
+          localStorage.setItem(STORAGE_HANDLE, valHandleEl.value);
         } catch (_) {}
-        syncAiIndicators();
-      });
-
-      extractionMode.addEventListener("change", () => {
-        try {
-          localStorage.setItem(STORAGE_KEY_MODE, extractionMode.value);
-        } catch (_) {}
-      });
-
-      document.getElementById("toggleAiBtn").addEventListener("click", () => {
-        document.getElementById("aiDrawer").classList.toggle("open");
+        renderSticker();
       });
 
       // Mobile Tab Switching
@@ -1299,6 +1376,38 @@
           tabPanels.forEach((p) => {
             p.classList.toggle("active", p.dataset.panel === target);
           });
+        });
+      });
+
+      // Output Mode Switching (Elixir PNL Card vs Transparent Sticker)
+      const pnlOptionsGroup = document.getElementById("pnlOptionsGroup");
+      const stickerLayoutGroup = document.getElementById("stickerLayoutGroup");
+      const previewStage = document.getElementById("previewStage");
+
+      function syncModeUi() {
+        const isPnl = state.outputMode === "pnl";
+        pnlOptionsGroup.classList.toggle("hidden", !isPnl);
+        stickerLayoutGroup.classList.toggle("hidden", isPnl);
+        if (isPnl && previewStage.classList.contains("bg-checker") && !state.bgPhotoUrl) {
+          previewStage.className = "preview-stage bg-dark";
+          document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.bg === "bg-dark");
+          });
+        } else if (!isPnl && !state.bgPhotoUrl && previewStage.classList.contains("bg-dark")) {
+          previewStage.className = "preview-stage bg-checker";
+          document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.bg === "bg-checker");
+          });
+        }
+        renderSticker();
+      }
+
+      document.querySelectorAll("#outputModeSwitch button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#outputModeSwitch button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.outputMode = btn.dataset.mode;
+          syncModeUi();
         });
       });
 
@@ -1320,28 +1429,45 @@
         renderSticker();
       });
 
+      bindPillGroup("#cardSizePills", (btn) => {
+        state.cardSize = btn.dataset.size;
+        renderSticker();
+      });
+
       bindPillGroup("#layoutPills", (btn) => {
         state.layout = btn.dataset.layout;
         renderSticker();
       });
 
-      bindPillGroup("#colorPresetPills", (btn) => {
-        state.colorPreset = btn.dataset.color;
+      const colorPresetPillsEl = document.getElementById("colorPresetPills");
+      bindPillGroup("#appPresetPills", (btn) => {
+        state.appMode = btn.dataset.app;
+        colorPresetPillsEl.classList.toggle("hidden", state.appMode !== "custom");
         if (state.uploadedImg) {
-          reExtractAndUpdateStatus();
+          reExtractAndUpdateStatus(false);
           renderSticker();
         }
       });
 
-      // Preview Background Switcher + ObjectURL Cleanup
-      const previewStage = document.getElementById("previewStage");
+      bindPillGroup("#colorPresetPills", (btn) => {
+        state.colorPreset = btn.dataset.color;
+        if (state.uploadedImg) {
+          reExtractAndUpdateStatus(false);
+          renderSticker();
+        }
+      });
+
+      // Preview / Card Background Photo
       const bgPhotoInput = document.getElementById("bgPhotoInput");
+      const clearBgPhotoBtn = document.getElementById("clearBgPhotoBtn");
 
       function revokeBgPhotoUrl() {
         if (state.bgPhotoUrl) {
           URL.revokeObjectURL(state.bgPhotoUrl);
           state.bgPhotoUrl = null;
         }
+        state.bgPhotoImg = null;
+        clearBgPhotoBtn.classList.add("hidden");
       }
 
       document.querySelectorAll("#bgPills .pill[data-bg]").forEach((btn) => {
@@ -1351,7 +1477,19 @@
           revokeBgPhotoUrl();
           previewStage.style.backgroundImage = "";
           previewStage.className = "preview-stage " + btn.dataset.bg;
+          renderSticker();
         });
+      });
+
+      clearBgPhotoBtn.addEventListener("click", () => {
+        revokeBgPhotoUrl();
+        previewStage.style.backgroundImage = "";
+        const fallback = state.outputMode === "pnl" ? "bg-dark" : "bg-checker";
+        previewStage.className = "preview-stage " + fallback;
+        document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.bg === fallback);
+        });
+        renderSticker();
       });
 
       document.getElementById("customBgBtn").addEventListener("click", () => bgPhotoInput.click());
@@ -1362,10 +1500,23 @@
         revokeBgPhotoUrl();
         const url = URL.createObjectURL(file);
         state.bgPhotoUrl = url;
+        clearBgPhotoBtn.classList.remove("hidden");
         document.querySelectorAll("#bgPills .pill").forEach((b) => b.classList.remove("active"));
         document.getElementById("customBgBtn").classList.add("active");
-        previewStage.className = "preview-stage";
-        previewStage.style.backgroundImage = `url(${url})`;
+
+        const bgImg = new Image();
+        bgImg.onload = () => {
+          state.bgPhotoImg = bgImg;
+          if (state.outputMode === "sticker") {
+            previewStage.className = "preview-stage";
+            previewStage.style.backgroundImage = `url(${url})`;
+          } else {
+            previewStage.style.backgroundImage = "";
+            previewStage.className = "preview-stage bg-dark";
+          }
+          renderSticker();
+        };
+        bgImg.src = url;
       });
 
       // Sliders & Toggles
@@ -1376,7 +1527,7 @@
           state[key] = Number(el.value);
           lbl.textContent = el.value + suffix;
           if (reExtract && state.uploadedImg) {
-            reExtractAndUpdateStatus();
+            reExtractAndUpdateStatus(false);
           }
           renderSticker();
         });
@@ -1384,6 +1535,7 @@
 
       bindRange("routeThickness", "thickVal", "thickness");
       bindRange("glowStrength", "glowVal", "glow");
+      bindRange("scrimPct", "scrimVal", "scrimPct", "%");
       bindRange("sensitivity", "sensVal", "sensitivity", "", true);
       bindRange("cropTop", "cropTopVal", "cropTop", "%", true);
       bindRange("cropBottom", "cropBottomVal", "cropBottom", "%", true);
@@ -1391,14 +1543,14 @@
       document.getElementById("filterNoise").addEventListener("change", (e) => {
         state.filterNoise = e.target.checked;
         if (state.uploadedImg) {
-          reExtractAndUpdateStatus();
+          reExtractAndUpdateStatus(false);
           renderSticker();
         }
       });
 
       [
-        "showDistance", "showPace", "showTime", "showHr", "showCal", "showTitle",
-        "valDistance", "valPace", "valTime", "valHr", "valCal", "valTitle"
+        "showBrand", "showDistance", "showPace", "showTime", "showHr", "showCal", "showElev", "showTitle",
+        "valDistance", "valPace", "valTime", "valHr", "valCal", "valElev", "valTitle"
       ].forEach((id) => {
         const el = document.getElementById(id);
         el.addEventListener("input", renderSticker);
@@ -1448,26 +1600,17 @@
 
       document.getElementById("resetRouteBtn").addEventListener("click", () => {
         state.uploadedImg = null;
-        state.uploadedDataUrl = null;
         state.extractedMaskCanvas = null;
-        syncAiIndicators();
-        setStatus("Reset to sample route — upload a screenshot anytime.");
+        state.detectedApp = null;
+        state.detectedMapBand = null;
+        reReadOcrBtn.disabled = true;
+        setStatus("Reset to sample route — upload a Strava or Garmin screenshot anytime.");
         renderSticker();
       });
 
-      runAiBtn.addEventListener("click", async () => {
-        if (!state.uploadedDataUrl) {
-          showToast("Upload a screenshot first");
-          return;
-        }
-        const key = geminiKeyInput.value.trim();
-        if (!key) {
-          document.getElementById("aiDrawer").classList.add("open");
-          geminiKeyInput.focus();
-          showToast("Enter your Gemini API key above");
-          return;
-        }
-        await runAiOnCurrentImage(key);
+      reReadOcrBtn.addEventListener("click", async () => {
+        if (!state.uploadedImg || state.ocrRunning) return;
+        await runLocalOcrPipeline(state.uploadedImg, null);
       });
 
       function handleImageFile(file) {
@@ -1490,24 +1633,17 @@
 
           const img = new Image();
           img.onerror = () => {
-            setStatus("Browser could not decode this image (if HEIC, share as JPEG/PNG or take a fresh screenshot).", "error");
+            setStatus("Could not decode image (if HEIC, share as JPEG/PNG or take a fresh screenshot).", "error");
           };
 
           img.onload = async () => {
             state.uploadedImg = img;
-            state.uploadedDataUrl = dataUrl;
-            syncAiIndicators();
+            reReadOcrBtn.disabled = false;
 
-            const pixelRes = extractPixelsFromImage(img);
+            const pixelRes = extractPixelsFromImage(img, true);
             renderSticker();
 
-            const mode = extractionMode.value;
-            const key = geminiKeyInput.value.trim();
-            if (mode === "ai" && key) {
-              await runAiOnCurrentImage(key, pixelRes);
-            } else {
-              updatePixelStatus(pixelRes);
-            }
+            await runLocalOcrPipeline(img, pixelRes);
           };
           img.src = dataUrl;
         };
@@ -1515,46 +1651,64 @@
         reader.readAsDataURL(file);
       }
 
-      async function runAiOnCurrentImage(key, pixelRes = null) {
-        const res = pixelRes || (state.uploadedImg ? extractPixelsFromImage(state.uploadedImg) : { found: false, pixelCount: 0 });
-        setStatus("Reading workout stats with Gemini AI...");
-        runAiBtn.disabled = true;
-        try {
-          const statsCount = await extractWithGemini(state.uploadedDataUrl, key);
-          renderSticker();
-          if (res.found) {
-            setStatus(`Extracted route (${res.pixelCount} px) + ${statsCount} stats with Gemini AI.`);
-          } else {
-            setStatus(`Read ${statsCount} stats with Gemini AI, but no route line matched — try adjusting Route Color or Sensitivity.`, "warning");
+      // Auto-Detect Map Region (Strava Dark Map vs Garmin Light Map)
+      function detectMapBand(data, w, h) {
+        const isMapRow = new Uint8Array(h);
+        const rowAvgL = new Float32Array(h);
+
+        for (let y = 0; y < h; y++) {
+          let dark = 0;
+          let sumL = 0;
+          let cnt = 0;
+          const rowStart = y * w;
+          for (let x = 0; x < w; x += 4) {
+            const p = (rowStart + x) * 4;
+            const lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
+            sumL += lum;
+            if (lum < 28) dark++;
+            cnt++;
           }
-          showToast("Stats updated from screenshot");
-        } catch (err) {
-          const msg = err && err.message ? err.message : "AI extraction failed";
-          if (res.found) {
-            setStatus(`${msg}. Offline Pixel Extractor kept your route (${res.pixelCount} px).`, "warning");
-          } else {
-            setStatus(`${msg}. Try adjusting Route Color, Sensitivity, or Crop.`, "error");
+          rowAvgL[y] = sumL / Math.max(1, cnt);
+          isMapRow[y] = dark / Math.max(1, cnt) < 0.65 ? 1 : 0;
+        }
+
+        const limitY = Math.floor(h * 0.78);
+        let bestS = 0;
+        let bestE = Math.floor(h * 0.48);
+        let bestLen = 0;
+        let curS = -1;
+
+        for (let y = 0; y < limitY; y++) {
+          if (isMapRow[y]) {
+            if (curS === -1) curS = y;
+          } else if (curS !== -1) {
+            if (y - curS > bestLen) {
+              bestLen = y - curS;
+              bestS = curS;
+              bestE = y;
+            }
+            curS = -1;
           }
-        } finally {
-          syncAiIndicators();
         }
-      }
-
-      function reExtractAndUpdateStatus() {
-        if (!state.uploadedImg) return;
-        const res = extractPixelsFromImage(state.uploadedImg);
-        updatePixelStatus(res);
-      }
-
-      function updatePixelStatus(res) {
-        if (res.found) {
-          setStatus(`Route traced (${res.pixelCount} px). Adjust Sensitivity, Crop, or Color if needed.`);
-        } else {
-          setStatus("No route line detected — try switching Route Line Color, raising Sensitivity, or widening Top/Bottom Crop.", "warning");
+        if (curS !== -1 && limitY - curS > bestLen) {
+          bestLen = limitY - curS;
+          bestS = curS;
+          bestE = limitY;
         }
+
+        if (bestLen < h * 0.12) {
+          bestS = Math.floor(h * 0.06);
+          bestE = Math.floor(h * 0.48);
+        }
+
+        let sumBandL = 0;
+        for (let y = bestS; y < bestE; y++) sumBandL += rowAvgL[y];
+        const avgL = sumBandL / Math.max(1, bestE - bestS);
+        const appGuess = bestS > h * 0.12 && avgL > 135 ? "garmin" : "strava";
+
+        return { y0: bestS, y1: bestE, avgL, appGuess, w, h };
       }
 
-      // HSV Color Helper for Robust Route Detection (Light & Dark Maps)
       function rgbToHsv(r, g, b) {
         const rn = r / 255;
         const gn = g / 255;
@@ -1574,31 +1728,35 @@
         return { h, s, v: max };
       }
 
-      function matchesRouteColor(r, g, b, preset, sensitivity) {
+      function matchesCustomColor(r, g, b, preset, sensitivity) {
         const { h, s, v } = rgbToHsv(r, g, b);
-        // Sensitivity 10..100: higher = looser threshold to catch thin/anti-aliased lines
         const t = Math.max(0, Math.min(1, (sensitivity - 10) / 90));
-        const minS = 0.72 - t * 0.42; // 0.72 strict -> 0.30 loose
-        const minV = 0.62 - t * 0.34; // 0.62 strict -> 0.28 loose
+        const minS = 0.72 - t * 0.42;
+        const minV = 0.62 - t * 0.34;
         if (s < minS || v < minV) return false;
-
-        if (preset === "orange") {
-          return (h <= 36 + t * 8 || h >= 348 - t * 6) && (r - b) > (65 - t * 35);
-        }
-        if (preset === "green") {
-          return h >= 65 - t * 10 && h <= 155 + t * 12;
-        }
-        if (preset === "blue") {
-          return h >= 188 - t * 10 && h <= 246 + t * 10;
-        }
-        if (preset === "pink") {
-          return h >= 295 - t * 12 && h <= 355;
-        }
+        if (preset === "orange") return (h <= 36 + t * 8 || h >= 348 - t * 6) && (r - b) > (65 - t * 35);
+        if (preset === "green") return h >= 65 - t * 10 && h <= 155 + t * 12;
+        if (preset === "blue") return h >= 188 - t * 10 && h <= 246 + t * 10;
+        if (preset === "pink") return h >= 295 - t * 12 && h <= 355;
         return false;
       }
 
-      // Offline Pixel Extractor with Connected-Component UI Noise Filtering
-      function extractPixelsFromImage(img) {
+      function reExtractAndUpdateStatus(autoSyncCrop = false) {
+        if (!state.uploadedImg) return;
+        const res = extractPixelsFromImage(state.uploadedImg, autoSyncCrop);
+        updatePixelStatus(res);
+      }
+
+      function updatePixelStatus(res) {
+        const appLabel = res.app === "garmin" ? "Garmin" : res.app === "strava" ? "Strava" : "Custom";
+        if (res.found) {
+          setStatus(`${appLabel} route traced (${res.pixelCount} px).`, "ok");
+        } else {
+          setStatus(`No ${appLabel} route matched — try switching App Mode or adjusting Sensitivity / Crop.`, "warning");
+        }
+      }
+
+      function extractPixelsFromImage(img, autoSyncCrop = false) {
         const maxDim = 1000;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const w = Math.max(1, Math.round(img.width * scale));
@@ -1609,40 +1767,187 @@
         off.height = h;
         const octx = off.getContext("2d", { willReadFrequently: true });
         octx.drawImage(img, 0, 0, w, h);
-
-        const yStart = Math.min(h - 1, Math.floor((state.cropTop / 100) * h));
-        const yEnd = Math.max(yStart + 1, h - Math.floor((state.cropBottom / 100) * h));
         const data = octx.getImageData(0, 0, w, h).data;
+
+        const band = detectMapBand(data, w, h);
+        state.detectedMapBand = band;
+
+        const activeApp = state.appMode === "auto" ? band.appGuess : state.appMode;
+        state.detectedApp = activeApp;
+
+        if (autoSyncCrop) {
+          let autoTop = Math.round((band.y0 / h) * 100);
+          let autoBot = Math.round(((h - band.y1) / h) * 100);
+          if (activeApp === "strava") {
+            autoTop = Math.max(autoTop, 6);
+          }
+          autoTop = Math.max(0, Math.min(45, autoTop));
+          autoBot = Math.max(0, Math.min(75, autoBot));
+          state.cropTop = autoTop;
+          state.cropBottom = autoBot;
+          document.getElementById("cropTop").value = autoTop;
+          document.getElementById("cropTopVal").textContent = autoTop + "%";
+          document.getElementById("cropBottom").value = autoBot;
+          document.getElementById("cropBottomVal").textContent = autoBot + "%";
+        }
+
+        const cropY0 = Math.min(h - 2, Math.floor((state.cropTop / 100) * h));
+        const cropY1 = Math.max(cropY0 + 2, h - Math.floor((state.cropBottom / 100) * h));
+        const t = Math.max(0, Math.min(1, (state.sensitivity - 10) / 90));
 
         const rawMask = new Uint8Array(w * h);
         let rawCount = 0;
 
-        for (let y = yStart; y < yEnd; y++) {
-          const rowOffset = y * w;
-          for (let x = 0; x < w; x++) {
-            const idx = rowOffset + x;
-            const p = idx * 4;
-            if (matchesRouteColor(data[p], data[p + 1], data[p + 2], state.colorPreset, state.sensitivity)) {
+        if (activeApp === "garmin") {
+          const mapH = Math.max(1, cropY1 - cropY0);
+          const yStart = cropY0 + Math.floor(mapH * 0.03);
+          const yEnd = Math.max(yStart + 1, cropY1 - Math.floor(mapH * 0.15));
+
+          // Precompute dark route casing pixels (Garmin outlines pace routes in dark charcoal/black)
+          const darkPx = new Uint8Array(w * h);
+          for (let y = cropY0; y < cropY1; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const idx = row + x;
+              const p = idx * 4;
+              if (data[p] + data[p + 1] + data[p + 2] < 245) {
+                darkPx[idx] = 1;
+              }
+            }
+          }
+
+          const minS = 0.66 - t * 0.28;
+          const minV = 0.52 - t * 0.24;
+
+          // First pass: record all vivid pace/pin pixels & cased route candidates
+          const vividAll = new Uint8Array(w * h);
+          const candMask = new Uint8Array(w * h);
+          for (let y = yStart; y < yEnd; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              // Skip top-right weather pill widget
+              if (x > w * 0.72 && y < cropY0 + mapH * 0.29) continue;
+              const idx = row + x;
+              const p = idx * 4;
+              const r = data[p], g = data[p + 1], b = data[p + 2];
+              const { h: hue, s, v } = rgbToHsv(r, g, b);
+
+              const isPaceColor =
+                (s >= minS && v >= minV && (hue <= 165 || hue >= 340)) ||
+                (s >= minS + 0.05 && v >= minV + 0.04 && hue >= 192 && hue <= 238);
+              if (!isPaceColor) continue;
+              vividAll[idx] = 1;
+
+              let hasCasing = false;
+              for (let dy = -3; dy <= 3 && !hasCasing; dy += 1) {
+                const ny = y + dy;
+                if (ny < cropY0 || ny >= cropY1) continue;
+                const nRow = ny * w;
+                for (let dx = -3; dx <= 3; dx += 1) {
+                  const nx = x + dx;
+                  if (nx >= 0 && nx < w && darkPx[nRow + nx]) {
+                    hasCasing = true;
+                    break;
+                  }
+                }
+              }
+              if (hasCasing) candMask[idx] = 1;
+            }
+          }
+
+          // Identify solid pin heads (7x7 blocks >= 41/49 vivid pixels) and exclude 4px around them
+          const thickCore = new Uint8Array(w * h);
+          if (state.filterNoise) {
+            for (let y = yStart + 3; y < yEnd - 3; y++) {
+              const row = y * w;
+              for (let x = 3; x < w - 3; x++) {
+                if (!vividAll[row + x]) continue;
+                let cnt = 0;
+                for (let dy = -3; dy <= 3; dy++) {
+                  const nRow = (y + dy) * w;
+                  for (let dx = -3; dx <= 3; dx++) {
+                    if (vividAll[nRow + x + dx]) cnt++;
+                  }
+                }
+                if (cnt >= 41) thickCore[row + x] = 1;
+              }
+            }
+          }
+
+          for (let y = yStart; y < yEnd; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const idx = row + x;
+              if (!candMask[idx]) continue;
+              if (state.filterNoise) {
+                let nearPin = false;
+                for (let dy = -4; dy <= 4 && !nearPin; dy += 2) {
+                  const ny = y + dy;
+                  if (ny < yStart || ny >= yEnd) continue;
+                  const nRow = ny * w;
+                  for (let dx = -4; dx <= 4; dx += 2) {
+                    const nx = x + dx;
+                    if (nx >= 0 && nx < w && thickCore[nRow + nx]) {
+                      nearPin = true;
+                      break;
+                    }
+                  }
+                }
+                if (nearPin) continue;
+              }
               rawMask[idx] = 1;
               rawCount++;
             }
           }
+        } else if (activeApp === "strava") {
+          const yStart = Math.max(cropY0, Math.floor(h * 0.05));
+          const yEnd = Math.max(yStart + 1, cropY1 - 2);
+          const minS = 0.72 - t * 0.36;
+          const minV = 0.62 - t * 0.30;
+          const minRB = 90 - t * 40;
+
+          for (let y = yStart; y < yEnd; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const idx = row + x;
+              const p = idx * 4;
+              const r = data[p], g = data[p + 1], b = data[p + 2];
+              const { h: hue, s, v } = rgbToHsv(r, g, b);
+              if ((hue <= 34 + t * 8 || hue >= 348 - t * 6) && s >= minS && v >= minV && (r - b) > minRB) {
+                rawMask[idx] = 1;
+                rawCount++;
+              }
+            }
+          }
+        } else {
+          // Custom Color mode
+          for (let y = cropY0; y < cropY1; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const idx = row + x;
+              const p = idx * 4;
+              if (matchesCustomColor(data[p], data[p + 1], data[p + 2], state.colorPreset, state.sensitivity)) {
+                rawMask[idx] = 1;
+                rawCount++;
+              }
+            }
+          }
         }
 
-        if (rawCount < 18) {
+        if (rawCount < 16) {
           state.extractedMaskCanvas = null;
-          return { found: false, pixelCount: 0 };
+          return { found: false, pixelCount: 0, app: activeApp };
         }
 
-        // 1px bridge dilation for connectivity so anti-aliased gaps stay joined
+        // 1px bridge dilation for connectivity across anti-aliasing
         const bridgeMask = new Uint8Array(w * h);
-        for (let y = yStart; y < yEnd; y++) {
+        for (let y = cropY0; y < cropY1; y++) {
           const row = y * w;
           for (let x = 0; x < w; x++) {
             if (!rawMask[row + x]) continue;
             for (let dy = -1; dy <= 1; dy++) {
               const ny = y + dy;
-              if (ny < yStart || ny >= yEnd) continue;
+              if (ny < cropY0 || ny >= cropY1) continue;
               const nRow = ny * w;
               for (let dx = -1; dx <= 1; dx++) {
                 const nx = x + dx;
@@ -1652,12 +1957,14 @@
           }
         }
 
+        // Iterative 8-connected BFS
         const labels = new Int32Array(w * h);
         const queue = new Int32Array(w * h);
-        const compRawCounts = [0]; // 1-based component IDs
+        const compCounts = [0];
+        const compBoxes = [null];
         let nextLabel = 0;
 
-        for (let y = yStart; y < yEnd; y++) {
+        for (let y = cropY0; y < cropY1; y++) {
           const row = y * w;
           for (let x = 0; x < w; x++) {
             const startIdx = row + x;
@@ -1669,16 +1976,23 @@
             let qTail = 0;
             queue[qTail++] = startIdx;
             let countInComp = 0;
+            let bx0 = w, by0 = h, bx1 = 0, by1 = 0;
 
             while (qHead < qTail) {
               const cur = queue[qHead++];
-              if (rawMask[cur]) countInComp++;
               const cx = cur % w;
               const cy = (cur - cx) / w;
+              if (rawMask[cur]) {
+                countInComp++;
+                if (cx < bx0) bx0 = cx;
+                if (cx > bx1) bx1 = cx;
+                if (cy < by0) by0 = cy;
+                if (cy > by1) by1 = cy;
+              }
 
               for (let dy = -1; dy <= 1; dy++) {
                 const ny = cy + dy;
-                if (ny < yStart || ny >= yEnd) continue;
+                if (ny < cropY0 || ny >= cropY1) continue;
                 const nRow = ny * w;
                 for (let dx = -1; dx <= 1; dx++) {
                   if (dx === 0 && dy === 0) continue;
@@ -1692,22 +2006,45 @@
                 }
               }
             }
-            compRawCounts[nextLabel] = countInComp;
+            compCounts[nextLabel] = countInComp;
+            compBoxes[nextLabel] = { x0: bx0, y0: by0, x1: bx1, y1: by1 };
           }
         }
 
+        let maxLabel = 1;
         let maxCompSize = 0;
         for (let i = 1; i <= nextLabel; i++) {
-          if (compRawCounts[i] > maxCompSize) maxCompSize = compRawCounts[i];
+          if (compCounts[i] > maxCompSize) {
+            maxCompSize = compCounts[i];
+            maxLabel = i;
+          }
         }
 
+        const mainBox = compBoxes[maxLabel] || { x0: 0, y0: 0, x1: w, y1: h };
         const keepComp = new Uint8Array(nextLabel + 1);
-        const minKeep = Math.max(20, maxCompSize * 0.18);
+        const minKeep = Math.max(18, maxCompSize * 0.08);
+        const proxMargin = Math.max(40, Math.round(w * 0.12));
+
         for (let i = 1; i <= nextLabel; i++) {
           if (!state.filterNoise) {
-            keepComp[i] = compRawCounts[i] >= 3 ? 1 : 0;
-          } else {
-            keepComp[i] = compRawCounts[i] >= minKeep ? 1 : 0;
+            keepComp[i] = compCounts[i] >= 3 ? 1 : 0;
+            continue;
+          }
+          if (compCounts[i] >= minKeep) {
+            keepComp[i] = 1;
+            continue;
+          }
+          // Keep nearby route segments split by Strava/Garmin start/finish dot markers
+          const b = compBoxes[i];
+          if (
+            b &&
+            compCounts[i] >= 14 &&
+            b.x1 >= mainBox.x0 - proxMargin &&
+            b.x0 <= mainBox.x1 + proxMargin &&
+            b.y1 >= mainBox.y0 - proxMargin &&
+            b.y0 <= mainBox.y1 + proxMargin
+          ) {
+            keepComp[i] = 1;
           }
         }
 
@@ -1719,13 +2056,12 @@
         const opx = out.data;
 
         let minX = w, minY = h, maxX = 0, maxY = 0, keptPixels = 0;
-        for (let y = yStart; y < yEnd; y++) {
+        for (let y = cropY0; y < cropY1; y++) {
           const row = y * w;
           for (let x = 0; x < w; x++) {
             const idx = row + x;
             if (!rawMask[idx]) continue;
-            const lbl = labels[idx];
-            if (!keepComp[lbl]) continue;
+            if (!keepComp[labels[idx]]) continue;
 
             const p = idx * 4;
             opx[p] = 255;
@@ -1743,12 +2079,12 @@
 
         if (keptPixels < 15) {
           state.extractedMaskCanvas = null;
-          return { found: false, pixelCount: 0 };
+          return { found: false, pixelCount: 0, app: activeApp };
         }
 
         mctx.putImageData(out, 0, 0);
 
-        const pad = 12;
+        const pad = 10;
         const bx = Math.max(0, minX - pad);
         const by = Math.max(0, minY - pad);
         const bw = Math.min(w - bx, (maxX - minX) + pad * 2 + 1);
@@ -1760,128 +2096,361 @@
         cropped.getContext("2d").drawImage(mask, bx, by, bw, bh, 0, 0, bw, bh);
 
         state.extractedMaskCanvas = cropped;
-        return { found: true, pixelCount: keptPixels };
+        return { found: true, pixelCount: keptPixels, app: activeApp };
       }
 
-      // Hardened Gemini AI Stats Reader
-      function safeStatStr(v) {
-        if (typeof v !== "string" && typeof v !== "number") return "";
-        const s = String(v).trim();
-        if (!s || /^(null|undefined|none|n\/a|-+)$/i.test(s)) return "";
-        return s.slice(0, 40);
+      // 100% On-Device Local OCR (Lazy-loaded Tesseract.js v5)
+      let tesseractLoadPromise = null;
+      let ocrWorkerPromise = null;
+
+      function loadTesseractScript() {
+        if (window.Tesseract) return Promise.resolve(window.Tesseract);
+        if (tesseractLoadPromise) return tesseractLoadPromise;
+        tesseractLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          s.async = true;
+          s.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error("OCR failed to initialize")));
+          s.onerror = () => {
+            tesseractLoadPromise = null;
+            reject(new Error("Could not load local OCR engine"));
+          };
+          document.head.appendChild(s);
+        });
+        return tesseractLoadPromise;
       }
 
-      async function extractWithGemini(dataUrl, apiKey) {
-        const commaIdx = dataUrl.indexOf(",");
-        if (commaIdx === -1) throw new Error("Invalid image data");
-        const base64 = dataUrl.slice(commaIdx + 1);
-        const mimeMatch = dataUrl.slice(0, commaIdx).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64$/);
-        const mimeType = mimeMatch ? mimeMatch[1] : "image/png";
-
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const prompt = `Extract workout stats from this running screenshot. Return ONLY a JSON object with string keys: distance, pace, time, heart_rate, calories, title (use "" if not visible). Example: {"distance":"5.12 mi","pace":"8:05 /mi","time":"41:22","heart_rate":"158 bpm","calories":"490 kcal","title":"Morning Run"}`;
-
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 25000);
-
-        let res;
+      async function getOcrWorker() {
+        if (ocrWorkerPromise) return ocrWorkerPromise;
+        ocrWorkerPromise = (async () => {
+          const Tesseract = await loadTesseractScript();
+          return await Tesseract.createWorker("eng");
+        })();
         try {
-          res = await fetch(url, {
-            method: "POST",
-            signal: controller.signal,
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: mimeType, data: base64 } }
-                ]
-              }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
+          return await ocrWorkerPromise;
         } catch (err) {
-          if (err && err.name === "AbortError") {
-            throw new Error("Gemini request timed out");
-          }
-          throw new Error("Network error reaching Gemini API");
-        } finally {
-          clearTimeout(timer);
+          ocrWorkerPromise = null;
+          throw err;
         }
-
-        if (!res.ok) {
-          if (res.status === 400 || res.status === 401 || res.status === 403) {
-            throw new Error("Invalid or unauthorized Gemini API key");
-          }
-          if (res.status === 429) {
-            throw new Error("Gemini API rate limit reached");
-          }
-          throw new Error(`Gemini API error (${res.status})`);
-        }
-
-        const json = await res.json();
-        let rawText = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text) || "";
-        rawText = rawText.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-        if (!rawText) throw new Error("Gemini returned an empty response");
-
-        let parsed;
-        try {
-          parsed = JSON.parse(rawText);
-        } catch (_) {
-          throw new Error("Gemini returned malformed JSON");
-        }
-
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          throw new Error("Unexpected Gemini response format");
-        }
-
-        let updated = 0;
-        const applyField = (rawVal, inputId, checkId, upper = false) => {
-          const clean = safeStatStr(rawVal);
-          if (!clean) return;
-          document.getElementById(inputId).value = upper ? clean.toUpperCase() : clean;
-          if (checkId) document.getElementById(checkId).checked = true;
-          updated++;
-        };
-
-        applyField(parsed.distance, "valDistance", "showDistance");
-        applyField(parsed.pace, "valPace", "showPace");
-        applyField(parsed.time, "valTime", "showTime");
-        applyField(parsed.heart_rate, "valHr", "showHr");
-        applyField(parsed.calories, "valCal", "showCal");
-        applyField(parsed.title, "valTitle", "showTitle", true);
-
-        return updated;
       }
 
-      // Sticker Rendering
-      function getActiveStats() {
-        const items = [];
-        const addIf = (checkId, valId, label) => {
-          if (!document.getElementById(checkId).checked) return;
-          const value = document.getElementById(valId).value.trim();
-          if (value) items.push({ label, value });
+      function buildPreprocessedStatsCanvas(img, band) {
+        const srcY0 = band ? Math.floor((band.y1 / band.h) * img.height) : Math.floor(img.height * 0.44);
+        const srcY1 = Math.floor(img.height * 0.94);
+        const cropH = Math.max(40, srcY1 - srcY0);
+        const scale = Math.min(2.5, Math.max(1.5, 960 / img.width));
+        const cw = Math.round(img.width * scale);
+        const ch = Math.round(cropH * scale);
+
+        const c = document.createElement("canvas");
+        c.width = cw;
+        c.height = ch;
+        const cctx = c.getContext("2d", { willReadFrequently: true });
+        cctx.drawImage(img, 0, srcY0, img.width, cropH, 0, 0, cw, ch);
+
+        const imgData = cctx.getImageData(0, 0, cw, ch);
+        const d = imgData.data;
+
+        let lumSum = 0;
+        let sampleCount = 0;
+        for (let i = 0; i < d.length; i += 16) {
+          lumSum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          sampleCount++;
+        }
+        const isDarkTheme = lumSum / Math.max(1, sampleCount) < 128;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (isDarkTheme) gray = 255 - gray;
+          // High-contrast stretch for crisp OCR digits
+          gray = (gray - 128) * 1.45 + 128;
+          gray = Math.max(0, Math.min(255, Math.round(gray)));
+          d[i] = gray;
+          d[i + 1] = gray;
+          d[i + 2] = gray;
+          d[i + 3] = 255;
+        }
+
+        cctx.putImageData(imgData, 0, 0);
+        return c;
+      }
+
+      function normalizeOcrLine(line) {
+        return line
+          .replace(/\/m[1il!]/gi, "/mi")
+          .replace(/\/k[mn]/gi, "/km")
+          .replace(/(\d)[Oo](\d)/g, "$10$2")
+          .replace(/(\d)[Oo](?=\s*(?:mi|km|bpm|cal|kcal|ft|:|\.|\/))/gi, "$10")
+          .replace(/[Oo](?=\d|\.\d)/g, "0")
+          .replace(/[Il](?=:\d{2})/g, "1")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function parseWorkoutStatsFromOcr(rawText, detectedApp) {
+        const lines = rawText
+          .split(/\r?\n/)
+          .map(normalizeOcrLine)
+          .filter(Boolean);
+        const joined = lines.join("\n");
+
+        const result = {
+          distance: "",
+          pace: "",
+          time: "",
+          hr: "",
+          calories: "",
+          elevation: "",
+          title: ""
         };
-        addIf("showDistance", "valDistance", "DISTANCE");
-        addIf("showPace", "valPace", "PACE");
-        addIf("showTime", "valTime", "TIME");
-        addIf("showHr", "valHr", "AVG HR");
-        addIf("showCal", "valCal", "CALORIES");
-        return items;
+
+        // 1. Distance (e.g. 3.11 mi, 3.12 mi, 5.00 km — fallback checks line above "Distance")
+        const distMatch = joined.match(/\b(\d{1,3}[.,]\d{1,2})\s*(mi|km)\b/i);
+        if (distMatch) {
+          result.distance = `${distMatch[1].replace(",", ".")} ${distMatch[2].toLowerCase()}`;
+        } else {
+          const fallbackUnit = /\bkm\b/i.test(joined) ? "km" : "mi";
+          for (let i = 0; i < lines.length; i++) {
+            if (/distance/i.test(lines[i])) {
+              const win = [lines[i - 1] || "", lines[i]].join(" ");
+              const dm = win.match(/\b(\d{1,3}[.,]\d{1,2})\b/);
+              if (dm) {
+                result.distance = `${dm[1].replace(",", ".")} ${fallbackUnit}`;
+                break;
+              }
+            }
+          }
+        }
+
+        // 2. Pace (e.g. 7:54 /mi)
+        const paceMatch = joined.match(/\b(\d{1,2}:\d{2})\s*\/\s*(mi|km)\b/i);
+        if (paceMatch) {
+          result.pace = `${paceMatch[1]} /${paceMatch[2].toLowerCase()}`;
+        }
+
+        // 3. Time (e.g. 24:37 or 1:05:12 — skip pace, clock times AM/PM, or @ 13:44)
+        for (const line of lines) {
+          if (/@|am\b|pm\b|\/\s*(?:mi|km)/i.test(line)) continue;
+          const tMatches = [...line.matchAll(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/g)];
+          for (const m of tMatches) {
+            const candidate = m[1];
+            if (result.pace && result.pace.startsWith(candidate)) continue;
+            result.time = candidate;
+            break;
+          }
+          if (result.time) break;
+        }
+
+        // 4. Heart Rate (e.g. 173 bpm)
+        const hrMatch = joined.match(/\b(\d{2,3})\s*bpm\b/i);
+        if (hrMatch) {
+          result.hr = `${hrMatch[1]} bpm`;
+        }
+
+        // 5. Calories (Strava "389 Cal" or Garmin "389" above "Total Calories")
+        const calExplicit = joined.match(/\b(\d{2,4})\s*(k?cal)\b/i);
+        if (calExplicit) {
+          result.calories = `${calExplicit[1]} ${calExplicit[2].toLowerCase() === "kcal" ? "kcal" : "Cal"}`;
+        } else {
+          for (let i = 0; i < lines.length; i++) {
+            if (/calories/i.test(lines[i])) {
+              const searchWindow = [lines[i - 1] || "", lines[i], lines[i + 1] || ""]
+                .join(" ")
+                .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ");
+              const nums = [...searchWindow.matchAll(/\b(\d{2,4})\b/g)].map((m) => m[1]);
+              if (nums.length > 0) {
+                const calNum = nums[nums.length - 1];
+                result.calories = `${calNum} Cal`;
+                break;
+              }
+            }
+          }
+        }
+
+        // 6. Elevation (e.g. 105 ft)
+        const elevMatch = joined.match(/\b(\d{1,4}(?:,\d{3})?)\s*(ft|m)\b/i);
+        if (elevMatch && /elevation|gain/i.test(joined)) {
+          result.elevation = `${elevMatch[1]} ${elevMatch[2].toLowerCase()}`;
+        }
+
+        // 7. Run Title (e.g. "Afternoon Run", "Weehawken Running")
+        const skipTitleRe = /^(distance|avg\s*pace|moving\s*time|total\s*time|elevation|calories|total\s*calories|avg\s*heart|you\s*reached|view\b|add\s*notes|add\s*others|with\s*someone|be\s*the\s*first|see\s*our\s*new|anthony\s*santana|overview|stats|laps|charts|gear|5k|10k)/i;
+        for (const line of lines) {
+          const cleanLine = line.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+          if (!cleanLine || skipTitleRe.test(cleanLine)) continue;
+          if (/[0-9@:\/]/.test(line) && !/\b(?:5k|10k)\b/i.test(cleanLine)) continue;
+          if (cleanLine.length < 4 || cleanLine.length > 34) continue;
+          if (/\b(run|running|jog|trail|tempo|track|interval|marathon|morning|afternoon|evening|night|lunch)\b/i.test(cleanLine)) {
+            result.title = cleanLine.toUpperCase();
+            break;
+          }
+        }
+
+        // Fallback if detected app is Garmin and title wasn't matched by keyword
+        if (!result.title && detectedApp === "garmin") {
+          for (let i = 0; i < lines.length; i++) {
+            if (/@/.test(lines[i]) && lines[i + 1] && !skipTitleRe.test(lines[i + 1])) {
+              const cand = lines[i + 1].replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+              if (cand.length >= 4 && cand.length <= 34) {
+                result.title = cand.toUpperCase();
+                break;
+              }
+            }
+          }
+        }
+
+        return result;
+      }
+
+      async function runLocalOcrPipeline(img, pixelRes) {
+        state.ocrRunning = true;
+        reReadOcrBtn.disabled = true;
+        const appLabel = state.detectedApp === "garmin" ? "Garmin" : state.detectedApp === "strava" ? "Strava" : "screenshot";
+        setStatus(
+          pixelRes && pixelRes.found
+            ? `${appLabel} route traced (${pixelRes.pixelCount} px) — reading stats locally...`
+            : "Reading workout stats locally..."
+        );
+
+        try {
+          const worker = await getOcrWorker();
+          const statsCanvas = buildPreprocessedStatsCanvas(img, state.detectedMapBand);
+          const { data } = await worker.recognize(statsCanvas);
+          const parsed = parseWorkoutStatsFromOcr(data && data.text ? data.text : "", state.detectedApp);
+
+          let filled = 0;
+          const applyField = (val, inputId, checkId) => {
+            if (!val) return;
+            document.getElementById(inputId).value = val;
+            document.getElementById(checkId).checked = true;
+            filled++;
+          };
+
+          applyField(parsed.distance, "valDistance", "showDistance");
+          applyField(parsed.pace, "valPace", "showPace");
+          applyField(parsed.time, "valTime", "showTime");
+          applyField(parsed.hr, "valHr", "showHr");
+          applyField(parsed.calories, "valCal", "showCal");
+          if (parsed.elevation) {
+            applyField(parsed.elevation, "valElev", "showElev");
+          } else {
+            document.getElementById("showElev").checked = false;
+          }
+          if (parsed.title) {
+            applyField(parsed.title, "valTitle", "showTitle");
+          }
+
+          renderSticker();
+
+          const routePart = pixelRes && pixelRes.found
+            ? `${appLabel} route (${pixelRes.pixelCount} px)`
+            : pixelRes
+              ? "No route matched"
+              : `${appLabel} route kept`;
+
+          if (filled > 0) {
+            setStatus(`${routePart} + read ${filled} stats on-device.`, pixelRes && !pixelRes.found ? "warning" : "ok");
+            showToast(`Read ${filled} stats from ${appLabel}`);
+          } else {
+            setStatus(`${routePart} — adjust any stats manually in Tab 2.`, "warning");
+          }
+        } catch (err) {
+          const msg = err && err.message ? err.message : "Local OCR unavailable";
+          if (pixelRes && pixelRes.found) {
+            setStatus(`${appLabel} route traced (${pixelRes.pixelCount} px). ${msg} — edit stats in Tab 2.`, "warning");
+          } else {
+            setStatus(`${msg}. Check App Mode / Crop or edit stats in Tab 2.`, "error");
+          }
+        } finally {
+          state.ocrRunning = false;
+          reReadOcrBtn.disabled = !state.uploadedImg;
+        }
+      }
+
+      // Canvas Helpers
+      function drawRoundedRect(x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawCoverMedia(source, srcW, srcH, dstW, dstH) {
+        if (!srcW || !srcH) return;
+        const scale = Math.max(dstW / srcW, dstH / srcH);
+        const dw = srcW * scale;
+        const dh = srcH * scale;
+        ctx.drawImage(source, (dstW - dw) / 2, (dstH - dh) / 2, dw, dh);
+      }
+
+      function drawElixirDroplet(x, y, size) {
+        ctx.save();
+        ctx.translate(x, y);
+        const s = size / 32;
+        ctx.scale(s, s);
+
+        const grad = ctx.createLinearGradient(6, 3, 26, 29);
+        grad.addColorStop(0, "#a855f7");
+        grad.addColorStop(0.4, "#6d28d9");
+        grad.addColorStop(0.76, "#312e81");
+        grad.addColorStop(1, "#1e3a8a");
+
+        ctx.beginPath();
+        ctx.moveTo(16, 2.5);
+        ctx.bezierCurveTo(16, 2.5, 6.5, 13.2, 6.5, 20.2);
+        ctx.bezierCurveTo(6.5, 25.4, 10.75, 29.5, 16, 29.5);
+        ctx.bezierCurveTo(21.25, 29.5, 25.5, 25.4, 25.5, 20.2);
+        ctx.bezierCurveTo(25.5, 13.2, 16, 2.5, 16, 2.5);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(12.2, 19.5);
+        ctx.quadraticCurveTo(12.2, 23.8, 16, 25.2);
+        ctx.strokeStyle = "rgba(196, 181, 253, 0.85)";
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.restore();
       }
 
       function fitFont(text, maxWidth, startPx, minPx, weight = 800) {
         let size = startPx;
         while (size > minPx) {
-          ctx.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif`;
+          ctx.font = `${weight} ${size}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
           if (ctx.measureText(text).width <= maxWidth) return size;
           size -= 2;
         }
-        ctx.font = `${weight} ${minPx}px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif`;
+        ctx.font = `${weight} ${minPx}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
         return minPx;
       }
 
-      function drawRouteInBox(boxX, boxY, boxW, boxH, theme) {
+      function getAllSelectedStats() {
+        const items = [];
+        const addIf = (id, valId, label, key) => {
+          if (!document.getElementById(id).checked) return;
+          const value = document.getElementById(valId).value.trim();
+          if (value) items.push({ key, label, value });
+        };
+        addIf("showDistance", "valDistance", "DISTANCE", "distance");
+        addIf("showPace", "valPace", "AVG PACE", "pace");
+        addIf("showTime", "valTime", "MOVING TIME", "time");
+        addIf("showHr", "valHr", "AVG HR", "hr");
+        addIf("showCal", "valCal", "CALORIES", "cal");
+        addIf("showElev", "valElev", "ELEVATION", "elev");
+        return items;
+      }
+
+      function drawRouteInBox(boxX, boxY, boxW, boxH, theme, scaleFactor = 1) {
+        const effThickness = Math.max(3, state.thickness * scaleFactor);
+        const effGlow = state.glow * scaleFactor;
+
         if (state.extractedMaskCanvas) {
           const src = state.extractedMaskCanvas;
           const scale = Math.min(boxW / src.width, boxH / src.height);
@@ -1890,8 +2459,7 @@
           const dx = Math.round(boxX + (boxW - dw) / 2);
           const dy = Math.round(boxY + (boxH - dh) / 2);
 
-          // Apply Route Thickness via radial stamping around the mask
-          const radius = Math.max(0, (state.thickness - 6) * 0.42);
+          const radius = Math.max(0, (effThickness - 5) * 0.42);
           const pad = Math.ceil(radius) + 2;
           const sw = dw + pad * 2;
           const sh = dh + pad * 2;
@@ -1908,9 +2476,7 @@
             sctx.drawImage(src, pad, pad, dw, dh);
             for (let i = 0; i < steps; i++) {
               const angle = (i / steps) * Math.PI * 2;
-              const ox = Math.cos(angle) * radius;
-              const oy = Math.sin(angle) * radius;
-              sctx.drawImage(src, pad + ox, pad + oy, dw, dh);
+              sctx.drawImage(src, pad + Math.cos(angle) * radius, pad + Math.sin(angle) * radius, dw, dh);
             }
           }
 
@@ -1918,7 +2484,6 @@
           sctx.fillStyle = theme.stroke;
           sctx.fillRect(0, 0, sw, sh);
 
-          // Glowing inner core layer
           const coreCanvas = document.createElement("canvas");
           coreCanvas.width = dw;
           coreCanvas.height = dh;
@@ -1930,18 +2495,18 @@
 
           ctx.save();
           ctx.shadowColor = theme.glow;
-          ctx.shadowBlur = state.glow * 1.6;
+          ctx.shadowBlur = effGlow * 1.65;
           ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
           ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
           ctx.shadowBlur = 0;
           ctx.drawImage(strokeCanvas, dx - pad, dy - pad);
-          ctx.globalAlpha = 0.72;
+          ctx.globalAlpha = 0.75;
           ctx.drawImage(coreCanvas, dx, dy);
           ctx.restore();
           return;
         }
 
-        // Sample Vector Route: keep uniform square aspect ratio centered in box
+        // Vector sample route with uniform square scaling
         const size = Math.min(boxW, boxH);
         const ox = boxX + (boxW - size) / 2;
         const oy = boxY + (boxH - size) / 2;
@@ -1965,44 +2530,370 @@
 
         tracePath();
         ctx.strokeStyle = theme.stroke;
-        ctx.lineWidth = state.thickness;
+        ctx.lineWidth = effThickness;
         ctx.shadowColor = theme.glow;
-        ctx.shadowBlur = state.glow * 1.8;
+        ctx.shadowBlur = effGlow * 1.8;
         ctx.stroke();
 
         tracePath();
         ctx.strokeStyle = theme.core;
-        ctx.lineWidth = Math.max(2, state.thickness * 0.32);
-        ctx.shadowBlur = state.glow * 0.6;
+        ctx.lineWidth = Math.max(2, effThickness * 0.32);
+        ctx.shadowBlur = effGlow * 0.6;
         ctx.stroke();
 
         const first = pts[0];
         const last = pts[pts.length - 1];
-        ctx.shadowBlur = state.glow;
+        ctx.shadowBlur = effGlow;
         ctx.fillStyle = theme.dotStart;
         ctx.beginPath();
-        ctx.arc(first[0], first[1], state.thickness * 0.7, 0, Math.PI * 2);
+        ctx.arc(first[0], first[1], effThickness * 0.7, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = theme.dotEnd;
         ctx.beginPath();
-        ctx.arc(last[0], last[1], state.thickness * 0.85, 0, Math.PI * 2);
+        ctx.arc(last[0], last[1], effThickness * 0.85, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      function renderSticker() {
-        const theme = THEMES[state.theme];
-        const stats = getActiveStats();
+      function drawPnlMetricsBox(boxX, boxY, boxW, boxTotalH, boxes, theme, s, isDarkBg) {
+        if (boxes.length === 0) return;
+
+        const useTwoRows = boxes.length > 3;
+        const cols = useTwoRows ? Math.ceil(boxes.length / 2) : boxes.length;
+        const rows = useTwoRows ? 2 : 1;
+        const rowH = boxTotalH / rows;
+        const colW = boxW / cols;
+
+        drawRoundedRect(boxX, boxY, boxW, boxTotalH, Math.round(20 * s));
+        ctx.fillStyle = isDarkBg ? "rgba(9, 13, 24, 0.68)" : "rgba(15, 23, 42, 0.72)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.lineWidth = Math.max(1, 1.4 * s);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.textBaseline = "alphabetic";
+        ctx.textAlign = "left";
+
+        boxes.forEach((st, idx) => {
+          const col = useTwoRows ? idx % cols : idx;
+          const row = useTwoRows ? Math.floor(idx / cols) : 0;
+          const cx = boxX + col * colW;
+          const cy = boxY + row * rowH;
+
+          if (col > 0) {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + Math.round(16 * s));
+            ctx.lineTo(cx, cy + rowH - Math.round(16 * s));
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+            ctx.stroke();
+          }
+          if (row > 0 && col === 0) {
+            ctx.beginPath();
+            ctx.moveTo(boxX + Math.round(16 * s), cy);
+            ctx.lineTo(boxX + boxW - Math.round(16 * s), cy);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+            ctx.stroke();
+          }
+
+          const cellPadX = Math.round(24 * s);
+          const maxCellW = colW - cellPadX * 1.6;
+          const valColor =
+            idx === 0 ? theme.accentVal : idx === 1 ? theme.secondaryVal : "#ffffff";
+
+          ctx.fillStyle = theme.label;
+          fitFont(st.label, maxCellW, Math.round(15 * s), Math.round(11 * s), 700);
+          ctx.fillText(st.label, cx + cellPadX, cy + Math.round(rowH * 0.37), maxCellW);
+
+          ctx.fillStyle = valColor;
+          fitFont(st.value, maxCellW, Math.round((cols >= 3 ? 28 : 32) * s), Math.round(18 * s), 800);
+          ctx.fillText(st.value, cx + cellPadX, cy + Math.round(rowH * 0.74), maxCellW);
+        });
+        ctx.restore();
+      }
+
+      // Elixir PNL Card Renderer (inspired by Elixir PnlCardModal)
+      function renderPnlCard(theme) {
+        const spec = CARD_SIZES[state.cardSize] || CARD_SIZES.square;
+        const w = spec.w;
+        const h = spec.h;
+        canvas.width = w;
+        canvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+
+        const s = w / 1080;
+        const isStory = state.cardSize === "story";
+        const isPortrait = state.cardSize === "portrait";
+        const isWide = state.cardSize === "wide";
+        const hasBg = Boolean(state.bgPhotoImg);
+
+        // Background: photo + scrim OR Elixir obsidian gradient
+        if (hasBg) {
+          drawCoverMedia(state.bgPhotoImg, state.bgPhotoImg.width, state.bgPhotoImg.height, w, h);
+          const scrim = state.scrimPct / 100;
+          const ov = ctx.createLinearGradient(0, 0, 0, h);
+          ov.addColorStop(0, `rgba(7, 9, 15, ${Math.max(0.12, scrim * 0.78).toFixed(2)})`);
+          ov.addColorStop(0.5, `rgba(7, 9, 15, ${Math.max(0.18, scrim * 0.94).toFixed(2)})`);
+          ov.addColorStop(1, `rgba(7, 9, 15, ${Math.min(0.94, scrim * 1.2).toFixed(2)})`);
+          ctx.fillStyle = ov;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, "#07090e");
+          grad.addColorStop(0.55, "#0d1322");
+          grad.addColorStop(1, "#070a12");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Architectural 36px Grid
+        const step = Math.round(36 * s);
+        ctx.strokeStyle = hasBg ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.036)";
+        ctx.lineWidth = Math.max(1, s);
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const padX = Math.round((isStory ? 74 : isWide ? 60 : 64) * s);
+        const topY = Math.round((isStory ? 160 : isPortrait ? 86 : isWide ? 64 : 74) * s);
+        const bottomPad = Math.round((isStory ? 160 : isPortrait ? 78 : isWide ? 52 : 62) * s);
+
+        // Header: Elixir Droplet + Wordmark on left, @handle + tag on right
+        const showBrand = document.getElementById("showBrand").checked;
+        const handleText = (valHandleEl.value || "").trim();
+
+        if (showBrand) {
+          const dropSize = Math.round(38 * s);
+          drawElixirDroplet(padX, topY - Math.round(31 * s), dropSize);
+
+          ctx.save();
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `800 ${Math.round(34 * s)}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText("Elixir", padX + Math.round(44 * s), topY);
+          ctx.restore();
+        }
+
+        if (handleText) {
+          ctx.save();
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = `600 ${Math.round(23 * s)}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText(handleText, w - padX, topY - Math.round(2 * s));
+          ctx.restore();
+        }
+
+        const allStats = getAllSelectedStats();
+        const heroStat = allStats.find((st) => st.key === "distance") || allStats[0] || null;
+        const boxStats = heroStat ? allStats.filter((st) => st !== heroStat) : allStats;
+        const showTitle = document.getElementById("showTitle").checked;
+        const titleText = document.getElementById("valTitle").value.trim();
+
+        const useTwoRows = boxStats.length > 3;
+        const rows = boxStats.length === 0 ? 0 : useTwoRows ? 2 : 1;
+        const rowH = Math.round((isStory ? 136 : isWide ? 100 : 118) * s);
+        const boxTotalH = rows * rowH;
+        const boxY = h - bottomPad - boxTotalH;
+        const boxW = w - padX * 2;
+
+        const contentTop = (showBrand || handleText) ? topY + Math.round(34 * s) : bottomPad;
+        const contentBottom = boxStats.length > 0 ? boxY - Math.round(28 * s) : h - bottomPad;
+        const availH = Math.max(120, contentBottom - contentTop);
+
+        if (isWide) {
+          // 16:9 Wide: Hero left, glowing route right
+          const leftW = Math.round(boxW * 0.54);
+          const rightX = padX + leftW + Math.round(24 * s);
+          const rightW = boxW - leftW - Math.round(24 * s);
+
+          // Radial purple aura behind route
+          const auraCx = rightX + rightW / 2;
+          const auraCy = contentTop + availH / 2;
+          const auraGrad = ctx.createRadialGradient(auraCx, auraCy, 10, auraCx, auraCy, Math.max(rightW, availH) * 0.68);
+          auraGrad.addColorStop(0, theme.aura);
+          auraGrad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = auraGrad;
+          ctx.fillRect(rightX - 40, contentTop - 20, rightW + 80, availH + 40);
+
+          drawRouteInBox(rightX + 10, contentTop + 6, rightW - 20, availH - 12, theme, 0.85 * s);
+
+          ctx.save();
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "left";
+          const heroCenterY = contentTop + availH * 0.54;
+
+          if (showTitle && titleText) {
+            ctx.fillStyle = "rgba(203, 213, 225, 0.86)";
+            fitFont(titleText.toUpperCase(), leftW, Math.round(18 * s), Math.round(13 * s), 700);
+            ctx.fillText(titleText.toUpperCase(), padX, heroCenterY - Math.round(68 * s), leftW);
+          }
+
+          if (heroStat) {
+            ctx.fillStyle = theme.hero;
+            ctx.shadowColor = theme.glow;
+            ctx.shadowBlur = Math.round(18 * s);
+            fitFont(heroStat.value, leftW, Math.round(86 * s), Math.round(44 * s), 800);
+            ctx.fillText(heroStat.value, padX, heroCenterY + Math.round(14 * s), leftW);
+            ctx.shadowBlur = 0;
+
+            const subParts = [];
+            if (state.detectedApp) subParts.push(state.detectedApp.toUpperCase());
+            subParts.push("RUN LOG");
+            ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
+            fitFont(subParts.join(" · "), leftW, Math.round(15 * s), Math.round(12 * s), 600);
+            ctx.fillText(subParts.join(" · "), padX, heroCenterY + Math.round(48 * s), leftW);
+          }
+          ctx.restore();
+        } else {
+          // Square / Portrait / Story: Route centered above Hero stat + Bottom Glass Box
+          const heroBlockH = (heroStat ? Math.round((isStory ? 175 : 152) * s) : 0) + (showTitle && titleText ? Math.round(32 * s) : 0);
+          const routeH = Math.max(150, availH - heroBlockH - Math.round(18 * s));
+          const routeY = contentTop + Math.round(6 * s);
+
+          // Radial purple aura behind route
+          const auraCx = w / 2;
+          const auraCy = routeY + routeH / 2;
+          const auraR = Math.max(boxW * 0.45, routeH * 0.62);
+          const auraGrad = ctx.createRadialGradient(auraCx, auraCy, 12, auraCx, auraCy, auraR);
+          auraGrad.addColorStop(0, theme.aura);
+          auraGrad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = auraGrad;
+          ctx.fillRect(0, routeY - 40, w, routeH + 80);
+
+          drawRouteInBox(padX + Math.round(36 * s), routeY, boxW - Math.round(72 * s), routeH, theme, s);
+
+          // Hero Section below route
+          const heroTop = routeY + routeH + Math.round(28 * s);
+          ctx.save();
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "center";
+
+          let curY = heroTop;
+          if (showTitle && titleText) {
+            ctx.fillStyle = "rgba(203, 213, 225, 0.86)";
+            fitFont(titleText.toUpperCase(), boxW, Math.round((isStory ? 22 : 18) * s), 14, 700);
+            ctx.fillText(titleText.toUpperCase(), w / 2, curY, boxW);
+            curY += Math.round((isStory ? 84 : 74) * s);
+          } else {
+            curY += Math.round(52 * s);
+          }
+
+          if (heroStat) {
+            ctx.fillStyle = theme.hero;
+            ctx.shadowColor = theme.glow;
+            ctx.shadowBlur = Math.round(24 * s);
+            const heroSize = Math.round((isStory ? 96 : isPortrait ? 86 : 80) * s);
+            fitFont(heroStat.value, boxW, heroSize, 42, 800);
+            ctx.fillText(heroStat.value, w / 2, curY, boxW);
+            ctx.shadowBlur = 0;
+
+            const appTag = state.detectedApp === "garmin" ? "GARMIN" : state.detectedApp === "strava" ? "STRAVA" : "RUN LOG";
+            const subLine = `${heroStat.label} · ${appTag}`;
+            ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
+            fitFont(subLine, boxW, Math.round((isStory ? 18 : 15) * s), 12, 600);
+            ctx.fillText(subLine, w / 2, curY + Math.round((isStory ? 34 : 28) * s), boxW);
+          }
+          ctx.restore();
+        }
+
+        drawPnlMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme, s, true);
+      }
+
+      // Transparent Sticker Renderer (Pure Alpha PNG for IG Story Photo Overlays)
+      function renderTransparentSticker(theme) {
+        const stats = getAllSelectedStats();
         const showTitle = document.getElementById("showTitle").checked;
         const titleText = document.getElementById("valTitle").value.trim();
         const hasTitle = showTitle && titleText.length > 0;
+        const showBrand = document.getElementById("showBrand").checked;
+        const handleText = (valHandleEl.value || "").trim();
 
         const W = 1080;
         const H = state.layout === "side" ? 760 : 1080;
         canvas.width = W;
         canvas.height = H;
         ctx.clearRect(0, 0, W, H);
+
+        if (state.layout === "glass") {
+          const padX = 64;
+          const boxW = W - padX * 2;
+          const heroStat = stats.find((st) => st.key === "distance") || stats[0] || null;
+          const boxStats = heroStat ? stats.filter((st) => st !== heroStat) : stats;
+          const rows = boxStats.length === 0 ? 0 : boxStats.length > 3 ? 2 : 1;
+          const rowH = 114;
+          const boxTotalH = rows * rowH;
+          const boxY = H - 56 - boxTotalH;
+
+          let topY = 58;
+          if (showBrand || handleText) {
+            if (showBrand) {
+              drawElixirDroplet(padX, topY - 26, 36);
+              ctx.save();
+              ctx.textBaseline = "alphabetic";
+              ctx.textAlign = "left";
+              ctx.shadowColor = "rgba(0,0,0,0.75)";
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = "#ffffff";
+              ctx.font = `800 32px "Plus Jakarta Sans", -apple-system, sans-serif`;
+              ctx.fillText("Elixir", padX + 42, topY + 4);
+              ctx.restore();
+            }
+            if (handleText) {
+              ctx.save();
+              ctx.textBaseline = "alphabetic";
+              ctx.textAlign = "right";
+              ctx.shadowColor = "rgba(0,0,0,0.75)";
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = `600 22px "Plus Jakarta Sans", -apple-system, sans-serif`;
+              ctx.fillText(handleText, W - padX, topY + 2);
+              ctx.restore();
+            }
+            topY += 46;
+          }
+
+          const heroBlock = (heroStat ? 128 : 0) + (hasTitle ? 34 : 0);
+          const routeH = Math.max(180, (boxStats.length > 0 ? boxY - 28 : H - 64) - topY - heroBlock);
+          drawRouteInBox(padX + 40, topY, boxW - 80, routeH, theme, 1);
+
+          ctx.save();
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "center";
+          ctx.shadowColor = "rgba(0,0,0,0.8)";
+          ctx.shadowBlur = 16;
+
+          let curY = topY + routeH + 34;
+          if (hasTitle) {
+            ctx.fillStyle = "rgba(226, 232, 240, 0.92)";
+            fitFont(titleText.toUpperCase(), boxW, 20, 14, 700);
+            ctx.fillText(titleText.toUpperCase(), W / 2, curY, boxW);
+            curY += 72;
+          } else {
+            curY += 46;
+          }
+
+          if (heroStat) {
+            ctx.fillStyle = theme.hero;
+            fitFont(heroStat.value, boxW, 78, 40, 800);
+            ctx.fillText(heroStat.value, W / 2, curY, boxW);
+          }
+          ctx.restore();
+
+          drawPnlMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme, 1, false);
+          return;
+        }
 
         ctx.save();
         ctx.textBaseline = "middle";
@@ -2011,10 +2902,10 @@
           let topY = 66;
           if (hasTitle) {
             ctx.textAlign = "center";
-            ctx.fillStyle = theme.label;
-            ctx.shadowColor = "rgba(0,0,0,0.55)";
+            ctx.fillStyle = theme.hero;
+            ctx.shadowColor = "rgba(0,0,0,0.65)";
             ctx.shadowBlur = 12;
-            fitFont(titleText, W - 140, 32, 20, 700);
+            fitFont(titleText, W - 140, 30, 18, 700);
             ctx.fillText(titleText, W / 2, topY, W - 140);
             topY += 46;
           }
@@ -2022,7 +2913,7 @@
           const rows = stats.length === 0 ? 0 : stats.length <= 3 ? 1 : 2;
           const statsHeight = rows === 0 ? 0 : rows === 1 ? 190 : 320;
           const routeH = H - topY - statsHeight - 64;
-          drawRouteInBox(100, topY, W - 200, routeH, theme);
+          drawRouteInBox(100, topY, W - 200, routeH, theme, 1);
 
           if (stats.length > 0) {
             const cols = Math.min(stats.length, 3);
@@ -2039,15 +2930,14 @@
               const cy = startY + row * rowGap;
 
               ctx.textAlign = "center";
-              ctx.shadowColor = "rgba(0,0,0,0.68)";
+              ctx.shadowColor = "rgba(0,0,0,0.75)";
               ctx.shadowBlur = 14;
-              ctx.fillStyle = theme.label;
-              fitFont(s.label, maxCellW, 24, 16, 700);
+              ctx.fillStyle = theme.hero;
+              fitFont(s.label, maxCellW, 22, 15, 700);
               ctx.fillText(s.label, cx, cy - 28, maxCellW);
 
               ctx.fillStyle = theme.text;
-              const startValSize = itemsInRow === 3 ? 52 : 58;
-              fitFont(s.value, maxCellW, startValSize, 26, 800);
+              fitFont(s.value, maxCellW, itemsInRow === 3 ? 50 : 56, 24, 800);
               ctx.fillText(s.value, cx, cy + 20, maxCellW);
             });
           }
@@ -2055,35 +2945,35 @@
           let topY = 66;
           if (hasTitle) {
             ctx.textAlign = "center";
-            ctx.fillStyle = theme.label;
-            ctx.shadowColor = "rgba(0,0,0,0.55)";
+            ctx.fillStyle = theme.hero;
+            ctx.shadowColor = "rgba(0,0,0,0.65)";
             ctx.shadowBlur = 12;
-            fitFont(titleText, W - 140, 30, 18, 700);
+            fitFont(titleText, W - 140, 28, 18, 700);
             ctx.fillText(titleText, W / 2, topY, W - 140);
             topY += 44;
           }
 
           const statsBlock = stats.length > 0 ? 195 : 0;
           const routeH = H - topY - statsBlock - 58;
-          drawRouteInBox(120, topY, W - 240, routeH, theme);
+          drawRouteInBox(120, topY, W - 240, routeH, theme, 1);
 
           if (stats.length > 0) {
             const y = H - 115;
             const colW = (W - 96) / stats.length;
             const maxCellW = colW - 22;
-            const startValPx = stats.length <= 2 ? 56 : stats.length === 3 ? 48 : stats.length === 4 ? 40 : 34;
+            const startValPx = stats.length <= 2 ? 54 : stats.length === 3 ? 46 : stats.length === 4 ? 38 : 32;
 
             stats.forEach((s, idx) => {
               const cx = 48 + colW * idx + colW / 2;
               ctx.textAlign = "center";
-              ctx.shadowColor = "rgba(0,0,0,0.7)";
+              ctx.shadowColor = "rgba(0,0,0,0.75)";
               ctx.shadowBlur = 14;
-              ctx.fillStyle = theme.label;
-              fitFont(s.label, maxCellW, stats.length >= 4 ? 19 : 22, 14, 700);
+              ctx.fillStyle = theme.hero;
+              fitFont(s.label, maxCellW, stats.length >= 4 ? 18 : 21, 14, 700);
               ctx.fillText(s.label, cx, y - 26, maxCellW);
 
               ctx.fillStyle = theme.text;
-              fitFont(s.value, maxCellW, startValPx, 22, 800);
+              fitFont(s.value, maxCellW, startValPx, 20, 800);
               ctx.fillText(s.value, cx, y + 18, maxCellW);
             });
           }
@@ -2091,40 +2981,40 @@
           const hasStats = stats.length > 0;
           const routeBoxW = hasStats || hasTitle ? 480 : W - 160;
           const routeBoxX = hasStats || hasTitle ? 56 : 80;
-          drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, theme);
+          drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, theme, 1);
 
           if (hasStats || hasTitle) {
             const x = 584;
             const maxRightW = W - x - 52;
-            const titleSpace = hasTitle ? 54 : 0;
-            const stepY = stats.length > 0 ? Math.min(116, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
+            const titleSpace = hasTitle ? 52 : 0;
+            const stepY = stats.length > 0 ? Math.min(114, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
             const totalBlockH = titleSpace + stats.length * stepY;
             let y = Math.round((H - totalBlockH) / 2);
 
             if (hasTitle) {
               ctx.textAlign = "left";
-              ctx.shadowColor = "rgba(0,0,0,0.7)";
+              ctx.shadowColor = "rgba(0,0,0,0.75)";
               ctx.shadowBlur = 12;
-              ctx.fillStyle = theme.label;
-              fitFont(titleText, maxRightW, 28, 18, 700);
+              ctx.fillStyle = theme.hero;
+              fitFont(titleText, maxRightW, 26, 18, 700);
               ctx.fillText(titleText, x, y + 16, maxRightW);
               y += titleSpace;
             }
 
             if (hasStats) {
-              const startValPx = stats.length <= 3 ? 52 : stats.length === 4 ? 44 : 38;
+              const startValPx = stats.length <= 3 ? 50 : stats.length === 4 ? 42 : 34;
               const labelOffset = Math.round(stepY * 0.28);
               const valOffset = Math.round(stepY * 0.68);
               stats.forEach((s) => {
                 ctx.textAlign = "left";
-                ctx.shadowColor = "rgba(0,0,0,0.7)";
+                ctx.shadowColor = "rgba(0,0,0,0.75)";
                 ctx.shadowBlur = 14;
-                ctx.fillStyle = theme.label;
-                fitFont(s.label, maxRightW, stats.length >= 4 ? 20 : 22, 15, 700);
+                ctx.fillStyle = theme.hero;
+                fitFont(s.label, maxRightW, stats.length >= 4 ? 19 : 21, 14, 700);
                 ctx.fillText(s.label, x, y + labelOffset, maxRightW);
 
                 ctx.fillStyle = theme.text;
-                fitFont(s.value, maxRightW, startValPx, 24, 800);
+                fitFont(s.value, maxRightW, startValPx, 22, 800);
                 ctx.fillText(s.value, x, y + valOffset, maxRightW);
                 y += stepY;
               });
@@ -2133,6 +3023,15 @@
         }
 
         ctx.restore();
+      }
+
+      function renderSticker() {
+        const theme = THEMES[state.theme] || THEMES.elixir;
+        if (state.outputMode === "pnl") {
+          renderPnlCard(theme);
+        } else {
+          renderTransparentSticker(theme);
+        }
       }
 
       // Export & Mobile Sharing
@@ -2150,13 +3049,13 @@
           const blob = await canvasToBlob();
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
-          link.download = "elixir-run-sticker.png";
+          link.download = state.outputMode === "pnl" ? "elixir-run-pnl.png" : "elixir-run-sticker.png";
           link.href = url;
           document.body.appendChild(link);
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
-          showToast("Downloaded transparent PNG");
+          showToast("Downloaded PNG");
         } catch (_) {
           openLongPressModal();
         }
@@ -2169,11 +3068,10 @@
           return;
         }
         try {
-          // Pass Promise<Blob> synchronously inside user gesture for iOS Safari support
           await navigator.clipboard.write([
             new ClipboardItem({ "image/png": canvasToBlob() })
           ]);
-          showToast("Copied transparent sticker!");
+          showToast("Copied PNG to clipboard!");
         } catch (_) {
           showToast("Tap & hold image to copy");
           openLongPressModal();
@@ -2183,13 +3081,14 @@
       async function shareSticker() {
         try {
           const blob = await canvasToBlob();
-          const file = new File([blob], "elixir-run-sticker.png", { type: "image/png" });
+          const fileName = state.outputMode === "pnl" ? "elixir-run-pnl.png" : "elixir-run-sticker.png";
+          const file = new File([blob], fileName, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: "Elixir Run Sticker"
+              title: "Elixir Run Card"
             });
-            showToast("Shared sticker!");
+            showToast("Shared!");
             return;
           }
         } catch (err) {
@@ -2198,7 +3097,7 @@
         await downloadSticker();
       }
 
-      // Long-Press Save Modal
+      // Long-Press Modal
       const saveModal = document.getElementById("saveModal");
       const longPressImg = document.getElementById("longPressImg");
 
@@ -2250,8 +3149,9 @@
         }
       });
 
-      // Init
-      syncAiIndicators();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderSticker());
+      }
       renderSticker();
     })();
   </script>

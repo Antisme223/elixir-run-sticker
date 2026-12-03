@@ -1,4 +1,4 @@
-const CACHE_NAME = "elixir-sticker-v1";
+const CACHE_NAME = "elixir-sticker-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -33,7 +33,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Only cache same-origin requests; never intercept Gemini API or external calls
   if (url.origin !== self.location.origin) return;
 
   const isDocument =
@@ -43,7 +42,6 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/index.html");
 
   if (isDocument) {
-    // Network-first for HTML so updates propagate immediately when online
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -58,7 +56,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first with background refresh for icons and manifest
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)
