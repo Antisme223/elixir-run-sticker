@@ -22,13 +22,11 @@
       --surface: #0e1320;
       --surface-2: #151c30;
       --surface-3: #1e2842;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(192, 132, 252, 0.42);
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #a855f7;
       --accent-glow: #c084fc;
-      --accent-indigo: #4338ca;
       --emerald: #34d399;
       --warn: #fbbf24;
       --danger: #fb7185;
@@ -53,8 +51,8 @@
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 85% -10%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 10% 15%, rgba(49, 46, 129, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 85% -10%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(49, 46, 129, 0.2) 0%, transparent 42%),
         linear-gradient(160deg, #07090e 0%, #0d1322 60%, #070a12 100%);
       color: var(--text);
       min-height: 100vh;
@@ -62,115 +60,49 @@
       overscroll-behavior-y: none;
       touch-action: manipulation;
       -webkit-font-smoothing: antialiased;
-      padding-top: calc(var(--safe-top) + 8px);
+      padding-top: calc(var(--safe-top) + 6px);
       padding-left: calc(var(--safe-left) + 14px);
       padding-right: calc(var(--safe-right) + 14px);
-      padding-bottom: calc(var(--safe-bottom) + 96px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
     }
 
     .app-shell {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Minimal Native Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 0 12px;
-      gap: 10px;
+      padding: 6px 2px 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 9px;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      border-radius: 11px;
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(30, 58, 138, 0.28));
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(30, 58, 138, 0.3));
       border: 1px solid rgba(192, 132, 252, 0.35);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
     }
 
     .brand h1 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       margin: 0;
       letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .brand p {
-      font-size: 0.74rem;
-      margin: 2px 0 0;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .offline-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      color: #a7f3d0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .offline-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
-    }
-
-    /* Cards */
-    .card {
-      background: rgba(14, 19, 32, 0.86);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .card + .card {
-      margin-top: 14px;
-    }
-
-    .section-title {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 10px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Main Grid Layout (Mobile-first) */
+    /* Layout (Scrolls naturally on mobile; side-by-side on desktop) */
     .layout {
       display: flex;
       flex-direction: column;
@@ -178,71 +110,26 @@
     }
 
     .preview-column {
-      position: sticky;
-      top: calc(var(--safe-top) + 4px);
-      z-index: 20;
+      position: static;
     }
 
     .controls-column {
       min-width: 0;
     }
 
-    /* Preview Card */
-    .preview-card {
-      padding: 12px;
-      box-shadow: 0 20px 48px rgba(3, 5, 12, 0.78);
-    }
-
-    .preview-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .mode-switch button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .mode-switch button.active {
-      background: linear-gradient(135deg, #6d28d9, #a855f7);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.4);
-    }
-
+    /* Clean Preview Stage */
     .preview-stage {
       position: relative;
-      border-radius: 14px;
+      border-radius: 20px;
       overflow: hidden;
-      height: clamp(220px, 32dvh, 305px);
+      height: clamp(240px, 36dvh, 330px);
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border);
       background-size: cover;
       background-position: center;
-      user-select: none;
-      -webkit-user-select: none;
+      box-shadow: 0 18px 42px rgba(2, 4, 10, 0.65);
     }
 
     .preview-stage.bg-checker {
@@ -260,68 +147,128 @@
       background: linear-gradient(160deg, #0d1322 0%, #05070c 100%);
     }
 
-    .preview-stage.bg-light {
-      background: linear-gradient(160deg, #e2e8f0 0%, #cbd5e1 100%);
-    }
-
-    #stickerCanvas {
-      max-width: 100%;
-      max-height: 100%;
+    #stickerPreviewImg {
+      max-width: 92%;
+      max-height: 92%;
       width: auto;
       height: auto;
       display: block;
+      object-fit: contain;
+      -webkit-touch-callout: default;
+      user-select: auto;
     }
 
-    .preview-expand-btn {
+    .bg-float-pills {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(7, 9, 15, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--text);
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+      background: rgba(7, 9, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .bg-float-pills button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-family: inherit;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
+
+    .bg-float-pills button.active {
+      background: rgba(168, 85, 247, 0.38);
+      color: #fff;
+    }
+
+    .preview-tip {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 7px 0 0;
+    }
+
+    /* Single Sleek Upload Button */
+    .upload-bar {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(192, 132, 252, 0.45);
+      background: rgba(168, 85, 247, 0.1);
+      color: #f3e8ff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .upload-bar:hover, .upload-bar.dragover {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: var(--accent-glow);
+    }
+
+    .upload-bar:active {
+      transform: scale(0.99);
+    }
+
+    .status-line {
+      margin: 7px 4px 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .status-line.ok { color: #6ee7b7; }
+    .status-line.warning { color: #fde68a; }
+    .status-line.error { color: #fda4af; }
 
     .desktop-actions {
       display: none;
     }
 
-    /* Mobile Segmented Control Tabs */
+    /* Segmented Tabs */
     .mobile-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 5px;
+      padding: 4px;
       border-radius: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
-      min-height: 42px;
+      min-height: 40px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, #6d28d9, #a855f7);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 3px 12px rgba(168, 85, 247, 0.35);
     }
 
     .tab-panel {
@@ -332,127 +279,181 @@
       display: block;
     }
 
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed rgba(168, 85, 247, 0.45);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      background: rgba(168, 85, 247, 0.06);
-      min-height: 84px;
+    .card {
+      background: rgba(14, 19, 32, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    /* Compact Inline Stat Rows */
+    .stat-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent-glow);
-      background: rgba(168, 85, 247, 0.15);
-    }
-
-    .dropzone strong {
-      font-size: 0.94rem;
-    }
-
-    .dropzone span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .route-actions {
-      display: flex;
       gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
     }
 
-    .mini-btn {
-      flex: 1;
-      min-width: 120px;
-      min-height: 42px;
-      padding: 8px 12px;
-      border-radius: 11px;
+    .stat-row {
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      align-items: center;
+      gap: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 6px 10px 6px 12px;
+      min-height: 50px;
+    }
+
+    .stat-row-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .stat-row input[type="text"] {
+      background: transparent;
+      border: none;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.81rem;
+      font-size: 16px;
       font-weight: 700;
+      padding: 6px 4px;
+      min-height: 36px;
+      width: 100%;
+      outline: none;
+    }
+
+    .stat-row input[type="text"]:focus {
+      color: #e9d5ff;
+    }
+
+    /* iOS-style Toggle Switches */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .switch-label {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      transition: transform 0.18s;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .switch input:checked + .switch-track {
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      border-color: #d8b4fe;
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(18px);
+      background: #ffffff;
+    }
+
+    /* Pills & Sliders */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .mini-btn.accent {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: rgba(192, 132, 252, 0.45);
-      color: #f3e8ff;
+    .pill.active {
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      border-color: #d8b4fe;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
     }
 
-    .mini-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .status-pill {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: rgba(168, 85, 247, 0.1);
-      border: 1px solid rgba(168, 85, 247, 0.24);
-      font-size: 0.79rem;
-      color: #e9d5ff;
-      line-height: 1.4;
-    }
-
-    .status-pill.ok {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.3);
-      color: #a7f3d0;
-    }
-
-    .status-pill.warning {
-      background: rgba(251, 191, 36, 0.12);
-      border-color: rgba(251, 191, 36, 0.35);
-      color: #fde68a;
-    }
-
-    .status-pill.error {
-      background: rgba(251, 113, 133, 0.12);
-      border-color: rgba(251, 113, 133, 0.35);
-      color: #fecdd3;
-    }
-
-    /* Controls & Inputs (16px font prevents iOS zoom on focus) */
     .control-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .control-row.stack-xs {
-        grid-template-columns: 1fr;
-      }
+      margin-top: 8px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
     }
 
     .field label span {
@@ -460,27 +461,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    input[type="text"],
-    select {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: inherit;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 16px;
-      outline: none;
-      width: 100%;
-    }
-
-    input[type="text"]:focus,
-    select:focus {
-      border-color: var(--accent-glow);
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
-    }
-
-    /* Touch-friendly Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -526,145 +506,36 @@
       box-shadow: 0 2px 10px rgba(168, 85, 247, 0.55);
     }
 
-    /* iOS-style Toggle Switches */
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 40px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .switch-label {
-      font-size: 0.81rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
-
-    .switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: #1e293b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: background 0.18s, border-color 0.18s;
-    }
-
-    .switch-track::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      transition: transform 0.18s;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-    }
-
-    .switch input:checked + .switch-track {
-      background: linear-gradient(135deg, #6d28d9, #a855f7);
-      border-color: #d8b4fe;
-    }
-
-    .switch input:checked + .switch-track::after {
-      transform: translateX(20px);
-      background: #ffffff;
-    }
-
-    /* Stat Cards */
-    .stat-grid {
+    .mini-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 440px) {
-      .stat-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stat-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
-    }
-
-    .stat-item .switch-row {
-      min-height: 32px;
-      margin-bottom: 6px;
-    }
-
-    .stat-item .switch-label {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
-
-    .stat-item input[type="text"] {
-      background: rgba(7, 9, 14, 0.7);
-      min-height: 44px;
-    }
-
-    /* Pills */
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .pill {
+    .mini-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
       font-family: inherit;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.81rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .pill.compact {
-      min-height: 30px;
-      padding: 4px 9px;
-      font-size: 0.73rem;
-    }
-
-    .pill.active {
-      background: linear-gradient(135deg, #6d28d9, #a855f7);
-      border-color: #d8b4fe;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Buttons */
+    /* Buttons & Fixed Mobile Bottom Bar */
     .btn-primary {
       background: linear-gradient(135deg, #6d28d9, #a855f7);
       color: #fff;
@@ -672,8 +543,8 @@
       font-family: inherit;
       min-height: 48px;
       padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 0.89rem;
+      border-radius: 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
@@ -686,8 +557,8 @@
       font-family: inherit;
       min-height: 48px;
       padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 0.89rem;
+      border-radius: 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -697,7 +568,6 @@
       transform: scale(0.98);
     }
 
-    /* Fixed Mobile Bottom Bar */
     .mobile-bottom-bar {
       position: fixed;
       left: 0;
@@ -708,106 +578,17 @@
       border-top: 1px solid var(--border);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      padding: 10px calc(var(--safe-right) + 12px) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + 12px);
+      padding: 10px calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + 14px);
       display: grid;
-      grid-template-columns: 1.35fr 1fr auto;
-      gap: 8px;
-    }
-
-    .mobile-bottom-bar button {
-      min-height: 46px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-    }
-
-    .hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin: 8px 0 0;
-    }
-
-    /* Modal for Long-Press Save & Full Preview */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(4, 6, 12, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .modal-img-wrap {
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      padding: 12px;
-      background-color: #0b0f1a;
-      background-image:
-        linear-gradient(45deg, #131a2b 25%, transparent 25%),
-        linear-gradient(-45deg, #131a2b 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #131a2b 75%),
-        linear-gradient(-45deg, transparent 75%, #131a2b 75%);
-      background-size: 22px 22px;
-      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-height: 55dvh;
-      overflow: hidden;
-    }
-
-    #longPressImg {
-      max-width: 100%;
-      max-height: 50dvh;
-      height: auto;
-      display: block;
-      -webkit-touch-callout: default;
-      user-select: auto;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
     }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--safe-bottom) + 78px);
+      bottom: calc(var(--safe-bottom) + 76px);
       transform: translateX(-50%) translateY(16px);
       background: rgba(15, 23, 42, 0.96);
       border: 1px solid #a855f7;
@@ -838,8 +619,8 @@
 
       .layout {
         display: grid;
-        grid-template-columns: 1fr 1.08fr;
-        gap: 20px;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 22px;
         align-items: start;
       }
 
@@ -849,6 +630,7 @@
 
       .preview-column {
         order: 2;
+        position: sticky;
         top: 16px;
       }
 
@@ -861,28 +643,15 @@
         display: block;
       }
 
-      .preview-card {
-        padding: 18px;
-      }
-
       .preview-stage {
-        height: auto;
-        min-height: 460px;
-      }
-
-      #stickerCanvas {
-        max-height: 540px;
+        height: 480px;
       }
 
       .desktop-actions {
-        display: block;
-        margin-top: 14px;
-      }
-
-      .action-bar {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
+        margin-top: 12px;
       }
 
       .toast {
@@ -896,7 +665,7 @@
     <header>
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
             <defs>
               <linearGradient id="elixirHdrGrad" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#a855f7" />
@@ -904,116 +673,172 @@
                 <stop offset="76%" stop-color="#312e81" />
                 <stop offset="100%" stop-color="#1e3a8a" />
               </linearGradient>
-              <radialGradient id="elixirHdrGlow" cx="35%" cy="32%" r="65%">
-                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.4" />
-              </radialGradient>
             </defs>
             <path d="M16 2.5C16 2.5 6.5 13.2 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.2 16 2.5 16 2.5Z" fill="url(#elixirHdrGrad)" />
-            <path d="M16 2.5C16 2.5 6.5 13.2 6.5 20.2C6.5 25.4 10.75 29.5 16 29.5C21.25 29.5 25.5 25.4 25.5 20.2C25.5 13.2 16 2.5 16 2.5Z" fill="url(#elixirHdrGlow)" />
-            <path d="M12.2 19.5C12.2 22.2 13.8 24.4 16 25.2" stroke="#c4b5fd" stroke-opacity="0.82" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M12.2 19.5C12.2 22.2 13.8 24.4 16 25.2" stroke="#c4b5fd" stroke-opacity="0.85" stroke-width="2.1" stroke-linecap="round" />
           </svg>
         </div>
-        <div style="min-width:0;">
-          <h1>Elixir Run Card</h1>
-          <p>Strava &amp; Garmin PNL cards + IG stickers</p>
-        </div>
-      </div>
-      <div class="offline-badge" title="Runs 100% locally in your browser with zero AI keys">
-        <span class="offline-dot"></span>
-        <span>No-AI Local Reader</span>
+        <h1>Elixir Sticker</h1>
       </div>
     </header>
 
     <div class="layout">
-      <!-- Preview Column -->
+      <!-- Preview Column (scrolls naturally on mobile; sticky on desktop) -->
       <div class="preview-column">
-        <div class="card preview-card">
-          <div class="preview-toolbar">
-            <div class="mode-switch" id="outputModeSwitch" role="tablist" aria-label="Output mode">
-              <button class="active" data-mode="pnl" type="button">PNL Card</button>
-              <button data-mode="sticker" type="button">Sticker</button>
-            </div>
-            <div class="pill-group" id="bgPills" style="margin:0;">
-              <button class="pill compact active" data-bg="bg-checker" type="button">Alpha</button>
-              <button class="pill compact" data-bg="bg-dark" type="button">Dark</button>
-              <button class="pill compact" data-bg="bg-light" type="button">Light</button>
-              <button class="pill compact" id="customBgBtn" type="button">Photo</button>
-              <button class="pill compact hidden" id="clearBgPhotoBtn" type="button">Clear Photo</button>
-              <input type="file" id="bgPhotoInput" accept="image/*" hidden />
-            </div>
+        <div class="preview-stage bg-checker" id="previewStage">
+          <canvas id="stickerCanvas" width="1080" height="1080" hidden></canvas>
+          <img id="stickerPreviewImg" alt="Transparent Elixir Run Sticker" />
+          <div class="bg-float-pills" id="bgPills">
+            <button class="active" data-bg="bg-checker" type="button">Alpha</button>
+            <button data-bg="bg-dark" type="button">Dark</button>
+            <button id="customBgBtn" type="button">Photo</button>
+            <button class="hidden" id="clearBgPhotoBtn" type="button">×</button>
+            <input type="file" id="bgPhotoInput" accept="image/*" hidden />
           </div>
+        </div>
+        <p class="preview-tip">Tip: tap &amp; hold the sticker above or tap Save to Photos below</p>
 
-          <div class="preview-stage bg-dark" id="previewStage">
-            <canvas id="stickerCanvas" width="1080" height="1080"></canvas>
-            <button class="preview-expand-btn" id="openModalQuickBtn" type="button">Hold / Save</button>
-          </div>
+        <button class="upload-bar" id="uploadBarBtn" type="button">
+          <span>Upload Strava / Garmin Screenshot</span>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </button>
+        <div class="status-line" id="statusText">Sample route loaded — tap above to trace yours</div>
 
-          <div class="desktop-actions">
-            <div class="action-bar">
-              <button class="btn-primary" id="shareBtn" type="button">Share / Save</button>
-              <button class="btn-secondary" id="copyBtn" type="button">Copy PNG</button>
-              <button class="btn-secondary" id="downloadBtn" type="button">Download</button>
-            </div>
-            <p class="hint" style="text-align:center;">
-              Drop a Strava or Garmin screenshot—the route &amp; stats are read automatically on-device with zero API keys.
-            </p>
-          </div>
+        <div class="desktop-actions">
+          <button class="btn-primary" id="savePhotosDesktopBtn" type="button">Save to Photos</button>
+          <button class="btn-secondary" id="copyDesktopBtn" type="button">Copy for IG</button>
         </div>
       </div>
 
       <!-- Controls Column -->
       <div class="controls-column">
-        <div class="mobile-tabs" role="tablist" aria-label="Editor sections">
-          <button class="tab-btn active" data-tab="route" type="button" role="tab" aria-selected="true">1. Route</button>
-          <button class="tab-btn" data-tab="stats" type="button" role="tab" aria-selected="false">2. Stats</button>
-          <button class="tab-btn" data-tab="style" type="button" role="tab" aria-selected="false">3. Style</button>
+        <div class="mobile-tabs" role="tablist" aria-label="Sticker controls">
+          <button class="tab-btn active" data-tab="stats" type="button" role="tab" aria-selected="true">Stats</button>
+          <button class="tab-btn" data-tab="style" type="button" role="tab" aria-selected="false">Style</button>
+          <button class="tab-btn" data-tab="tune" type="button" role="tab" aria-selected="false">Tune</button>
         </div>
 
-        <!-- Tab 1: Route & Offline OCR -->
-        <div class="card tab-panel active" data-panel="route">
-          <div class="section-title">
-            <span>1. Screenshot &amp; On-Device Reader</span>
+        <!-- Tab 1: Stats (Default) -->
+        <div class="card tab-panel active" data-panel="stats">
+          <div class="stat-list">
+            <div class="stat-row">
+              <span class="stat-row-label">Distance</span>
+              <input type="text" id="valDistance" value="3.11 mi" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showDistance" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Avg Pace</span>
+              <input type="text" id="valPace" value="7:54 /mi" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showPace" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Time</span>
+              <input type="text" id="valTime" value="24:37" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showTime" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Avg HR</span>
+              <input type="text" id="valHr" value="173 bpm" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showHr" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Calories</span>
+              <input type="text" id="valCal" value="389 Cal" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showCal" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Elevation</span>
+              <input type="text" id="valElev" value="105 ft" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showElev" /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Title</span>
+              <input type="text" id="valTitle" value="AFTERNOON RUN" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showTitle" checked /><span class="switch-track"></span></label>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">Handle</span>
+              <input type="text" id="valHandle" value="@anthony" inputmode="text" />
+              <label class="switch"><input type="checkbox" id="showBrand" checked /><span class="switch-track"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Style -->
+        <div class="card tab-panel" data-panel="style">
+          <div class="section-title">Sticker Layout</div>
+          <div class="pill-group" id="layoutPills">
+            <button class="pill active" data-layout="glass" type="button">Elixir Glass</button>
+            <button class="pill" data-layout="stack" type="button">Classic</button>
+            <button class="pill" data-layout="minimal" type="button">Minimal</button>
+            <button class="pill" data-layout="side" type="button">Side</button>
           </div>
 
-          <div class="dropzone" id="dropzone" role="button" tabindex="0">
-            <strong>Tap to Upload Strava / Garmin Screenshot</strong>
-            <span>Auto-traces route &amp; reads stats locally (no AI key)</span>
-            <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="section-title">Color Theme</div>
+          <div class="pill-group" id="themePills">
+            <button class="pill active" data-theme="elixir" type="button">Elixir</button>
+            <button class="pill" data-theme="plum" type="button">Plum</button>
+            <button class="pill" data-theme="orchid" type="button">Orchid</button>
+            <button class="pill" data-theme="ice" type="button">Ice</button>
           </div>
 
-          <div class="route-actions">
-            <button class="mini-btn accent" id="reReadOcrBtn" type="button" disabled>Re-read Stats (OCR)</button>
+          <label class="switch-row" for="showStartMarker" style="margin-bottom:6px;">
+            <span class="switch-label">Show Start Point Marker</span>
+            <span class="switch">
+              <input type="checkbox" id="showStartMarker" checked />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div class="control-row">
+            <div class="field">
+              <label for="routeThickness">Thickness <span id="thickVal">11</span></label>
+              <input type="range" id="routeThickness" min="4" max="22" value="11" />
+            </div>
+            <div class="field">
+              <label for="glowStrength">Glow <span id="glowVal">20</span></label>
+              <input type="range" id="glowStrength" min="0" max="36" value="20" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Tune Route & OCR -->
+        <div class="card tab-panel" data-panel="tune">
+          <div class="mini-actions">
+            <button class="mini-btn" id="reReadOcrBtn" type="button" disabled>Re-read Stats</button>
             <button class="mini-btn" id="resetRouteBtn" type="button">Reset Sample</button>
           </div>
 
-          <div class="status-pill" id="statusText">Using sample route — upload a Strava or Garmin screenshot to trace yours.</div>
-
-          <div style="margin-top: 14px;">
-            <div class="section-title" style="margin-bottom:8px;">Screenshot App Mode</div>
-            <div class="pill-group" id="appPresetPills" style="margin-bottom:8px;">
-              <button class="pill active" data-app="auto" type="button">Auto-Detect</button>
-              <button class="pill" data-app="strava" type="button">Strava</button>
-              <button class="pill" data-app="garmin" type="button">Garmin</button>
-              <button class="pill" data-app="custom" type="button">Custom Color</button>
-            </div>
-
-            <div class="pill-group hidden" id="colorPresetPills" style="margin-bottom:6px;">
-              <button class="pill active" data-color="orange" type="button">Orange</button>
-              <button class="pill" data-color="green" type="button">Green</button>
-              <button class="pill" data-color="blue" type="button">Blue</button>
-              <button class="pill" data-color="pink" type="button">Pink / Red</button>
-            </div>
+          <div class="section-title">Screenshot App</div>
+          <div class="pill-group" id="appPresetPills">
+            <button class="pill active" data-app="auto" type="button">Auto</button>
+            <button class="pill" data-app="strava" type="button">Strava</button>
+            <button class="pill" data-app="garmin" type="button">Garmin</button>
+            <button class="pill" data-app="custom" type="button">Custom</button>
           </div>
 
-          <div class="control-row stack-xs">
+          <div class="pill-group hidden" id="colorPresetPills">
+            <button class="pill active" data-color="orange" type="button">Orange</button>
+            <button class="pill" data-color="green" type="button">Green</button>
+            <button class="pill" data-color="blue" type="button">Blue</button>
+            <button class="pill" data-color="pink" type="button">Pink</button>
+          </div>
+
+          <div class="control-row">
             <div class="field">
-              <label for="sensitivity">Route Sensitivity <span id="sensVal">55</span></label>
+              <label for="sensitivity">Sensitivity <span id="sensVal">55</span></label>
               <input type="range" id="sensitivity" min="10" max="100" value="55" />
             </div>
             <div class="field" style="justify-content:center;">
               <label class="switch-row" for="filterNoise">
-                <span class="switch-label">Filter Pins &amp; UI Noise</span>
+                <span class="switch-label">Filter Noise</span>
                 <span class="switch">
                   <input type="checkbox" id="filterNoise" checked />
                   <span class="switch-track"></span>
@@ -1024,197 +849,23 @@
 
           <div class="control-row">
             <div class="field">
-              <label for="cropTop">Map Top Crop <span id="cropTopVal">6%</span></label>
+              <label for="cropTop">Top Crop <span id="cropTopVal">6%</span></label>
               <input type="range" id="cropTop" min="0" max="45" value="6" />
             </div>
             <div class="field">
-              <label for="cropBottom">Map Bottom Crop <span id="cropBottomVal">52%</span></label>
+              <label for="cropBottom">Bottom Crop <span id="cropBottomVal">52%</span></label>
               <input type="range" id="cropBottom" min="0" max="75" value="52" />
             </div>
           </div>
         </div>
-
-        <!-- Tab 2: Stats -->
-        <div class="card tab-panel" data-panel="stats">
-          <div class="section-title">
-            <span>2. Stats &amp; Elixir Identity</span>
-          </div>
-
-          <div class="control-row stack-xs" style="margin-top:0; margin-bottom:12px;">
-            <div class="field">
-              <label for="valHandle">Elixir Handle</label>
-              <input type="text" id="valHandle" value="@anthony" inputmode="text" />
-            </div>
-            <div class="field" style="justify-content:center;">
-              <label class="switch-row" for="showBrand">
-                <span class="switch-label">Show Elixir Header</span>
-                <span class="switch">
-                  <input type="checkbox" id="showBrand" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div class="stat-grid">
-            <div class="stat-item">
-              <label class="switch-row" for="showDistance">
-                <span class="switch-label">Distance (Hero)</span>
-                <span class="switch">
-                  <input type="checkbox" id="showDistance" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valDistance" value="3.11 mi" inputmode="text" />
-            </div>
-
-            <div class="stat-item">
-              <label class="switch-row" for="showPace">
-                <span class="switch-label">Avg Pace</span>
-                <span class="switch">
-                  <input type="checkbox" id="showPace" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valPace" value="7:54 /mi" inputmode="text" />
-            </div>
-
-            <div class="stat-item">
-              <label class="switch-row" for="showTime">
-                <span class="switch-label">Moving Time</span>
-                <span class="switch">
-                  <input type="checkbox" id="showTime" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valTime" value="24:37" inputmode="text" />
-            </div>
-
-            <div class="stat-item">
-              <label class="switch-row" for="showHr">
-                <span class="switch-label">Avg Heart Rate</span>
-                <span class="switch">
-                  <input type="checkbox" id="showHr" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valHr" value="173 bpm" inputmode="text" />
-            </div>
-
-            <div class="stat-item">
-              <label class="switch-row" for="showCal">
-                <span class="switch-label">Calories</span>
-                <span class="switch">
-                  <input type="checkbox" id="showCal" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valCal" value="389 Cal" inputmode="text" />
-            </div>
-
-            <div class="stat-item">
-              <label class="switch-row" for="showElev">
-                <span class="switch-label">Elevation Gain</span>
-                <span class="switch">
-                  <input type="checkbox" id="showElev" />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valElev" value="105 ft" inputmode="text" />
-            </div>
-
-            <div class="stat-item" style="grid-column: 1 / -1;">
-              <label class="switch-row" for="showTitle">
-                <span class="switch-label">Run Title</span>
-                <span class="switch">
-                  <input type="checkbox" id="showTitle" checked />
-                  <span class="switch-track"></span>
-                </span>
-              </label>
-              <input type="text" id="valTitle" value="AFTERNOON RUN" inputmode="text" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Elixir PNL Card & Style -->
-        <div class="card tab-panel" data-panel="style">
-          <div class="section-title">
-            <span>3. Elixir PNL Card &amp; Theme</span>
-          </div>
-
-          <div id="pnlOptionsGroup">
-            <div class="section-title" style="margin-bottom:8px;">Card Ratio</div>
-            <div class="pill-group" id="cardSizePills">
-              <button class="pill active" data-size="square" type="button">1:1 Square</button>
-              <button class="pill" data-size="story" type="button">9:16 Story</button>
-              <button class="pill" data-size="portrait" type="button">4:5 Portrait</button>
-              <button class="pill" data-size="wide" type="button">16:9 Wide</button>
-            </div>
-
-            <div class="field" style="margin-bottom:12px;">
-              <label for="scrimPct">Photo Background Scrim <span id="scrimVal">52%</span></label>
-              <input type="range" id="scrimPct" min="0" max="85" value="52" />
-            </div>
-          </div>
-
-          <div id="stickerLayoutGroup" class="hidden">
-            <div class="section-title" style="margin-bottom:8px;">Transparent Sticker Layout</div>
-            <div class="pill-group" id="layoutPills">
-              <button class="pill active" data-layout="glass" type="button">Elixir Glass</button>
-              <button class="pill" data-layout="stack" type="button">Classic Stack</button>
-              <button class="pill" data-layout="minimal" type="button">Minimal Row</button>
-              <button class="pill" data-layout="side" type="button">Side-by-Side</button>
-            </div>
-          </div>
-
-          <div class="section-title" style="margin-bottom:8px;">Color Theme</div>
-          <div class="pill-group" id="themePills">
-            <button class="pill active" data-theme="elixir" type="button">Elixir Glow</button>
-            <button class="pill" data-theme="plum" type="button">Royal Plum</button>
-            <button class="pill" data-theme="orchid" type="button">Neon Orchid</button>
-            <button class="pill" data-theme="ice" type="button">Midnight Ice</button>
-          </div>
-
-          <div class="control-row">
-            <div class="field">
-              <label for="routeThickness">Route Thickness <span id="thickVal">11</span></label>
-              <input type="range" id="routeThickness" min="4" max="22" value="11" />
-            </div>
-            <div class="field">
-              <label for="glowStrength">Route Glow <span id="glowVal">20</span></label>
-              <input type="range" id="glowStrength" min="0" max="36" value="20" />
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- Fixed Mobile Export Bar -->
+  <!-- Fixed 2-Button Mobile Export Bar -->
   <div class="mobile-bottom-bar">
-    <button class="btn-primary" id="mobileShareBtn" type="button">Share / Save</button>
-    <button class="btn-secondary" id="mobileCopyBtn" type="button">Copy PNG</button>
-    <button class="btn-secondary" id="mobileLongPressBtn" type="button" title="Open image to long-press">Hold</button>
-  </div>
-
-  <!-- Long-Press Save / Copy Sheet -->
-  <div class="modal-backdrop" id="saveModal" aria-hidden="true">
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
-      <div class="modal-header">
-        <h2 id="saveModalTitle">Long-Press PNG</h2>
-        <button class="pill compact" id="closeModalBtn" type="button">Done</button>
-      </div>
-      <div class="modal-img-wrap">
-        <img id="longPressImg" alt="Elixir Run Card PNG" />
-      </div>
-      <p class="hint" style="text-align:center;">
-        Press and hold the image above to <strong>Copy</strong> or <strong>Save to Photos</strong>, then drop straight into your Instagram Story.
-      </p>
-      <div class="modal-actions">
-        <button class="btn-secondary" id="modalCopyBtn" type="button">Copy PNG</button>
-        <button class="btn-primary" id="modalDownloadBtn" type="button">Download PNG</button>
-      </div>
-    </div>
+    <button class="btn-primary" id="savePhotosMobileBtn" type="button">Save to Photos</button>
+    <button class="btn-secondary" id="copyMobileBtn" type="button">Copy for IG</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1233,9 +884,8 @@
           secondaryVal: "#c084fc",
           text: "#ffffff",
           label: "rgba(148, 163, 184, 0.92)",
-          dotStart: "#818cf8",
-          dotEnd: "#f0abfc",
-          aura: "rgba(168, 85, 247, 0.24)"
+          dotStart: "#34d399",
+          dotEnd: "#f0abfc"
         },
         plum: {
           stroke: "#a855f7",
@@ -1246,9 +896,8 @@
           secondaryVal: "#f0abfc",
           text: "#faf5ff",
           label: "rgba(192, 132, 252, 0.78)",
-          dotStart: "#7e22ce",
-          dotEnd: "#f0abfc",
-          aura: "rgba(126, 34, 206, 0.28)"
+          dotStart: "#34d399",
+          dotEnd: "#f0abfc"
         },
         orchid: {
           stroke: "#e879f9",
@@ -1259,9 +908,8 @@
           secondaryVal: "#e879f9",
           text: "#ffffff",
           label: "rgba(245, 208, 254, 0.8)",
-          dotStart: "#c026d3",
-          dotEnd: "#fbcfe8",
-          aura: "rgba(217, 70, 239, 0.24)"
+          dotStart: "#34d399",
+          dotEnd: "#fbcfe8"
         },
         ice: {
           stroke: "#818cf8",
@@ -1272,17 +920,9 @@
           secondaryVal: "#a78bfa",
           text: "#f8fafc",
           label: "rgba(148, 163, 184, 0.92)",
-          dotStart: "#38bdf8",
-          dotEnd: "#c084fc",
-          aura: "rgba(56, 189, 248, 0.22)"
+          dotStart: "#34d399",
+          dotEnd: "#c084fc"
         }
-      };
-
-      const CARD_SIZES = {
-        square: { w: 1080, h: 1080 },
-        story: { w: 1080, h: 1920 },
-        portrait: { w: 1080, h: 1350 },
-        wide: { w: 1200, h: 675 }
       };
 
       const SAMPLE_POINTS = [
@@ -1294,36 +934,37 @@
       const STORAGE_HANDLE = "elixir_user_handle";
 
       const state = {
-        outputMode: "pnl", // "pnl" | "sticker"
-        cardSize: "square", // "square" | "story" | "portrait" | "wide"
-        layout: "glass", // "glass" | "stack" | "minimal" | "side"
+        layout: "glass",
         theme: "elixir",
-        appMode: "auto", // "auto" | "strava" | "garmin" | "custom"
+        appMode: "auto",
         detectedApp: null,
-        detectedMapBand: null, // { y0, y1, avgL, w, h }
+        detectedMapBand: null,
         colorPreset: "orange",
         thickness: 11,
         glow: 20,
         sensitivity: 55,
         cropTop: 6,
         cropBottom: 52,
-        scrimPct: 52,
         filterNoise: true,
+        showStartMarker: true,
         uploadedImg: null,
         extractedMaskCanvas: null,
+        routeMarkers: { start: null, end: null },
         aiPoints: SAMPLE_POINTS,
         bgPhotoUrl: null,
-        bgPhotoImg: null,
-        modalImgUrl: null,
+        previewImgUrl: null,
         ocrRunning: false
       };
 
       const canvas = document.getElementById("stickerCanvas");
       const ctx = canvas.getContext("2d");
+      const previewImg = document.getElementById("stickerPreviewImg");
       const statusText = document.getElementById("statusText");
       const toastEl = document.getElementById("toast");
       const reReadOcrBtn = document.getElementById("reReadOcrBtn");
       let toastTimer = null;
+      let previewSyncTimer = null;
+      let renderTicket = 0;
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -1335,7 +976,7 @@
       function setStatus(msg, tone = "info") {
         statusText.textContent = msg;
         statusText.className =
-          "status-pill" +
+          "status-line" +
           (tone === "ok" ? " ok" : tone === "warning" ? " warning" : tone === "error" ? " error" : "");
       }
 
@@ -1362,7 +1003,7 @@
         renderSticker();
       });
 
-      // Mobile Tab Switching
+      // Tab Switching
       const tabButtons = document.querySelectorAll(".tab-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
       tabButtons.forEach((btn) => {
@@ -1376,38 +1017,6 @@
           tabPanels.forEach((p) => {
             p.classList.toggle("active", p.dataset.panel === target);
           });
-        });
-      });
-
-      // Output Mode Switching (Elixir PNL Card vs Transparent Sticker)
-      const pnlOptionsGroup = document.getElementById("pnlOptionsGroup");
-      const stickerLayoutGroup = document.getElementById("stickerLayoutGroup");
-      const previewStage = document.getElementById("previewStage");
-
-      function syncModeUi() {
-        const isPnl = state.outputMode === "pnl";
-        pnlOptionsGroup.classList.toggle("hidden", !isPnl);
-        stickerLayoutGroup.classList.toggle("hidden", isPnl);
-        if (isPnl && previewStage.classList.contains("bg-checker") && !state.bgPhotoUrl) {
-          previewStage.className = "preview-stage bg-dark";
-          document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
-            b.classList.toggle("active", b.dataset.bg === "bg-dark");
-          });
-        } else if (!isPnl && !state.bgPhotoUrl && previewStage.classList.contains("bg-dark")) {
-          previewStage.className = "preview-stage bg-checker";
-          document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
-            b.classList.toggle("active", b.dataset.bg === "bg-checker");
-          });
-        }
-        renderSticker();
-      }
-
-      document.querySelectorAll("#outputModeSwitch button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#outputModeSwitch button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.outputMode = btn.dataset.mode;
-          syncModeUi();
         });
       });
 
@@ -1426,11 +1035,6 @@
 
       bindPillGroup("#themePills", (btn) => {
         state.theme = btn.dataset.theme;
-        renderSticker();
-      });
-
-      bindPillGroup("#cardSizePills", (btn) => {
-        state.cardSize = btn.dataset.size;
         renderSticker();
       });
 
@@ -1457,7 +1061,8 @@
         }
       });
 
-      // Preview / Card Background Photo
+      // Preview Background Switcher (Test alpha/dark/photo behind the transparent sticker)
+      const previewStage = document.getElementById("previewStage");
       const bgPhotoInput = document.getElementById("bgPhotoInput");
       const clearBgPhotoBtn = document.getElementById("clearBgPhotoBtn");
 
@@ -1466,30 +1071,26 @@
           URL.revokeObjectURL(state.bgPhotoUrl);
           state.bgPhotoUrl = null;
         }
-        state.bgPhotoImg = null;
         clearBgPhotoBtn.classList.add("hidden");
       }
 
-      document.querySelectorAll("#bgPills .pill[data-bg]").forEach((btn) => {
+      document.querySelectorAll("#bgPills button[data-bg]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#bgPills .pill").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll("#bgPills button").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           revokeBgPhotoUrl();
           previewStage.style.backgroundImage = "";
           previewStage.className = "preview-stage " + btn.dataset.bg;
-          renderSticker();
         });
       });
 
       clearBgPhotoBtn.addEventListener("click", () => {
         revokeBgPhotoUrl();
         previewStage.style.backgroundImage = "";
-        const fallback = state.outputMode === "pnl" ? "bg-dark" : "bg-checker";
-        previewStage.className = "preview-stage " + fallback;
-        document.querySelectorAll("#bgPills .pill[data-bg]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.bg === fallback);
+        previewStage.className = "preview-stage bg-checker";
+        document.querySelectorAll("#bgPills button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.bg === "bg-checker");
         });
-        renderSticker();
       });
 
       document.getElementById("customBgBtn").addEventListener("click", () => bgPhotoInput.click());
@@ -1501,22 +1102,10 @@
         const url = URL.createObjectURL(file);
         state.bgPhotoUrl = url;
         clearBgPhotoBtn.classList.remove("hidden");
-        document.querySelectorAll("#bgPills .pill").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#bgPills button").forEach((b) => b.classList.remove("active"));
         document.getElementById("customBgBtn").classList.add("active");
-
-        const bgImg = new Image();
-        bgImg.onload = () => {
-          state.bgPhotoImg = bgImg;
-          if (state.outputMode === "sticker") {
-            previewStage.className = "preview-stage";
-            previewStage.style.backgroundImage = `url(${url})`;
-          } else {
-            previewStage.style.backgroundImage = "";
-            previewStage.className = "preview-stage bg-dark";
-          }
-          renderSticker();
-        };
-        bgImg.src = url;
+        previewStage.className = "preview-stage";
+        previewStage.style.backgroundImage = `url(${url})`;
       });
 
       // Sliders & Toggles
@@ -1529,13 +1118,12 @@
           if (reExtract && state.uploadedImg) {
             reExtractAndUpdateStatus(false);
           }
-          renderSticker();
+          renderSticker(true);
         });
       }
 
       bindRange("routeThickness", "thickVal", "thickness");
       bindRange("glowStrength", "glowVal", "glow");
-      bindRange("scrimPct", "scrimVal", "scrimPct", "%");
       bindRange("sensitivity", "sensVal", "sensitivity", "", true);
       bindRange("cropTop", "cropTopVal", "cropTop", "%", true);
       bindRange("cropBottom", "cropBottomVal", "cropBottom", "%", true);
@@ -1548,41 +1136,39 @@
         }
       });
 
+      document.getElementById("showStartMarker").addEventListener("change", (e) => {
+        state.showStartMarker = e.target.checked;
+        renderSticker();
+      });
+
       [
         "showBrand", "showDistance", "showPace", "showTime", "showHr", "showCal", "showElev", "showTitle",
         "valDistance", "valPace", "valTime", "valHr", "valCal", "valElev", "valTitle"
       ].forEach((id) => {
         const el = document.getElementById(id);
-        el.addEventListener("input", renderSticker);
-        el.addEventListener("change", renderSticker);
+        el.addEventListener("input", () => renderSticker(true));
+        el.addEventListener("change", () => renderSticker());
       });
 
       // Upload / Drop / Paste / Reset
-      const dropzone = document.getElementById("dropzone");
+      const uploadBarBtn = document.getElementById("uploadBarBtn");
       const fileInput = document.getElementById("fileInput");
 
-      dropzone.addEventListener("click", () => fileInput.click());
-      dropzone.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          fileInput.click();
-        }
-      });
-
+      uploadBarBtn.addEventListener("click", () => fileInput.click());
       fileInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         fileInput.value = "";
         if (file) handleImageFile(file);
       });
 
-      dropzone.addEventListener("dragover", (e) => {
+      document.addEventListener("dragover", (e) => {
         e.preventDefault();
-        dropzone.classList.add("dragover");
+        uploadBarBtn.classList.add("dragover");
       });
-      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-      dropzone.addEventListener("drop", (e) => {
+      document.addEventListener("dragleave", () => uploadBarBtn.classList.remove("dragover"));
+      document.addEventListener("drop", (e) => {
         e.preventDefault();
-        dropzone.classList.remove("dragover");
+        uploadBarBtn.classList.remove("dragover");
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if (file) handleImageFile(file);
       });
@@ -1601,10 +1187,11 @@
       document.getElementById("resetRouteBtn").addEventListener("click", () => {
         state.uploadedImg = null;
         state.extractedMaskCanvas = null;
+        state.routeMarkers = { start: null, end: null };
         state.detectedApp = null;
         state.detectedMapBand = null;
         reReadOcrBtn.disabled = true;
-        setStatus("Reset to sample route — upload a Strava or Garmin screenshot anytime.");
+        setStatus("Sample route loaded — tap above to trace yours");
         renderSticker();
       });
 
@@ -1615,43 +1202,30 @@
 
       function handleImageFile(file) {
         if (!file.type.startsWith("image/") && !/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(file.name || "")) {
-          setStatus("Please select an image file (PNG, JPG, or WebP).", "error");
+          setStatus("Please choose an image screenshot (PNG, JPG, or WebP).", "error");
           return;
         }
 
         const reader = new FileReader();
-        reader.onerror = () => {
-          setStatus("Could not read that image file. Try another screenshot.", "error");
-        };
-
+        reader.onerror = () => setStatus("Could not read that image.", "error");
         reader.onload = (ev) => {
           const dataUrl = ev.target && ev.target.result;
-          if (!dataUrl) {
-            setStatus("Empty image data — please try again.", "error");
-            return;
-          }
-
+          if (!dataUrl) return;
           const img = new Image();
-          img.onerror = () => {
-            setStatus("Could not decode image (if HEIC, share as JPEG/PNG or take a fresh screenshot).", "error");
-          };
-
+          img.onerror = () => setStatus("Could not decode image (try JPEG/PNG).", "error");
           img.onload = async () => {
             state.uploadedImg = img;
             reReadOcrBtn.disabled = false;
-
             const pixelRes = extractPixelsFromImage(img, true);
             renderSticker();
-
             await runLocalOcrPipeline(img, pixelRes);
           };
           img.src = dataUrl;
         };
-
         reader.readAsDataURL(file);
       }
 
-      // Auto-Detect Map Region (Strava Dark Map vs Garmin Light Map)
+      // Auto-Detect Map Region
       function detectMapBand(data, w, h) {
         const isMapRow = new Uint8Array(h);
         const rowAvgL = new Float32Array(h);
@@ -1750,10 +1324,37 @@
       function updatePixelStatus(res) {
         const appLabel = res.app === "garmin" ? "Garmin" : res.app === "strava" ? "Strava" : "Custom";
         if (res.found) {
-          setStatus(`${appLabel} route traced (${res.pixelCount} px).`, "ok");
+          setStatus(`${appLabel} route traced (${res.pixelCount} px)`, "ok");
         } else {
-          setStatus(`No ${appLabel} route matched — try switching App Mode or adjusting Sensitivity / Crop.`, "warning");
+          setStatus(`No ${appLabel} route matched — adjust Sensitivity or Crop in Tune`, "warning");
         }
+      }
+
+      function findDensestCenter(pts, w, h, rad = 7) {
+        if (pts.length < 18) return null;
+        const grid = new Uint8Array(w * h);
+        for (const [x, y] of pts) grid[y * w + x] = 1;
+        let bestCount = 0;
+        let bestX = 0;
+        let bestY = 0;
+        for (const [x, y] of pts) {
+          let c = 0;
+          for (let dy = -rad; dy <= rad; dy += 2) {
+            const ny = y + dy;
+            if (ny < 0 || ny >= h) continue;
+            const row = ny * w;
+            for (let dx = -rad; dx <= rad; dx += 2) {
+              const nx = x + dx;
+              if (nx >= 0 && nx < w && grid[row + nx]) c++;
+            }
+          }
+          if (c > bestCount) {
+            bestCount = c;
+            bestX = x;
+            bestY = y;
+          }
+        }
+        return bestCount >= 14 ? { x: bestX, y: bestY } : null;
       }
 
       function extractPixelsFromImage(img, autoSyncCrop = false) {
@@ -1796,6 +1397,9 @@
         const t = Math.max(0, Math.min(1, (state.sensitivity - 10) / 90));
 
         const rawMask = new Uint8Array(w * h);
+        const markerBridgePts = [];
+        let rawStartPt = null;
+        let rawEndPt = null;
         let rawCount = 0;
 
         if (activeApp === "garmin") {
@@ -1803,7 +1407,6 @@
           const yStart = cropY0 + Math.floor(mapH * 0.03);
           const yEnd = Math.max(yStart + 1, cropY1 - Math.floor(mapH * 0.15));
 
-          // Precompute dark route casing pixels (Garmin outlines pace routes in dark charcoal/black)
           const darkPx = new Uint8Array(w * h);
           for (let y = cropY0; y < cropY1; y++) {
             const row = y * w;
@@ -1819,18 +1422,25 @@
           const minS = 0.66 - t * 0.28;
           const minV = 0.52 - t * 0.24;
 
-          // First pass: record all vivid pace/pin pixels & cased route candidates
           const vividAll = new Uint8Array(w * h);
           const candMask = new Uint8Array(w * h);
+          const gPinPts = [];
+          const rPinPts = [];
+
           for (let y = yStart; y < yEnd; y++) {
             const row = y * w;
             for (let x = 0; x < w; x++) {
-              // Skip top-right weather pill widget
               if (x > w * 0.72 && y < cropY0 + mapH * 0.29) continue;
               const idx = row + x;
               const p = idx * 4;
               const r = data[p], g = data[p + 1], b = data[p + 2];
               const { h: hue, s, v } = rgbToHsv(r, g, b);
+
+              if (hue >= 75 && hue <= 145 && s >= 0.52 && v >= 0.42) {
+                gPinPts.push([x, y]);
+              } else if ((hue <= 14 || hue >= 344) && s >= 0.60 && v >= 0.50) {
+                rPinPts.push([x, y]);
+              }
 
               const isPaceColor =
                 (s >= minS && v >= minV && (hue <= 165 || hue >= 340)) ||
@@ -1855,7 +1465,15 @@
             }
           }
 
-          // Identify solid pin heads (7x7 blocks >= 41/49 vivid pixels) and exclude 4px around them
+          const gCenter = findDensestCenter(gPinPts, w, h, 7);
+          if (gCenter) {
+            rawStartPt = { x: gCenter.x, y: Math.min(yEnd - 1, gCenter.y + Math.round(mapH * 0.035)) };
+          }
+          const rCenter = findDensestCenter(rPinPts, w, h, 7);
+          if (rCenter) {
+            rawEndPt = { x: rCenter.x, y: Math.min(yEnd - 1, rCenter.y + Math.round(mapH * 0.035)) };
+          }
+
           const thickCore = new Uint8Array(w * h);
           if (state.filterNoise) {
             for (let y = yStart + 3; y < yEnd - 3; y++) {
@@ -1905,6 +1523,7 @@
           const minS = 0.72 - t * 0.36;
           const minV = 0.62 - t * 0.30;
           const minRB = 90 - t * 40;
+          const stravaGreenPts = [];
 
           for (let y = yStart; y < yEnd; y++) {
             const row = y * w;
@@ -1916,11 +1535,22 @@
               if ((hue <= 34 + t * 8 || hue >= 348 - t * 6) && s >= minS && v >= minV && (r - b) > minRB) {
                 rawMask[idx] = 1;
                 rawCount++;
+              } else if (hue >= 70 && hue <= 138 && s >= 0.52 && v >= 0.60) {
+                stravaGreenPts.push([x, y]);
+              }
+            }
+          }
+
+          const gCenter = findDensestCenter(stravaGreenPts, w, h, 5);
+          if (gCenter) {
+            rawStartPt = gCenter;
+            for (const pt of stravaGreenPts) {
+              if (Math.abs(pt[0] - gCenter.x) <= 14 && Math.abs(pt[1] - gCenter.y) <= 14) {
+                markerBridgePts.push(pt);
               }
             }
           }
         } else {
-          // Custom Color mode
           for (let y = cropY0; y < cropY1; y++) {
             const row = y * w;
             for (let x = 0; x < w; x++) {
@@ -1936,10 +1566,11 @@
 
         if (rawCount < 16) {
           state.extractedMaskCanvas = null;
+          state.routeMarkers = { start: null, end: null };
           return { found: false, pixelCount: 0, app: activeApp };
         }
 
-        // 1px bridge dilation for connectivity across anti-aliasing
+        // 1px bridge dilation for connectivity across anti-aliasing + Strava start circle
         const bridgeMask = new Uint8Array(w * h);
         for (let y = cropY0; y < cropY1; y++) {
           const row = y * w;
@@ -1955,6 +1586,9 @@
               }
             }
           }
+        }
+        for (const [mx, my] of markerBridgePts) {
+          bridgeMask[my * w + mx] = 1;
         }
 
         // Iterative 8-connected BFS
@@ -2034,7 +1668,6 @@
             keepComp[i] = 1;
             continue;
           }
-          // Keep nearby route segments split by Strava/Garmin start/finish dot markers
           const b = compBoxes[i];
           if (
             b &&
@@ -2079,12 +1712,37 @@
 
         if (keptPixels < 15) {
           state.extractedMaskCanvas = null;
+          state.routeMarkers = { start: null, end: null };
           return { found: false, pixelCount: 0, app: activeApp };
+        }
+
+        // Validate start/end markers are near the kept route bounding box
+        const markerNear = (pt) =>
+          pt &&
+          pt.x >= minX - proxMargin &&
+          pt.x <= maxX + proxMargin &&
+          pt.y >= minY - proxMargin &&
+          pt.y <= maxY + proxMargin;
+
+        const validStart = markerNear(rawStartPt) ? rawStartPt : null;
+        const validEnd = markerNear(rawEndPt) ? rawEndPt : null;
+
+        if (validStart) {
+          minX = Math.min(minX, validStart.x);
+          maxX = Math.max(maxX, validStart.x);
+          minY = Math.min(minY, validStart.y);
+          maxY = Math.max(maxY, validStart.y);
+        }
+        if (validEnd) {
+          minX = Math.min(minX, validEnd.x);
+          maxX = Math.max(maxX, validEnd.x);
+          minY = Math.min(minY, validEnd.y);
+          maxY = Math.max(maxY, validEnd.y);
         }
 
         mctx.putImageData(out, 0, 0);
 
-        const pad = 10;
+        const pad = 12;
         const bx = Math.max(0, minX - pad);
         const by = Math.max(0, minY - pad);
         const bw = Math.min(w - bx, (maxX - minX) + pad * 2 + 1);
@@ -2096,6 +1754,11 @@
         cropped.getContext("2d").drawImage(mask, bx, by, bw, bh, 0, 0, bw, bh);
 
         state.extractedMaskCanvas = cropped;
+        state.routeMarkers = {
+          start: validStart ? { x: (validStart.x - bx) / bw, y: (validStart.y - by) / bh } : null,
+          end: validEnd ? { x: (validEnd.x - bx) / bw, y: (validEnd.y - by) / bh } : null
+        };
+
         return { found: true, pixelCount: keptPixels, app: activeApp };
       }
 
@@ -2162,7 +1825,6 @@
         for (let i = 0; i < d.length; i += 4) {
           let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
           if (isDarkTheme) gray = 255 - gray;
-          // High-contrast stretch for crisp OCR digits
           gray = (gray - 128) * 1.45 + 128;
           gray = Math.max(0, Math.min(255, Math.round(gray)));
           d[i] = gray;
@@ -2204,7 +1866,6 @@
           title: ""
         };
 
-        // 1. Distance (e.g. 3.11 mi, 3.12 mi, 5.00 km — fallback checks line above "Distance")
         const distMatch = joined.match(/\b(\d{1,3}[.,]\d{1,2})\s*(mi|km)\b/i);
         if (distMatch) {
           result.distance = `${distMatch[1].replace(",", ".")} ${distMatch[2].toLowerCase()}`;
@@ -2222,13 +1883,11 @@
           }
         }
 
-        // 2. Pace (e.g. 7:54 /mi)
         const paceMatch = joined.match(/\b(\d{1,2}:\d{2})\s*\/\s*(mi|km)\b/i);
         if (paceMatch) {
           result.pace = `${paceMatch[1]} /${paceMatch[2].toLowerCase()}`;
         }
 
-        // 3. Time (e.g. 24:37 or 1:05:12 — skip pace, clock times AM/PM, or @ 13:44)
         for (const line of lines) {
           if (/@|am\b|pm\b|\/\s*(?:mi|km)/i.test(line)) continue;
           const tMatches = [...line.matchAll(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/g)];
@@ -2241,13 +1900,11 @@
           if (result.time) break;
         }
 
-        // 4. Heart Rate (e.g. 173 bpm)
         const hrMatch = joined.match(/\b(\d{2,3})\s*bpm\b/i);
         if (hrMatch) {
           result.hr = `${hrMatch[1]} bpm`;
         }
 
-        // 5. Calories (Strava "389 Cal" or Garmin "389" above "Total Calories")
         const calExplicit = joined.match(/\b(\d{2,4})\s*(k?cal)\b/i);
         if (calExplicit) {
           result.calories = `${calExplicit[1]} ${calExplicit[2].toLowerCase() === "kcal" ? "kcal" : "Cal"}`;
@@ -2259,21 +1916,18 @@
                 .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ");
               const nums = [...searchWindow.matchAll(/\b(\d{2,4})\b/g)].map((m) => m[1]);
               if (nums.length > 0) {
-                const calNum = nums[nums.length - 1];
-                result.calories = `${calNum} Cal`;
+                result.calories = `${nums[nums.length - 1]} Cal`;
                 break;
               }
             }
           }
         }
 
-        // 6. Elevation (e.g. 105 ft)
         const elevMatch = joined.match(/\b(\d{1,4}(?:,\d{3})?)\s*(ft|m)\b/i);
         if (elevMatch && /elevation|gain/i.test(joined)) {
           result.elevation = `${elevMatch[1]} ${elevMatch[2].toLowerCase()}`;
         }
 
-        // 7. Run Title (e.g. "Afternoon Run", "Weehawken Running")
         const skipTitleRe = /^(distance|avg\s*pace|moving\s*time|total\s*time|elevation|calories|total\s*calories|avg\s*heart|you\s*reached|view\b|add\s*notes|add\s*others|with\s*someone|be\s*the\s*first|see\s*our\s*new|anthony\s*santana|overview|stats|laps|charts|gear|5k|10k)/i;
         for (const line of lines) {
           const cleanLine = line.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
@@ -2286,7 +1940,6 @@
           }
         }
 
-        // Fallback if detected app is Garmin and title wasn't matched by keyword
         if (!result.title && detectedApp === "garmin") {
           for (let i = 0; i < lines.length; i++) {
             if (/@/.test(lines[i]) && lines[i + 1] && !skipTitleRe.test(lines[i + 1])) {
@@ -2305,11 +1958,11 @@
       async function runLocalOcrPipeline(img, pixelRes) {
         state.ocrRunning = true;
         reReadOcrBtn.disabled = true;
-        const appLabel = state.detectedApp === "garmin" ? "Garmin" : state.detectedApp === "strava" ? "Strava" : "screenshot";
+        const appLabel = state.detectedApp === "garmin" ? "Garmin" : state.detectedApp === "strava" ? "Strava" : "Run";
         setStatus(
           pixelRes && pixelRes.found
-            ? `${appLabel} route traced (${pixelRes.pixelCount} px) — reading stats locally...`
-            : "Reading workout stats locally..."
+            ? `${appLabel} route traced — reading stats...`
+            : "Reading stats locally..."
         );
 
         try {
@@ -2343,23 +1996,22 @@
           renderSticker();
 
           const routePart = pixelRes && pixelRes.found
-            ? `${appLabel} route (${pixelRes.pixelCount} px)`
+            ? `${appLabel} traced (${pixelRes.pixelCount} px)`
             : pixelRes
               ? "No route matched"
               : `${appLabel} route kept`;
 
           if (filled > 0) {
-            setStatus(`${routePart} + read ${filled} stats on-device.`, pixelRes && !pixelRes.found ? "warning" : "ok");
-            showToast(`Read ${filled} stats from ${appLabel}`);
+            setStatus(`${routePart} · ${filled} stats read`, pixelRes && !pixelRes.found ? "warning" : "ok");
+            showToast(`${appLabel} loaded (${filled} stats)`);
           } else {
-            setStatus(`${routePart} — adjust any stats manually in Tab 2.`, "warning");
+            setStatus(`${routePart} · edit stats in Stats tab`, "warning");
           }
         } catch (err) {
-          const msg = err && err.message ? err.message : "Local OCR unavailable";
           if (pixelRes && pixelRes.found) {
-            setStatus(`${appLabel} route traced (${pixelRes.pixelCount} px). ${msg} — edit stats in Tab 2.`, "warning");
+            setStatus(`${appLabel} traced · edit stats below`, "warning");
           } else {
-            setStatus(`${msg}. Check App Mode / Crop or edit stats in Tab 2.`, "error");
+            setStatus("Adjust Sensitivity or Crop in Tune", "error");
           }
         } finally {
           state.ocrRunning = false;
@@ -2367,7 +2019,7 @@
         }
       }
 
-      // Canvas Helpers
+      // Canvas Drawing Helpers
       function drawRoundedRect(x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -2377,14 +2029,6 @@
         ctx.arcTo(x, y + h, x, y, rad);
         ctx.arcTo(x, y, x + w, y, rad);
         ctx.closePath();
-      }
-
-      function drawCoverMedia(source, srcW, srcH, dstW, dstH) {
-        if (!srcW || !srcH) return;
-        const scale = Math.max(dstW / srcW, dstH / srcH);
-        const dw = srcW * scale;
-        const dh = srcH * scale;
-        ctx.drawImage(source, (dstW - dw) / 2, (dstH - dh) / 2, dw, dh);
       }
 
       function drawElixirDroplet(x, y, size) {
@@ -2420,6 +2064,57 @@
         ctx.restore();
       }
 
+      function drawStartMarker(x, y, radius, theme) {
+        ctx.save();
+        // Luminous outer ring
+        ctx.shadowColor = "rgba(52, 211, 153, 0.95)";
+        ctx.shadowBlur = Math.max(8, state.glow * 0.9);
+        ctx.fillStyle = "#090d18";
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Emerald start circle
+        ctx.fillStyle = theme.dotStart;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp white play triangle inside
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffffff";
+        const r = radius * 0.48;
+        ctx.beginPath();
+        ctx.moveTo(x - r * 0.55, y - r * 0.85);
+        ctx.lineTo(x + r * 0.95, y);
+        ctx.lineTo(x - r * 0.55, y + r * 0.85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawEndMarker(x, y, radius, theme) {
+        ctx.save();
+        ctx.shadowColor = theme.glow;
+        ctx.shadowBlur = Math.max(8, state.glow * 0.9);
+        ctx.fillStyle = "#090d18";
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = theme.dotEnd;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(x, y, radius * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
       function fitFont(text, maxWidth, startPx, minPx, weight = 800) {
         let size = startPx;
         while (size > minPx) {
@@ -2447,9 +2142,9 @@
         return items;
       }
 
-      function drawRouteInBox(boxX, boxY, boxW, boxH, theme, scaleFactor = 1) {
-        const effThickness = Math.max(3, state.thickness * scaleFactor);
-        const effGlow = state.glow * scaleFactor;
+      function drawRouteInBox(boxX, boxY, boxW, boxH, theme) {
+        const effThickness = Math.max(3, state.thickness);
+        const effGlow = state.glow;
 
         if (state.extractedMaskCanvas) {
           const src = state.extractedMaskCanvas;
@@ -2503,6 +2198,16 @@
           ctx.globalAlpha = 0.75;
           ctx.drawImage(coreCanvas, dx, dy);
           ctx.restore();
+
+          if (state.showStartMarker) {
+            const markerR = Math.max(9, effThickness * 1.05);
+            if (state.routeMarkers.start) {
+              drawStartMarker(dx + state.routeMarkers.start.x * dw, dy + state.routeMarkers.start.y * dh, markerR, theme);
+            }
+            if (state.routeMarkers.end) {
+              drawEndMarker(dx + state.routeMarkers.end.x * dw, dy + state.routeMarkers.end.y * dh, markerR * 0.72, theme);
+            }
+          }
           return;
         }
 
@@ -2540,23 +2245,16 @@
         ctx.lineWidth = Math.max(2, effThickness * 0.32);
         ctx.shadowBlur = effGlow * 0.6;
         ctx.stroke();
-
-        const first = pts[0];
-        const last = pts[pts.length - 1];
-        ctx.shadowBlur = effGlow;
-        ctx.fillStyle = theme.dotStart;
-        ctx.beginPath();
-        ctx.arc(first[0], first[1], effThickness * 0.7, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = theme.dotEnd;
-        ctx.beginPath();
-        ctx.arc(last[0], last[1], effThickness * 0.85, 0, Math.PI * 2);
-        ctx.fill();
         ctx.restore();
+
+        if (state.showStartMarker) {
+          const markerR = Math.max(9, effThickness * 1.05);
+          drawStartMarker(pts[0][0], pts[0][1], markerR, theme);
+          drawEndMarker(pts[pts.length - 1][0], pts[pts.length - 1][1], markerR * 0.72, theme);
+        }
       }
 
-      function drawPnlMetricsBox(boxX, boxY, boxW, boxTotalH, boxes, theme, s, isDarkBg) {
+      function drawGlassMetricsBox(boxX, boxY, boxW, boxTotalH, boxes, theme) {
         if (boxes.length === 0) return;
 
         const useTwoRows = boxes.length > 3;
@@ -2565,11 +2263,11 @@
         const rowH = boxTotalH / rows;
         const colW = boxW / cols;
 
-        drawRoundedRect(boxX, boxY, boxW, boxTotalH, Math.round(20 * s));
-        ctx.fillStyle = isDarkBg ? "rgba(9, 13, 24, 0.68)" : "rgba(15, 23, 42, 0.72)";
+        drawRoundedRect(boxX, boxY, boxW, boxTotalH, 20);
+        ctx.fillStyle = "rgba(9, 13, 24, 0.74)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-        ctx.lineWidth = Math.max(1, 1.4 * s);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
         ctx.save();
@@ -2584,235 +2282,37 @@
 
           if (col > 0) {
             ctx.beginPath();
-            ctx.moveTo(cx, cy + Math.round(16 * s));
-            ctx.lineTo(cx, cy + rowH - Math.round(16 * s));
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+            ctx.moveTo(cx, cy + 16);
+            ctx.lineTo(cx, cy + rowH - 16);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.11)";
             ctx.stroke();
           }
           if (row > 0 && col === 0) {
             ctx.beginPath();
-            ctx.moveTo(boxX + Math.round(16 * s), cy);
-            ctx.lineTo(boxX + boxW - Math.round(16 * s), cy);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+            ctx.moveTo(boxX + 16, cy);
+            ctx.lineTo(boxX + boxW - 16, cy);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.11)";
             ctx.stroke();
           }
 
-          const cellPadX = Math.round(24 * s);
+          const cellPadX = 24;
           const maxCellW = colW - cellPadX * 1.6;
-          const valColor =
-            idx === 0 ? theme.accentVal : idx === 1 ? theme.secondaryVal : "#ffffff";
+          const valColor = idx === 0 ? theme.accentVal : idx === 1 ? theme.secondaryVal : "#ffffff";
 
           ctx.fillStyle = theme.label;
-          fitFont(st.label, maxCellW, Math.round(15 * s), Math.round(11 * s), 700);
+          fitFont(st.label, maxCellW, 15, 11, 700);
           ctx.fillText(st.label, cx + cellPadX, cy + Math.round(rowH * 0.37), maxCellW);
 
           ctx.fillStyle = valColor;
-          fitFont(st.value, maxCellW, Math.round((cols >= 3 ? 28 : 32) * s), Math.round(18 * s), 800);
+          fitFont(st.value, maxCellW, cols >= 3 ? 28 : 32, 18, 800);
           ctx.fillText(st.value, cx + cellPadX, cy + Math.round(rowH * 0.74), maxCellW);
         });
         ctx.restore();
       }
 
-      // Elixir PNL Card Renderer (inspired by Elixir PnlCardModal)
-      function renderPnlCard(theme) {
-        const spec = CARD_SIZES[state.cardSize] || CARD_SIZES.square;
-        const w = spec.w;
-        const h = spec.h;
-        canvas.width = w;
-        canvas.height = h;
-        ctx.clearRect(0, 0, w, h);
-
-        const s = w / 1080;
-        const isStory = state.cardSize === "story";
-        const isPortrait = state.cardSize === "portrait";
-        const isWide = state.cardSize === "wide";
-        const hasBg = Boolean(state.bgPhotoImg);
-
-        // Background: photo + scrim OR Elixir obsidian gradient
-        if (hasBg) {
-          drawCoverMedia(state.bgPhotoImg, state.bgPhotoImg.width, state.bgPhotoImg.height, w, h);
-          const scrim = state.scrimPct / 100;
-          const ov = ctx.createLinearGradient(0, 0, 0, h);
-          ov.addColorStop(0, `rgba(7, 9, 15, ${Math.max(0.12, scrim * 0.78).toFixed(2)})`);
-          ov.addColorStop(0.5, `rgba(7, 9, 15, ${Math.max(0.18, scrim * 0.94).toFixed(2)})`);
-          ov.addColorStop(1, `rgba(7, 9, 15, ${Math.min(0.94, scrim * 1.2).toFixed(2)})`);
-          ctx.fillStyle = ov;
-          ctx.fillRect(0, 0, w, h);
-        } else {
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, "#07090e");
-          grad.addColorStop(0.55, "#0d1322");
-          grad.addColorStop(1, "#070a12");
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-        }
-
-        // Architectural 36px Grid
-        const step = Math.round(36 * s);
-        ctx.strokeStyle = hasBg ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.036)";
-        ctx.lineWidth = Math.max(1, s);
-        for (let x = 0; x < w; x += step) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
-          ctx.stroke();
-        }
-        for (let y = 0; y < h; y += step) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
-
-        const padX = Math.round((isStory ? 74 : isWide ? 60 : 64) * s);
-        const topY = Math.round((isStory ? 160 : isPortrait ? 86 : isWide ? 64 : 74) * s);
-        const bottomPad = Math.round((isStory ? 160 : isPortrait ? 78 : isWide ? 52 : 62) * s);
-
-        // Header: Elixir Droplet + Wordmark on left, @handle + tag on right
-        const showBrand = document.getElementById("showBrand").checked;
-        const handleText = (valHandleEl.value || "").trim();
-
-        if (showBrand) {
-          const dropSize = Math.round(38 * s);
-          drawElixirDroplet(padX, topY - Math.round(31 * s), dropSize);
-
-          ctx.save();
-          ctx.textBaseline = "alphabetic";
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `800 ${Math.round(34 * s)}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillText("Elixir", padX + Math.round(44 * s), topY);
-          ctx.restore();
-        }
-
-        if (handleText) {
-          ctx.save();
-          ctx.textBaseline = "alphabetic";
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = `600 ${Math.round(23 * s)}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillText(handleText, w - padX, topY - Math.round(2 * s));
-          ctx.restore();
-        }
-
-        const allStats = getAllSelectedStats();
-        const heroStat = allStats.find((st) => st.key === "distance") || allStats[0] || null;
-        const boxStats = heroStat ? allStats.filter((st) => st !== heroStat) : allStats;
-        const showTitle = document.getElementById("showTitle").checked;
-        const titleText = document.getElementById("valTitle").value.trim();
-
-        const useTwoRows = boxStats.length > 3;
-        const rows = boxStats.length === 0 ? 0 : useTwoRows ? 2 : 1;
-        const rowH = Math.round((isStory ? 136 : isWide ? 100 : 118) * s);
-        const boxTotalH = rows * rowH;
-        const boxY = h - bottomPad - boxTotalH;
-        const boxW = w - padX * 2;
-
-        const contentTop = (showBrand || handleText) ? topY + Math.round(34 * s) : bottomPad;
-        const contentBottom = boxStats.length > 0 ? boxY - Math.round(28 * s) : h - bottomPad;
-        const availH = Math.max(120, contentBottom - contentTop);
-
-        if (isWide) {
-          // 16:9 Wide: Hero left, glowing route right
-          const leftW = Math.round(boxW * 0.54);
-          const rightX = padX + leftW + Math.round(24 * s);
-          const rightW = boxW - leftW - Math.round(24 * s);
-
-          // Radial purple aura behind route
-          const auraCx = rightX + rightW / 2;
-          const auraCy = contentTop + availH / 2;
-          const auraGrad = ctx.createRadialGradient(auraCx, auraCy, 10, auraCx, auraCy, Math.max(rightW, availH) * 0.68);
-          auraGrad.addColorStop(0, theme.aura);
-          auraGrad.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = auraGrad;
-          ctx.fillRect(rightX - 40, contentTop - 20, rightW + 80, availH + 40);
-
-          drawRouteInBox(rightX + 10, contentTop + 6, rightW - 20, availH - 12, theme, 0.85 * s);
-
-          ctx.save();
-          ctx.textBaseline = "alphabetic";
-          ctx.textAlign = "left";
-          const heroCenterY = contentTop + availH * 0.54;
-
-          if (showTitle && titleText) {
-            ctx.fillStyle = "rgba(203, 213, 225, 0.86)";
-            fitFont(titleText.toUpperCase(), leftW, Math.round(18 * s), Math.round(13 * s), 700);
-            ctx.fillText(titleText.toUpperCase(), padX, heroCenterY - Math.round(68 * s), leftW);
-          }
-
-          if (heroStat) {
-            ctx.fillStyle = theme.hero;
-            ctx.shadowColor = theme.glow;
-            ctx.shadowBlur = Math.round(18 * s);
-            fitFont(heroStat.value, leftW, Math.round(86 * s), Math.round(44 * s), 800);
-            ctx.fillText(heroStat.value, padX, heroCenterY + Math.round(14 * s), leftW);
-            ctx.shadowBlur = 0;
-
-            const subParts = [];
-            if (state.detectedApp) subParts.push(state.detectedApp.toUpperCase());
-            subParts.push("RUN LOG");
-            ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
-            fitFont(subParts.join(" · "), leftW, Math.round(15 * s), Math.round(12 * s), 600);
-            ctx.fillText(subParts.join(" · "), padX, heroCenterY + Math.round(48 * s), leftW);
-          }
-          ctx.restore();
-        } else {
-          // Square / Portrait / Story: Route centered above Hero stat + Bottom Glass Box
-          const heroBlockH = (heroStat ? Math.round((isStory ? 175 : 152) * s) : 0) + (showTitle && titleText ? Math.round(32 * s) : 0);
-          const routeH = Math.max(150, availH - heroBlockH - Math.round(18 * s));
-          const routeY = contentTop + Math.round(6 * s);
-
-          // Radial purple aura behind route
-          const auraCx = w / 2;
-          const auraCy = routeY + routeH / 2;
-          const auraR = Math.max(boxW * 0.45, routeH * 0.62);
-          const auraGrad = ctx.createRadialGradient(auraCx, auraCy, 12, auraCx, auraCy, auraR);
-          auraGrad.addColorStop(0, theme.aura);
-          auraGrad.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = auraGrad;
-          ctx.fillRect(0, routeY - 40, w, routeH + 80);
-
-          drawRouteInBox(padX + Math.round(36 * s), routeY, boxW - Math.round(72 * s), routeH, theme, s);
-
-          // Hero Section below route
-          const heroTop = routeY + routeH + Math.round(28 * s);
-          ctx.save();
-          ctx.textBaseline = "alphabetic";
-          ctx.textAlign = "center";
-
-          let curY = heroTop;
-          if (showTitle && titleText) {
-            ctx.fillStyle = "rgba(203, 213, 225, 0.86)";
-            fitFont(titleText.toUpperCase(), boxW, Math.round((isStory ? 22 : 18) * s), 14, 700);
-            ctx.fillText(titleText.toUpperCase(), w / 2, curY, boxW);
-            curY += Math.round((isStory ? 84 : 74) * s);
-          } else {
-            curY += Math.round(52 * s);
-          }
-
-          if (heroStat) {
-            ctx.fillStyle = theme.hero;
-            ctx.shadowColor = theme.glow;
-            ctx.shadowBlur = Math.round(24 * s);
-            const heroSize = Math.round((isStory ? 96 : isPortrait ? 86 : 80) * s);
-            fitFont(heroStat.value, boxW, heroSize, 42, 800);
-            ctx.fillText(heroStat.value, w / 2, curY, boxW);
-            ctx.shadowBlur = 0;
-
-            const appTag = state.detectedApp === "garmin" ? "GARMIN" : state.detectedApp === "strava" ? "STRAVA" : "RUN LOG";
-            const subLine = `${heroStat.label} · ${appTag}`;
-            ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
-            fitFont(subLine, boxW, Math.round((isStory ? 18 : 15) * s), 12, 600);
-            ctx.fillText(subLine, w / 2, curY + Math.round((isStory ? 34 : 28) * s), boxW);
-          }
-          ctx.restore();
-        }
-
-        drawPnlMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme, s, true);
-      }
-
-      // Transparent Sticker Renderer (Pure Alpha PNG for IG Story Photo Overlays)
-      function renderTransparentSticker(theme) {
+      // Render 100% Transparent Sticker
+      function renderSticker(debouncePreview = false) {
+        const theme = THEMES[state.theme] || THEMES.elixir;
         const stats = getAllSelectedStats();
         const showTitle = document.getElementById("showTitle").checked;
         const titleText = document.getElementById("valTitle").value.trim();
@@ -2837,19 +2337,18 @@
           const boxY = H - 56 - boxTotalH;
 
           let topY = 58;
-          if (showBrand || handleText) {
-            if (showBrand) {
-              drawElixirDroplet(padX, topY - 26, 36);
-              ctx.save();
-              ctx.textBaseline = "alphabetic";
-              ctx.textAlign = "left";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
-              ctx.shadowBlur = 14;
-              ctx.fillStyle = "#ffffff";
-              ctx.font = `800 32px "Plus Jakarta Sans", -apple-system, sans-serif`;
-              ctx.fillText("Elixir", padX + 42, topY + 4);
-              ctx.restore();
-            }
+          if (showBrand) {
+            drawElixirDroplet(padX, topY - 26, 36);
+            ctx.save();
+            ctx.textBaseline = "alphabetic";
+            ctx.textAlign = "left";
+            ctx.shadowColor = "rgba(0,0,0,0.75)";
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `800 32px "Plus Jakarta Sans", -apple-system, sans-serif`;
+            ctx.fillText("Elixir", padX + 42, topY + 4);
+            ctx.restore();
+
             if (handleText) {
               ctx.save();
               ctx.textBaseline = "alphabetic";
@@ -2866,17 +2365,17 @@
 
           const heroBlock = (heroStat ? 128 : 0) + (hasTitle ? 34 : 0);
           const routeH = Math.max(180, (boxStats.length > 0 ? boxY - 28 : H - 64) - topY - heroBlock);
-          drawRouteInBox(padX + 40, topY, boxW - 80, routeH, theme, 1);
+          drawRouteInBox(padX + 40, topY, boxW - 80, routeH, theme);
 
           ctx.save();
           ctx.textBaseline = "alphabetic";
           ctx.textAlign = "center";
-          ctx.shadowColor = "rgba(0,0,0,0.8)";
-          ctx.shadowBlur = 16;
+          ctx.shadowColor = "rgba(0,0,0,0.82)";
+          ctx.shadowBlur = 18;
 
           let curY = topY + routeH + 34;
           if (hasTitle) {
-            ctx.fillStyle = "rgba(226, 232, 240, 0.92)";
+            ctx.fillStyle = "rgba(226, 232, 240, 0.94)";
             fitFont(titleText.toUpperCase(), boxW, 20, 14, 700);
             ctx.fillText(titleText.toUpperCase(), W / 2, curY, boxW);
             curY += 72;
@@ -2886,155 +2385,167 @@
 
           if (heroStat) {
             ctx.fillStyle = theme.hero;
-            fitFont(heroStat.value, boxW, 78, 40, 800);
+            fitFont(heroStat.value, boxW, 80, 40, 800);
             ctx.fillText(heroStat.value, W / 2, curY, boxW);
           }
           ctx.restore();
 
-          drawPnlMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme, 1, false);
-          return;
-        }
+          drawGlassMetricsBox(padX, boxY, boxW, boxTotalH, boxStats, theme);
+        } else {
+          ctx.save();
+          ctx.textBaseline = "middle";
 
-        ctx.save();
-        ctx.textBaseline = "middle";
-
-        if (state.layout === "stack") {
-          let topY = 66;
-          if (hasTitle) {
-            ctx.textAlign = "center";
-            ctx.fillStyle = theme.hero;
-            ctx.shadowColor = "rgba(0,0,0,0.65)";
-            ctx.shadowBlur = 12;
-            fitFont(titleText, W - 140, 30, 18, 700);
-            ctx.fillText(titleText, W / 2, topY, W - 140);
-            topY += 46;
-          }
-
-          const rows = stats.length === 0 ? 0 : stats.length <= 3 ? 1 : 2;
-          const statsHeight = rows === 0 ? 0 : rows === 1 ? 190 : 320;
-          const routeH = H - topY - statsHeight - 64;
-          drawRouteInBox(100, topY, W - 200, routeH, theme, 1);
-
-          if (stats.length > 0) {
-            const cols = Math.min(stats.length, 3);
-            const rowGap = 132;
-            const startY = topY + routeH + 74;
-
-            stats.forEach((s, idx) => {
-              const row = Math.floor(idx / cols);
-              const col = idx % cols;
-              const itemsInRow = row === rows - 1 ? stats.length - row * cols : cols;
-              const colWidth = (W - 120) / itemsInRow;
-              const maxCellW = colWidth - 28;
-              const cx = 60 + colWidth * col + colWidth / 2;
-              const cy = startY + row * rowGap;
-
-              ctx.textAlign = "center";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
-              ctx.shadowBlur = 14;
-              ctx.fillStyle = theme.hero;
-              fitFont(s.label, maxCellW, 22, 15, 700);
-              ctx.fillText(s.label, cx, cy - 28, maxCellW);
-
-              ctx.fillStyle = theme.text;
-              fitFont(s.value, maxCellW, itemsInRow === 3 ? 50 : 56, 24, 800);
-              ctx.fillText(s.value, cx, cy + 20, maxCellW);
-            });
-          }
-        } else if (state.layout === "minimal") {
-          let topY = 66;
-          if (hasTitle) {
-            ctx.textAlign = "center";
-            ctx.fillStyle = theme.hero;
-            ctx.shadowColor = "rgba(0,0,0,0.65)";
-            ctx.shadowBlur = 12;
-            fitFont(titleText, W - 140, 28, 18, 700);
-            ctx.fillText(titleText, W / 2, topY, W - 140);
-            topY += 44;
-          }
-
-          const statsBlock = stats.length > 0 ? 195 : 0;
-          const routeH = H - topY - statsBlock - 58;
-          drawRouteInBox(120, topY, W - 240, routeH, theme, 1);
-
-          if (stats.length > 0) {
-            const y = H - 115;
-            const colW = (W - 96) / stats.length;
-            const maxCellW = colW - 22;
-            const startValPx = stats.length <= 2 ? 54 : stats.length === 3 ? 46 : stats.length === 4 ? 38 : 32;
-
-            stats.forEach((s, idx) => {
-              const cx = 48 + colW * idx + colW / 2;
-              ctx.textAlign = "center";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
-              ctx.shadowBlur = 14;
-              ctx.fillStyle = theme.hero;
-              fitFont(s.label, maxCellW, stats.length >= 4 ? 18 : 21, 14, 700);
-              ctx.fillText(s.label, cx, y - 26, maxCellW);
-
-              ctx.fillStyle = theme.text;
-              fitFont(s.value, maxCellW, startValPx, 20, 800);
-              ctx.fillText(s.value, cx, y + 18, maxCellW);
-            });
-          }
-        } else if (state.layout === "side") {
-          const hasStats = stats.length > 0;
-          const routeBoxW = hasStats || hasTitle ? 480 : W - 160;
-          const routeBoxX = hasStats || hasTitle ? 56 : 80;
-          drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, theme, 1);
-
-          if (hasStats || hasTitle) {
-            const x = 584;
-            const maxRightW = W - x - 52;
-            const titleSpace = hasTitle ? 52 : 0;
-            const stepY = stats.length > 0 ? Math.min(114, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
-            const totalBlockH = titleSpace + stats.length * stepY;
-            let y = Math.round((H - totalBlockH) / 2);
-
+          if (state.layout === "stack") {
+            let topY = 66;
             if (hasTitle) {
-              ctx.textAlign = "left";
-              ctx.shadowColor = "rgba(0,0,0,0.75)";
-              ctx.shadowBlur = 12;
+              ctx.textAlign = "center";
               ctx.fillStyle = theme.hero;
-              fitFont(titleText, maxRightW, 26, 18, 700);
-              ctx.fillText(titleText, x, y + 16, maxRightW);
-              y += titleSpace;
+              ctx.shadowColor = "rgba(0,0,0,0.7)";
+              ctx.shadowBlur = 12;
+              fitFont(titleText, W - 140, 30, 18, 700);
+              ctx.fillText(titleText, W / 2, topY, W - 140);
+              topY += 46;
             }
 
-            if (hasStats) {
-              const startValPx = stats.length <= 3 ? 50 : stats.length === 4 ? 42 : 34;
-              const labelOffset = Math.round(stepY * 0.28);
-              const valOffset = Math.round(stepY * 0.68);
-              stats.forEach((s) => {
-                ctx.textAlign = "left";
-                ctx.shadowColor = "rgba(0,0,0,0.75)";
+            const rows = stats.length === 0 ? 0 : stats.length <= 3 ? 1 : 2;
+            const statsHeight = rows === 0 ? 0 : rows === 1 ? 190 : 320;
+            const routeH = H - topY - statsHeight - 64;
+            drawRouteInBox(100, topY, W - 200, routeH, theme);
+
+            if (stats.length > 0) {
+              const cols = Math.min(stats.length, 3);
+              const rowGap = 132;
+              const startY = topY + routeH + 74;
+
+              stats.forEach((s, idx) => {
+                const row = Math.floor(idx / cols);
+                const col = idx % cols;
+                const itemsInRow = row === rows - 1 ? stats.length - row * cols : cols;
+                const colWidth = (W - 120) / itemsInRow;
+                const maxCellW = colWidth - 28;
+                const cx = 60 + colWidth * col + colWidth / 2;
+                const cy = startY + row * rowGap;
+
+                ctx.textAlign = "center";
+                ctx.shadowColor = "rgba(0,0,0,0.78)";
                 ctx.shadowBlur = 14;
                 ctx.fillStyle = theme.hero;
-                fitFont(s.label, maxRightW, stats.length >= 4 ? 19 : 21, 14, 700);
-                ctx.fillText(s.label, x, y + labelOffset, maxRightW);
+                fitFont(s.label, maxCellW, 22, 15, 700);
+                ctx.fillText(s.label, cx, cy - 28, maxCellW);
 
                 ctx.fillStyle = theme.text;
-                fitFont(s.value, maxRightW, startValPx, 22, 800);
-                ctx.fillText(s.value, x, y + valOffset, maxRightW);
-                y += stepY;
+                fitFont(s.value, maxCellW, itemsInRow === 3 ? 50 : 56, 24, 800);
+                ctx.fillText(s.value, cx, cy + 20, maxCellW);
               });
             }
+          } else if (state.layout === "minimal") {
+            let topY = 66;
+            if (hasTitle) {
+              ctx.textAlign = "center";
+              ctx.fillStyle = theme.hero;
+              ctx.shadowColor = "rgba(0,0,0,0.7)";
+              ctx.shadowBlur = 12;
+              fitFont(titleText, W - 140, 28, 18, 700);
+              ctx.fillText(titleText, W / 2, topY, W - 140);
+              topY += 44;
+            }
+
+            const statsBlock = stats.length > 0 ? 195 : 0;
+            const routeH = H - topY - statsBlock - 58;
+            drawRouteInBox(120, topY, W - 240, routeH, theme);
+
+            if (stats.length > 0) {
+              const y = H - 115;
+              const colW = (W - 96) / stats.length;
+              const maxCellW = colW - 22;
+              const startValPx = stats.length <= 2 ? 54 : stats.length === 3 ? 46 : stats.length === 4 ? 38 : 32;
+
+              stats.forEach((s, idx) => {
+                const cx = 48 + colW * idx + colW / 2;
+                ctx.textAlign = "center";
+                ctx.shadowColor = "rgba(0,0,0,0.78)";
+                ctx.shadowBlur = 14;
+                ctx.fillStyle = theme.hero;
+                fitFont(s.label, maxCellW, stats.length >= 4 ? 18 : 21, 14, 700);
+                ctx.fillText(s.label, cx, y - 26, maxCellW);
+
+                ctx.fillStyle = theme.text;
+                fitFont(s.value, maxCellW, startValPx, 20, 800);
+                ctx.fillText(s.value, cx, y + 18, maxCellW);
+              });
+            }
+          } else if (state.layout === "side") {
+            const hasStats = stats.length > 0;
+            const routeBoxW = hasStats || hasTitle ? 480 : W - 160;
+            const routeBoxX = hasStats || hasTitle ? 56 : 80;
+            drawRouteInBox(routeBoxX, 64, routeBoxW, H - 128, theme);
+
+            if (hasStats || hasTitle) {
+              const x = 584;
+              const maxRightW = W - x - 52;
+              const titleSpace = hasTitle ? 52 : 0;
+              const stepY = stats.length > 0 ? Math.min(114, Math.floor((H - 130 - titleSpace) / stats.length)) : 0;
+              const totalBlockH = titleSpace + stats.length * stepY;
+              let y = Math.round((H - totalBlockH) / 2);
+
+              if (hasTitle) {
+                ctx.textAlign = "left";
+                ctx.shadowColor = "rgba(0,0,0,0.78)";
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = theme.hero;
+                fitFont(titleText, maxRightW, 26, 18, 700);
+                ctx.fillText(titleText, x, y + 16, maxRightW);
+                y += titleSpace;
+              }
+
+              if (hasStats) {
+                const startValPx = stats.length <= 3 ? 50 : stats.length === 4 ? 42 : 34;
+                const labelOffset = Math.round(stepY * 0.28);
+                const valOffset = Math.round(stepY * 0.68);
+                stats.forEach((s) => {
+                  ctx.textAlign = "left";
+                  ctx.shadowColor = "rgba(0,0,0,0.78)";
+                  ctx.shadowBlur = 14;
+                  ctx.fillStyle = theme.hero;
+                  fitFont(s.label, maxRightW, stats.length >= 4 ? 19 : 21, 14, 700);
+                  ctx.fillText(s.label, x, y + labelOffset, maxRightW);
+
+                  ctx.fillStyle = theme.text;
+                  fitFont(s.value, maxRightW, startValPx, 22, 800);
+                  ctx.fillText(s.value, x, y + valOffset, maxRightW);
+                  y += stepY;
+                });
+              }
+            }
           }
+          ctx.restore();
         }
 
-        ctx.restore();
-      }
-
-      function renderSticker() {
-        const theme = THEMES[state.theme] || THEMES.elixir;
-        if (state.outputMode === "pnl") {
-          renderPnlCard(theme);
+        // Sync live transparent PNG to <img> for direct long-press Save to Photos / Copy
+        clearTimeout(previewSyncTimer);
+        if (debouncePreview) {
+          previewSyncTimer = setTimeout(syncPreviewImage, 55);
         } else {
-          renderTransparentSticker(theme);
+          syncPreviewImage();
         }
       }
 
-      // Export & Mobile Sharing
+      async function syncPreviewImage() {
+        const ticket = ++renderTicket;
+        try {
+          const blob = await canvasToBlob();
+          if (ticket !== renderTicket) return;
+          const nextUrl = URL.createObjectURL(blob);
+          const oldUrl = state.previewImgUrl;
+          state.previewImgUrl = nextUrl;
+          previewImg.src = nextUrl;
+          if (oldUrl) {
+            setTimeout(() => URL.revokeObjectURL(oldUrl), 500);
+          }
+        } catch (_) {}
+      }
+
+      // Export Helpers (Seamless Save to Photos & IG Copy)
       function canvasToBlob() {
         return new Promise((resolve, reject) => {
           canvas.toBlob((blob) => {
@@ -3044,110 +2555,56 @@
         });
       }
 
-      async function downloadSticker() {
+      async function saveToPhotos() {
+        try {
+          const blob = await canvasToBlob();
+          const file = new File([blob], "elixir-run-sticker.png", { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            // Pass ONLY { files } so iOS Share Sheet highlights "Save Image" directly to Photos
+            await navigator.share({ files: [file] });
+            showToast("Saved / Shared!");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+
+        // Desktop / unsupported browser fallback: download PNG directly
         try {
           const blob = await canvasToBlob();
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
-          link.download = state.outputMode === "pnl" ? "elixir-run-pnl.png" : "elixir-run-sticker.png";
+          link.download = "elixir-run-sticker.png";
           link.href = url;
           document.body.appendChild(link);
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
-          showToast("Downloaded PNG");
+          showToast("Saved PNG (or press & hold preview on mobile)");
         } catch (_) {
-          openLongPressModal();
+          showToast("Press & hold the sticker preview to save");
         }
       }
 
       async function copySticker() {
         if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-          showToast("Clipboard unsupported — long-press to copy");
-          openLongPressModal();
+          showToast("Press & hold the sticker preview to copy");
           return;
         }
         try {
           await navigator.clipboard.write([
             new ClipboardItem({ "image/png": canvasToBlob() })
           ]);
-          showToast("Copied PNG to clipboard!");
+          showToast("Copied transparent sticker for IG!");
         } catch (_) {
-          showToast("Tap & hold image to copy");
-          openLongPressModal();
+          showToast("Press & hold the sticker preview to copy");
         }
       }
 
-      async function shareSticker() {
-        try {
-          const blob = await canvasToBlob();
-          const fileName = state.outputMode === "pnl" ? "elixir-run-pnl.png" : "elixir-run-sticker.png";
-          const file = new File([blob], fileName, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              files: [file],
-              title: "Elixir Run Card"
-            });
-            showToast("Shared!");
-            return;
-          }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-        await downloadSticker();
-      }
-
-      // Long-Press Modal
-      const saveModal = document.getElementById("saveModal");
-      const longPressImg = document.getElementById("longPressImg");
-
-      function revokeModalUrl() {
-        if (state.modalImgUrl) {
-          URL.revokeObjectURL(state.modalImgUrl);
-          state.modalImgUrl = null;
-        }
-      }
-
-      async function openLongPressModal() {
-        try {
-          const blob = await canvasToBlob();
-          revokeModalUrl();
-          state.modalImgUrl = URL.createObjectURL(blob);
-          longPressImg.src = state.modalImgUrl;
-          saveModal.classList.add("open");
-          saveModal.setAttribute("aria-hidden", "false");
-        } catch (_) {
-          showToast("Could not prepare preview image");
-        }
-      }
-
-      function closeLongPressModal() {
-        saveModal.classList.remove("open");
-        saveModal.setAttribute("aria-hidden", "true");
-        longPressImg.removeAttribute("src");
-        revokeModalUrl();
-      }
-
-      document.getElementById("shareBtn").addEventListener("click", shareSticker);
-      document.getElementById("mobileShareBtn").addEventListener("click", shareSticker);
-      document.getElementById("copyBtn").addEventListener("click", copySticker);
-      document.getElementById("mobileCopyBtn").addEventListener("click", copySticker);
-      document.getElementById("downloadBtn").addEventListener("click", downloadSticker);
-      document.getElementById("openModalQuickBtn").addEventListener("click", openLongPressModal);
-      document.getElementById("mobileLongPressBtn").addEventListener("click", openLongPressModal);
-      document.getElementById("closeModalBtn").addEventListener("click", closeLongPressModal);
-      document.getElementById("modalCopyBtn").addEventListener("click", copySticker);
-      document.getElementById("modalDownloadBtn").addEventListener("click", downloadSticker);
-
-      saveModal.addEventListener("click", (e) => {
-        if (e.target === saveModal) closeLongPressModal();
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && saveModal.classList.contains("open")) {
-          closeLongPressModal();
-        }
-      });
+      document.getElementById("savePhotosMobileBtn").addEventListener("click", saveToPhotos);
+      document.getElementById("savePhotosDesktopBtn").addEventListener("click", saveToPhotos);
+      document.getElementById("copyMobileBtn").addEventListener("click", copySticker);
+      document.getElementById("copyDesktopBtn").addEventListener("click", copySticker);
 
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => renderSticker());
